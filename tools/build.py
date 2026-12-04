@@ -1,0 +1,193 @@
+"""Genera data.json (web) y el Excel a partir de registro.csv.
+Uso: python3 tools/build.py  (desde la raíz del repo). Excel en /home/claude/out/.
+Trabajadores: no cuentan para el concurso. 'Rumanet' es la referencia (récord del circuito);
+'Adultos N' son trabajadores probando karts."""
+import csv, json, re, statistics as st, datetime as dt, os
+from zoneinfo import ZoneInfo
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REF = {"rumanet"}                       # trabajadores de referencia
+def trabajador(p): return p.lower() in REF or re.fullmatch(r"adultos\s*\d+", p.strip(), re.I) is not None
+def motivo(p): return "Trabajador · récord del circuito" if p.lower() in REF else "Trabajador probando kart"
+
+R = list(csv.DictReader(open(os.path.join(ROOT, "tools/registro.csv"), encoding="utf-8")))
+for r in R: r["pos"] = int(r["pos"]); r["kart"] = int(r["kart"]); r["tiempo"] = float(r["tiempo"]); r["cuenta"] = not trabajador(r["piloto"])
+V = [r for r in R if r["cuenta"]]
+W = [r for r in R if not r["cuenta"]]
+D = json.load(open(os.path.join(ROOT, "data.json"), encoding="utf-8"))
+ME = D["yo"]
+days = sorted({r["captura"] for r in R})
+
+# clasificación del concurso (solo los que cuentan)
+best = {}
+for r in V:
+    if r["piloto"] not in best or r["tiempo"] < best[r["piloto"]]["tiempo"]: best[r["piloto"]] = r
+clas = sorted(best.values(), key=lambda r: r["tiempo"])
+top = clas[0]
+clasif = [{"pos": i + 1, "piloto": r["piloto"], "tiempo": r["tiempo"], "kart": r["kart"], "fecha": r["fecha_vuelta"],
+           "gap": round(r["tiempo"] - top["tiempo"], 3), "dias": len({x["captura"] for x in V if x["piloto"] == r["piloto"]}),
+           "yo": r["piloto"] == ME} for i, r in enumerate(clas)]
+
+pordia = []; rec = None; seen = set()
+for d in days:
+    rows = sorted([r for r in V if r["captura"] == d], key=lambda r: r["tiempo"])
+    b = rows[0]
+    nuevos = sum(1 for r in rows if r["piloto"] not in seen); seen |= {r["piloto"] for r in rows}
+    if rec is None or b["tiempo"] < rec["tiempo"]: rec = b
+    old = next((p for p in D.get("pordia", []) if p["fecha"] == d), {})
+    pordia.append({"fecha": d, "mejor": b["tiempo"], "ganador": b["piloto"], "kart": b["kart"], "corte": rows[-1]["tiempo"],
+                   "media": round(st.mean(r["tiempo"] for r in rows), 3), "lider": rec["piloto"], "record": rec["tiempo"], "nuevos": nuevos,
+                   "pista": old.get("pista", ""), "temp": old.get("temp", ""), "validos": len(rows),
+                   "top": [{"pos": i + 1, "piloto": r["piloto"], "kart": r["kart"], "tiempo": r["tiempo"]} for i, r in enumerate(rows)],
+                   "trabajadores": [{"piloto": r["piloto"], "kart": r["kart"], "tiempo": r["tiempo"], "motivo": motivo(r["piloto"])}
+                                    for r in sorted([x for x in W if x["captura"] == d], key=lambda x: x["tiempo"])]})
+
+karts = []
+for k in sorted({r["kart"] for r in R}):
+    t = [r["tiempo"] for r in R if r["kart"] == k]; b = min((r for r in R if r["kart"] == k), key=lambda r: r["tiempo"])
+    karts.append({"kart": k, "veces": len(t), "mejor": min(t), "piloto": b["piloto"], "media": round(st.mean(t), 3),
+                  "desv": round(st.stdev(t), 3) if len(t) > 1 else None,
+                  "score": round(st.mean(t) + (st.stdev(t) if len(t) > 1 else 0), 3) if len(t) >= 3 else None})
+karts.sort(key=lambda k: k["mejor"])
+sc = [k for k in karts if k["score"] is not None]
+
+refs = [r for r in W if r["piloto"].lower() in REF]
+rb = min(refs, key=lambda r: r["tiempo"]) if refs else None
+corte_mes = clasif[9]["tiempo"] if len(clasif) >= 10 else None
+M = D.get("mis") or {}
+mibest = M.get("mejor")
+if mibest is not None:
+    M["puesto"] = sum(1 for c in clasif if not c["yo"] and c["tiempo"] < mibest) + 1
+    M["falta_record"] = round(mibest - top["tiempo"], 3)
+    M["falta_top10"] = round(max(0, mibest - corte_mes), 3) if corte_mes else None
+
+D.update({
+    "actualizado": dt.datetime.now(ZoneInfo("Europe/Madrid")).strftime("%d/%m/%Y %H:%M"),
+    "record": {"tiempo": top["tiempo"], "piloto": top["piloto"], "kart": top["kart"], "fecha": top["fecha_vuelta"]},
+    "clasificacion": clasif, "pordia": pordia, "karts": karts,
+    "kart_recomendado": min(sc, key=lambda k: k["score"])["kart"] if sc else None,
+    "referencia": {"piloto": rb["piloto"], "tiempo": rb["tiempo"], "kart": rb["kart"], "fecha": rb["fecha_vuelta"],
+                   "gap_lider": round(top["tiempo"] - rb["tiempo"], 3)} if rb else None,
+    "mis": M,
+})
+D["prevision"] = {**(D.get("prevision") or {}), "dias": len(days)}
+json.dump(D, open(os.path.join(ROOT, "data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("data.json:", len(clasif), "pilotos que cuentan,", len(W), "vueltas de trabajadores,", len(days), "días")
+
+# ---------------- Excel ----------------
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.utils import get_column_letter as L
+from openpyxl.formatting.rule import FormulaRule
+FN = "Arial"; RED = "C00000"
+f = lambda **k: Font(name=FN, **k)
+th = Side(style="thin", color="D9D9D9"); BD = Border(top=th, bottom=th, left=th, right=th)
+CEN = Alignment(horizontal="center", vertical="center")
+GREY = PatternFill("solid", fgColor="EDEDED")
+wb = Workbook()
+
+def header(ws, cols, widths, row=1):
+    for i, (c, w) in enumerate(zip(cols, widths), 1):
+        x = ws.cell(row, i, c); x.font = f(bold=True, color="FFFFFF"); x.fill = PatternFill("solid", fgColor=RED)
+        x.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True); x.border = BD
+        ws.column_dimensions[L(i)].width = w
+    ws.row_dimensions[row].height = 30; ws.freeze_panes = ws.cell(row + 1, 1)
+
+# Registro
+wr = wb.active; wr.title = "Registro"
+header(wr, ["Fecha captura", "Actividad", "Grupo", "Periodo", "Pos. app", "Piloto", "Kart", "Fecha vuelta", "Tiempo (s)", "Cuenta para el concurso", "Motivo"],
+       [13, 14, 10, 9, 8, 18, 7, 13, 11, 12, 30])
+for i, r in enumerate(R, 2):
+    vals = [dt.date.fromisoformat(r["captura"]), r["actividad"], r["grupo"], r["periodo"], r["pos"], r["piloto"], r["kart"],
+            dt.date.fromisoformat(r["fecha_vuelta"]), r["tiempo"], "Sí" if r["cuenta"] else "No", "" if r["cuenta"] else motivo(r["piloto"])]
+    for j, v in enumerate(vals, 1):
+        c = wr.cell(i, j, v); c.font = f(); c.border = BD; c.alignment = CEN
+        if j in (1, 8): c.number_format = "dd/mm/yyyy"
+        if j == 9: c.number_format = "0.000"
+    if not r["cuenta"]:
+        for j in range(1, 12): wr.cell(i, j).fill = GREY; wr.cell(i, j).font = f(italic=True, color="7F7F7F")
+N = len(R) + 1
+RP, RK, RT, RC, RD = f"Registro!$F$2:$F${N}", f"Registro!$G$2:$G${N}", f"Registro!$I$2:$I${N}", f"Registro!$J$2:$J${N}", f"Registro!$A$2:$A${N}"
+wr.auto_filter.ref = f"A1:K{N}"
+
+# Clasificación (solo los que cuentan)
+wc = wb.create_sheet("Clasificación")
+header(wc, ["Pos.", "Piloto", "Mejor vuelta (s)", "Kart", "Fecha", "A 1º (s)", "A Rumanet (s)", "Días en top", "Vueltas"], [6, 20, 13, 7, 12, 10, 12, 10, 9])
+for i, c in enumerate(clasif, 2):
+    p = f'B{i}'
+    row = [f"=RANK(C{i},$C$2:$C${len(clasif)+1},1)", c["piloto"],
+           f'=_xlfn.MINIFS({RT},{RP},{p},{RC},"Sí")',
+           f'=INDEX({RK},MATCH(1,INDEX(({RP}={p})*({RT}=C{i}),0),0))',
+           f'=INDEX(Registro!$H$2:$H${N},MATCH(1,INDEX(({RP}={p})*({RT}=C{i}),0),0))',
+           f"=C{i}-$C$2", f"=C{i}-Resumen!$C$9", f'=COUNTIFS({RP},{p},{RC},"Sí")', f'=COUNTIFS({RP},{p},{RC},"Sí")']
+    for j, v in enumerate(row, 1):
+        x = wc.cell(i, j, v); x.font = f(bold=(j == 2)); x.border = BD; x.alignment = CEN
+        x.number_format = {3: "0.000", 5: "dd/mm/yyyy", 6: '+0.000;-0.000;"—"', 7: '+0.000;-0.000;"—"'}.get(j, "General")
+    if c["yo"]:
+        for j in range(1, 10): wc.cell(i, j).fill = PatternFill("solid", fgColor="E2EFDA")
+for k, col in ((2, "FFE699"), (3, "E7E6E6"), (4, "F8CBAD")):
+    for j in range(1, 10): wc.cell(k, j).fill = PatternFill("solid", fgColor=col)
+wc.cell(len(clasif) + 3, 1, "No cuentan los trabajadores (Rumanet y los 'Adultos N'). Rumanet se usa como referencia del circuito.").font = f(italic=True, color="7F7F7F", size=9)
+# "Días en top" = días distintos
+for i, c in enumerate(clasif, 2): wc.cell(i, 8).value = c["dias"]; wc.cell(i, 8).font = f(color="0000FF")
+
+# Por día
+wd = wb.create_sheet("Por día")
+header(wd, ["Fecha", "Ganador", "Kart", "Mejor (s)", "Peor válido (s)", "Media (s)", "Válidos", "Nuevos", "Líder del concurso", "Récord concurso (s)", "Mejor trabajador", "Tiempo trab. (s)"],
+       [12, 16, 7, 10, 11, 10, 8, 8, 16, 12, 16, 12])
+for i, p in enumerate(pordia, 2):
+    d0 = dt.date.fromisoformat(p["fecha"]); tw = p["trabajadores"][0] if p["trabajadores"] else None
+    row = [d0, p["ganador"], p["kart"], f'=_xlfn.MINIFS({RT},{RD},A{i},{RC},"Sí")', f'=_xlfn.MAXIFS({RT},{RD},A{i},{RC},"Sí")',
+           f'=AVERAGEIFS({RT},{RD},A{i},{RC},"Sí")', f'=COUNTIFS({RD},A{i},{RC},"Sí")', p["nuevos"], p["lider"],
+           f'=_xlfn.MINIFS({RT},{RD},"<="&A{i},{RC},"Sí")', tw["piloto"] if tw else "—", tw["tiempo"] if tw else "—"]
+    for j, v in enumerate(row, 1):
+        x = wd.cell(i, j, v); x.font = f(); x.border = BD; x.alignment = CEN
+        x.number_format = {1: "dd/mm/yyyy", 4: "0.000", 5: "0.000", 6: "0.000", 10: "0.000", 12: "0.000"}.get(j, "General")
+
+# Pilotos (todos, con marca de trabajador)
+wp = wb.create_sheet("Pilotos")
+header(wp, ["Piloto", "Tipo", "Mejor (s)", "Media (s)", "Vueltas", "Karts usados"], [20, 26, 11, 11, 9, 16])
+allp = sorted({r["piloto"] for r in R}, key=lambda p: min(r["tiempo"] for r in R if r["piloto"] == p))
+for i, p in enumerate(allp, 2):
+    ks = sorted({r["kart"] for r in R if r["piloto"] == p})
+    row = [p, "Concursante" if not trabajador(p) else motivo(p), f"=_xlfn.MINIFS({RT},{RP},A{i})", f"=AVERAGEIFS({RT},{RP},A{i})", f"=COUNTIF({RP},A{i})", ", ".join(map(str, ks))]
+    for j, v in enumerate(row, 1):
+        x = wp.cell(i, j, v); x.font = f(italic=trabajador(p), color="7F7F7F" if trabajador(p) else "000000"); x.border = BD; x.alignment = CEN
+        if j in (3, 4): x.number_format = "0.000"
+
+# Karts (con todas las vueltas: también sirven las de trabajadores para saber qué kart va mejor)
+wk = wb.create_sheet("Karts")
+header(wk, ["Kart", "Veces", "Mejor (s)", "Media (s)", "Quién hizo el mejor"], [7, 8, 11, 11, 20])
+for i, k in enumerate(sorted(karts, key=lambda k: k["mejor"]), 2):
+    row = [k["kart"], f"=COUNTIF({RK},A{i})", f"=_xlfn.MINIFS({RT},{RK},A{i})", f"=AVERAGEIF({RK},A{i},{RT})", k["piloto"]]
+    for j, v in enumerate(row, 1):
+        x = wk.cell(i, j, v); x.font = f(); x.border = BD; x.alignment = CEN
+        if j in (3, 4): x.number_format = "0.000"
+wk.cell(len(karts) + 3, 1, "Aquí sí cuentan las vueltas de los trabajadores: sirven para saber qué karts van mejor.").font = f(italic=True, color="7F7F7F", size=9)
+
+# Resumen
+ws = wb.create_sheet("Resumen", 0)
+ws.column_dimensions["A"].width = 3; ws.column_dimensions["B"].width = 30; ws.column_dimensions["C"].width = 16; ws.column_dimensions["D"].width = 30
+ws["B2"] = "Karting Salou · Concurso del jamón (hasta el 27/12/2026)"; ws["B2"].font = f(bold=True, size=14, color=RED)
+nC = len(clasif) + 1
+lines = [
+    (4, "Líder del concurso", "=Clasificación!B2", None),
+    (5, "Tiempo a batir (s)", "=Clasificación!C2", "0.000"),
+    (6, "Kart del líder", "=Clasificación!D2", None),
+    (7, "Corte del top 10 (s)", f"=IFERROR(SMALL(Clasificación!$C$2:$C${nC},10),\"menos de 10 pilotos\")", "0.000"),
+    (9, "Referencia: Rumanet (s)", f'=_xlfn.MINIFS({RT},{RP},"Rumanet")', "0.000"),
+    (10, "Líder vs Rumanet (s)", "=C5-C9", '+0.000;-0.000;"—"'),
+    (11, "Mi mejor 2026 (s)", D.get("objetivo"), "0.000"),
+    (12, "Mi mejor vs líder (s)", "=C11-C5", '+0.000;-0.000;"—"'),
+    (13, "Pilotos que cuentan", f"=COUNTA(Clasificación!B2:B{nC})", None),
+    (14, "Días con datos", len(days), None),
+]
+for r, k, v, fmt in lines:
+    ws.cell(r, 2, k).font = f(bold=True); c = ws.cell(r, 3, v); c.font = f(color="0000FF" if not str(v).startswith("=") else "000000"); c.alignment = CEN
+    if fmt: c.number_format = fmt
+ws["D9"] = "Trabajador: no participa, pero tiene el récord del circuito"; ws["D9"].font = f(italic=True, color="7F7F7F", size=9)
+ws["D11"] = "Récord personal (13/07/2026, kart 2)"; ws["D11"].font = f(italic=True, color="7F7F7F", size=9)
+ws["B16"] = "No cuentan para el concurso: Rumanet (trabajador, récord del circuito) ni los 'Adultos N' (trabajadores probando karts). Salen en gris en Registro."
+ws["B16"].font = f(italic=True, color="7F7F7F", size=9)
+for w in wb.worksheets: w.sheet_properties.tabColor = RED if w.title in ("Resumen", "Clasificación") else "595959"
+out = "/home/claude/out/Karting_Salou_Top10_Diciembre2026.xlsx"
+wb.save(out); print("excel:", out)

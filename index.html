@@ -135,6 +135,7 @@ fetch("data.json").then(r=>r.json()).then(D=>{
   </div>
   <h2>Avisos</h2><div class="card">${av.map(a=>`<div class="aviso"><span>${a[0]}</span><div>${a[1]}</div></div>`).join("")}</div>
   <h2>Podio del concurso</h2><div class="card">${D.clasificacion.slice(0,3).map(c=>`<div class="row ${c.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>kart ${c.kart} · ${F(c.fecha)}</small></div><div class="t">${T(c.tiempo)}</div></div>`).join("")}</div>
+  ${D.referencia?`<h2>Referencia del circuito</h2><div class="card"><div class="row"><div class="n"><b>${esc(D.referencia.piloto)} <span class="tag">trabajador</span></b><small>no participa · kart ${D.referencia.kart} · ${F(D.referencia.fecha)}</small></div><div class="t">${T(D.referencia.tiempo)}</div></div><div class="sub" style="margin-top:6px">El líder del concurso está a ${T(D.referencia.gap_lider)} s.${D.mi_record?` Tu récord 2026 (${T(D.mi_record.tiempo)}) está a ${T(Math.round((D.mi_record.tiempo-D.referencia.tiempo)*1000)/1000)} s.`:""} Los «Adultos N» son trabajadores probando karts y tampoco cuentan.</div></div>`:""}
   <h2>Evolución</h2><div class="card">${line([{c:"#e10600",ys:D.pordia.map(d=>d.mejor),xs:D.pordia.map(d=>F(d.fecha))},{c:"#8b8b96",ys:D.pordia.map(d=>d.corte)}],{ref:D.objetivo,refLab:"mi objetivo"})}
    <div class="sub" style="margin-top:8px"><span class="red">●</span> mejor del día &nbsp; <span style="color:#8b8b96">●</span> corte top 10</div></div>`;
   // CLASIFICACIÓN
@@ -146,7 +147,7 @@ fetch("data.json").then(r=>r.json()).then(D=>{
      <div class="card"><div class="lab">Mejor</div><div class="num">${T(d.mejor)}</div><div class="sub">${esc(d.ganador)} · kart ${d.kart}</div></div>
      <div class="card"><div class="lab">Corte top 10</div><div class="num">${T(d.corte)}</div><div class="sub">media ${T(d.media)}</div></div></div>
      ${d.pista?`<div class="card"><span class="tag ${d.pista=="Seco"?"ok":""}">${esc(d.pista)}</span> ${d.temp?esc(d.temp)+" °C":""}</div>`:""}
-     <div class="card">${d.top.map(r=>`<div class="row ${r.piloto==D.yo?"me":""}">${P(r.pos)}<div class="n"><b>${esc(r.piloto)}</b><small>kart ${r.kart}</small></div><div class="t">${T(r.tiempo)}</div></div>`).join("")}</div>`};
+     <div class="card">${d.top.map(r=>`<div class="row ${r.piloto==D.yo?"me":""}">${P(r.pos)}<div class="n"><b>${esc(r.piloto)}</b><small>kart ${r.kart}</small></div><div class="t">${T(r.tiempo)}</div></div>`).join("")}${(d.trabajadores||[]).length?`<div class="sub" style="margin-top:6px;opacity:.75">No cuentan: ${d.trabajadores.map(w=>`${esc(w.piloto)} ${T(w.tiempo)} (k${w.kart})`).join(" · ")} — trabajadores</div>`:""}</div>`};
   $("#dias").innerHTML=`<h2>Top 10 de cada día</h2><div class="chips">${D.pordia.map((d,i)=>`<button class="chip" data-i="${i}">${F(d.fecha)}</button>`).join("")}</div><div id="diaBox"></div>`;
   document.querySelectorAll("#dias .chip").forEach(c=>c.onclick=()=>renderDia(+c.dataset.i));
   renderDia(D.pordia.length-1);
