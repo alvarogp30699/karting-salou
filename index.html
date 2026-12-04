@@ -112,9 +112,9 @@ function line(points,{h=170,ref=null,refLab=""}={}){
   if(points[0].xs)points[0].xs.forEach((l,i)=>{if(n<=8||i%Math.ceil(n/8)==0)s+=`<text x="${x(i)}" y="${h-4}" text-anchor="middle" fill="#8b8b96" font-size="10">${l}</text>`});
   return s+"</svg>"}
 
-fetch("data.json?"+Date.now()).then(r=>r.json()).then(D=>{
+fetch("data.json").then(r=>r.json()).then(D=>{
   $("#upd").textContent="Actualizado "+D.actualizado;
-  const fin=new Date(D.fin+"T23:59:00"),hoy=new Date(),dias=Math.max(0,Math.ceil((fin-hoy)/864e5));
+  const fin=new Date(D.fin+"T"+(D.cierre||"20:00")+":00"),hoy=new Date(),dias=Math.max(0,Math.ceil((fin-hoy)/864e5));
   const R=D.record,M=D.mis,last=D.pordia[D.pordia.length-1],prev=D.pordia[D.pordia.length-2];
   const yoLider=M.mejor!=null&&M.mejor<=R.tiempo;
   // INICIO
@@ -128,7 +128,7 @@ fetch("data.json?"+Date.now()).then(r=>r.json()).then(D=>{
   <div class="card hero"><div class="lab">Récord a batir</div><div class="big">${T(R.tiempo)}</div>
    <div class="sub">${esc(R.piloto)} · kart ${R.kart} · ${F(R.fecha)}</div></div>
   <div class="grid">
-   <div class="card"><div class="lab">Quedan</div><div class="num">${dias} días</div><div class="sub">hasta el 27/12</div></div>
+   <div class="card"><div class="lab">Quedan</div><div class="num" id="cd">${dias} días</div><div class="sub" id="cdsub">hasta el 27/12 a las ${D.cierre||"20:00"}</div></div>
    <div class="card"><div class="lab">Mi mejor</div><div class="num ${yoLider?"green":""}">${T(M.mejor)}</div><div class="sub">${M.mejor==null?"aún sin vueltas":yoLider?"¡vas 1º!":"faltan "+T(M.falta_record)+" s"}</div></div>
    <div class="card"><div class="lab">Objetivo</div><div class="num">${T(D.objetivo)}</div><div class="sub">mi récord 2026 · kart ${D.mi_record?D.mi_record.kart:"—"}</div></div>
    <div class="card"><div class="lab">Kart a pedir</div><div class="num">${D.kart_recomendado??"—"}</div><div class="sub">${D.kart_recomendado?"rápido y constante":"faltan datos"}</div></div>
@@ -165,6 +165,8 @@ fetch("data.json?"+Date.now()).then(r=>r.json()).then(D=>{
   extra(D);
 }).catch(e=>{console.error(e);$("main").innerHTML=`<div class="card empty">No se pudieron cargar los datos.</div>`});
 
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.addEventListener('offline',()=>{$('#upd').textContent+=' · sin conexión'});
 /* ---------- TIEMPO (Open-Meteo, desde el navegador) ---------- */
 const WMO=c=>c==0?["☀️","Despejado"]:c<=2?["🌤️","Poco nuboso"]:c==3?["☁️","Nublado"]:c<=48?["🌫️","Niebla"]:c<=57?["🌦️","Llovizna"]:c<=67?["🌧️","Lluvia"]:c<=77?["🌨️","Nieve"]:c<=82?["🌧️","Chubascos"]:["⛈️","Tormenta"];
 const DIAS=["dom","lun","mar","mié","jue","vie","sáb"];
@@ -205,9 +207,24 @@ async function shareImg(D){
 
 function extra(D){
   const PV=D.prevision||{},M=D.mis,R=D.record;
+  /* cuenta atrás hasta el cierre */
+  const fin=new Date(D.fin+"T"+(D.cierre||"20:00")+":00");
+  const tick=()=>{const ms=fin-new Date();const el=$("#cd");if(!el)return;
+    if(ms<=0){el.textContent="Terminado";$("#cdsub").textContent="concurso cerrado";return}
+    const d=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4),ss=Math.floor(ms%6e4/1e3);
+    el.textContent=d>0?`${d}d ${hh}h ${mm}m`:`${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")}:${String(ss).padStart(2,"0")}`;
+    if(d==0){el.classList.add("red");$("#cdsub").textContent="¡último día! cierra a las "+(D.cierre||"20:00")}};
+  tick();setInterval(tick,1000);
+  /* rivales a vigilar */
+  const RV=(D.rivales||[]).map(x=>x.toLowerCase());
+  const isR=n=>RV.includes(String(n).toLowerCase());
+  const vistos=[...new Set(D.pordia.flatMap(d=>d.top.filter(t=>isR(t.piloto)).map(t=>t.piloto)))];
+  $("#inicio").insertAdjacentHTML("afterbegin",vistos.length?`<div class="card" style="border-color:var(--red);background:#e1060018"><div class="lab red">⚠️ Rivales en el top 10</div>${vistos.map(n=>{const c=D.clasificacion.find(x=>x.piloto==n);return`<div class="row"><div class="n"><b>${esc(n)}</b><small>puesto ${c.pos} del concurso</small></div><div class="t">${T(c.tiempo)}</div></div>`}).join("")}</div>`:"");
+  $("#inicio").insertAdjacentHTML("beforeend",`<h2>Rivales a vigilar</h2><div class="card">${(D.rivales||[]).map(n=>{const c=D.clasificacion.find(x=>x.piloto.toLowerCase()==n.toLowerCase());const p25=(D.podio_2025||[]).find(p=>p[0]==n);
+    return`<div class="row"><div class="n"><b>${esc(n)}</b><small>${p25?"2025: "+T(p25[1])+" · ":""}${c?"este año "+c.pos+"º":"aún no aparece"}</small></div><div class="t">${c?T(c.tiempo):'<span class="tag">—</span>'}</div></div>`}).join("")}</div>`);
   // Clasificación: filas tocables + compartir
   $("#clas").innerHTML=`<button class="btn" id="shareBtn">📤 Compartir clasificación</button>
-   <h2>Mejor vuelta de cada piloto</h2><div class="card">${D.clasificacion.map(c=>`<div class="row tap ${c.yo?"me":""}" data-p="${esc(c.piloto)}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>kart ${c.kart} · ${F(c.fecha)} · ${c.dias} día${c.dias>1?"s":""}</small></div><div class="t">${T(c.tiempo)}<small>${c.pos==1?"líder":G(c.gap)}</small></div></div>`).join("")}</div>
+   <h2>Mejor vuelta de cada piloto</h2><div class="card">${D.clasificacion.map(c=>`<div class="row tap ${c.yo?"me":""}" data-p="${esc(c.piloto)}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)} ${isR(c.piloto)?'<span class="tag bad">rival</span>':""}</b><small>kart ${c.kart} · ${F(c.fecha)} · ${c.dias} día${c.dias>1?"s":""}</small></div><div class="t">${T(c.tiempo)}<small>${c.pos==1?"líder":G(c.gap)}</small></div></div>`).join("")}</div>
    <div class="sub" style="padding:0 6px 10px">Toca un piloto para ver su evolución.</div>`;
   document.querySelectorAll("#clas .row.tap").forEach(r=>r.onclick=()=>pilotSheet(D,r.dataset.p));
   $("#shareBtn").onclick=()=>shareImg(D);
@@ -245,6 +262,28 @@ function extra(D){
     <div class="tip"><span>🧠</span><div>Si empieza a botar a mitad de curva, abre un poco el volante. Irte un palmo hacia fuera cuesta menos que saltar.</div></div></div>
    <h2>Checklist</h2><div class="card">${items.map((t,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${ck[i]?"checked":""}>${t}</label>`).join("")}</div>`;
   document.querySelectorAll("#d17 input").forEach(b=>b.onchange=()=>{ck[b.dataset.i]=b.checked;try{localStorage.setItem("ck17",JSON.stringify(ck))}catch(e){}});
+  // Yo: vueltas en directo
+  const LK="vueltasHoy";const load=()=>{try{return JSON.parse(localStorage.getItem(LK)||"[]")}catch(e){return[]}};const save=v=>{try{localStorage.setItem(LK,JSON.stringify(v))}catch(e){}};
+  const otros=D.clasificacion.filter(c=>!c.yo);
+  $("#yo").insertAdjacentHTML("afterbegin",`<h2>Mis vueltas de hoy (en directo)</h2><div class="card">
+    <div style="display:flex;gap:8px"><input id="lt" inputmode="decimal" placeholder="Tiempo, ej. 48,912" style="flex:2;padding:12px;border-radius:12px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font:600 17px ui-monospace,Menlo,monospace">
+    <input id="lk" inputmode="numeric" placeholder="Kart" style="flex:1;min-width:0;padding:12px;border-radius:12px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font:600 17px inherit"></div>
+    <button class="btn" id="ladd" style="margin-top:10px">Añadir vuelta</button><div id="lres"></div></div>`);
+  const renderLive=()=>{const v=load();if(!v.length){$("#lres").innerHTML=`<div class="sub">Al bajar del kart, apunta aquí tus tiempos. Se guardan en este móvil.</div>`;return}
+    const b=Math.min(...v.map(x=>x.t)),pos=otros.filter(c=>c.tiempo<b).length+1,gap=b-R.tiempo;
+    const verd=b<=R.tiempo?["ok","¡Eres 1º! Otra tanda solo para ganar margen."]:gap<0.3?["","Estás a "+T(gap)+" s: merece la pena otra tanda."]:["bad","Te faltan "+T(gap)+" s: revisa las dos curvas críticas antes de salir otra vez."];
+    $("#lres").innerHTML=`<div class="grid"><div class="card" style="background:var(--card2)"><div class="lab">Mejor de hoy</div><div class="num ${b<=R.tiempo?"green":""}">${T(b)}</div></div>
+     <div class="card" style="background:var(--card2)"><div class="lab">Puesto</div><div class="num">${pos}º</div><div class="sub">al récord ${G(gap)}</div></div></div>
+     <div style="margin:10px 0"><span class="tag ${verd[0]}">${verd[1]}</span></div>
+     ${v.map((x,i)=>`<div class="row">${P(i+1)}<div class="n"><b>${T(x.t)}</b><small>${x.h}${x.k?" · kart "+x.k:""}</small></div><div class="t">${x.t==b?'<span class="tag ok">mejor</span>':G(x.t-b)} <button data-d="${i}" style="background:none;border:0;color:var(--mut);font-size:18px;margin-left:6px">✕</button></div></div>`).join("")}
+     <button class="btn sec" id="lsend">📤 Enviar mis vueltas a Claude</button><button class="btn sec" id="lclr">Borrar todas</button>`;
+    document.querySelectorAll("#lres [data-d]").forEach(x=>x.onclick=()=>{const v=load();v.splice(+x.dataset.d,1);save(v);renderLive()});
+    $("#lclr").onclick=()=>{if(confirm("¿Borrar todas las vueltas de hoy?")){save([]);renderLive()}};
+    $("#lsend").onclick=()=>{const txt="Mis vueltas karting:\n"+load().map((x,i)=>`${i+1}. ${x.t.toFixed(3)}${x.k?" (kart "+x.k+")":""} ${x.f} ${x.h}`).join("\n");
+      if(navigator.share)navigator.share({text:txt}).catch(()=>{});else navigator.clipboard.writeText(txt).then(()=>alert("Copiado"))}};
+  $("#ladd").onclick=()=>{const t=parseFloat($("#lt").value.replace(",","."));if(!(t>30&&t<120)){$("#lt").focus();return}
+    const n=new Date(),v=load();v.push({t,k:$("#lk").value.trim(),f:n.toISOString().slice(0,10),h:n.toTimeString().slice(0,5)});save(v);$("#lt").value="";renderLive()};
+  renderLive();
   // Yo: duelo
   const rivals=D.clasificacion.filter(c=>!c.yo);
   $("#yo").insertAdjacentHTML("beforeend",`<h2>Duelo</h2><div class="card"><select id="rival">${rivals.map(c=>`<option>${esc(c.piloto)}</option>`).join("")}</select><div id="duelo" style="margin-top:12px"></div></div>`);
