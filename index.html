@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0d0d0f">
-<title>Karting Salou · Jamón</title>
+<title>Karting Salou · Xmas Challenge 2026</title>
 <meta name="apple-mobile-web-app-title" content="Karting">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -160,7 +160,7 @@ fetch("data.json").then(r=>r.json()).then(D=>{
    <div class="sub">${M.mejor==null?"Aún sin vueltas: el día 17 a por ello 💪":`Puesto ${M.puesto} del concurso · al récord ${G(M.falta_record)} s`}</div>
    ${prog!=null?`<div class="bar"><i style="width:${prog*100}%"></i></div><div class="sub" style="margin-top:6px">${Math.round(prog*100)}% hacia mi récord del año (${T(D.objetivo)})</div>`:""}</div>
   <div class="grid"><div class="card"><div class="lab">Tandas pagadas</div><div class="num">${M.tandas_pagadas}</div></div>
-   <div class="card"><div class="lab">Gastado</div><div class="num">${M.gasto.toFixed(0)} €</div><div class="sub">jamón ≈ ${D.jamon} €</div></div></div>
+   <div class="card"><div class="lab">Gastado</div><div class="num">${M.gasto.toFixed(0)} €</div><div class="sub">premio ≈ ${D.jamon} €</div></div></div>
   <h2>Mis tandas</h2>${M.tandas.length?M.tandas.map(t=>`<div class="card"><div class="row" style="padding-top:0"><div class="n"><b>Tanda ${t.tanda} · kart ${t.kart}</b><small>${F(t.fecha)} · ${t.vueltas.length} vueltas · media ${T(t.media)}${t.desv!=null?" · ±"+t.desv.toFixed(2):""}</small></div><div class="t">${T(t.mejor)}</div></div>
    ${line([{c:"#e10600",ys:t.vueltas,xs:t.vueltas.map((_,i)=>"V"+(i+1))}],{h:140,ref:R.tiempo,refLab:"récord"})}</div>`).join(""):`<div class="card empty">Cuando corras, mándame las vueltas de cada tanda y aparecerán aquí.</div>`}`;
   extra(D);
@@ -192,7 +192,7 @@ async function shareImg(D){
   const c=document.createElement("canvas"),W=1080,rows=Math.min(10,D.clasificacion.length),H=300+rows*92+90;c.width=W;c.height=H;const x=c.getContext("2d");
   x.fillStyle="#0d0d0f";x.fillRect(0,0,W,H);
   for(let i=0;i<8;i++)for(let j=0;j<4;j++)if((i+j)%2==0){x.fillStyle="#ffffff10";x.fillRect(W-320+i*40,j*40,40,40)}
-  x.fillStyle="#8b8b96";x.font="600 30px -apple-system,system-ui,sans-serif";x.fillText("KARTING SALOU · CONCURSO DEL JAMÓN",60,90);
+  x.fillStyle="#8b8b96";x.font="600 30px -apple-system,system-ui,sans-serif";x.fillText("KARTING SALOU · XMAS CHALLENGE 2026",60,90);
   x.fillStyle="#f2f2f4";x.font="700 64px -apple-system,system-ui,sans-serif";x.fillText("Clasificación",60,170);
   x.fillStyle="#8b8b96";x.font="500 28px -apple-system,system-ui,sans-serif";x.fillText("Actualizado "+D.actualizado+" · hasta el 27/12",60,220);
   D.clasificacion.slice(0,rows).forEach((r,i)=>{const y=290+i*92;

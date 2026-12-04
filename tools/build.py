@@ -167,7 +167,7 @@ wk.cell(len(karts) + 3, 1, "Aquí sí cuentan las vueltas de los trabajadores: s
 # Resumen
 ws = wb.create_sheet("Resumen", 0)
 ws.column_dimensions["A"].width = 3; ws.column_dimensions["B"].width = 30; ws.column_dimensions["C"].width = 16; ws.column_dimensions["D"].width = 30
-ws["B2"] = "Karting Salou · Concurso del jamón (hasta el 27/12/2026)"; ws["B2"].font = f(bold=True, size=14, color=RED)
+ws["B2"] = "Karting Salou · Xmas Challenge 2026 (hasta el 27/12/2026)"; ws["B2"].font = f(bold=True, size=14, color=RED)
 nC = len(clasif) + 1
 lines = [
     (4, "Líder del concurso", "=Clasificación!B2", None),
