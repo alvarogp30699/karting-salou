@@ -1,5 +1,5 @@
 {
- "actualizado": "04/12/2026 02:33",
+ "actualizado": "04/12/2026 02:44",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.684,
@@ -8,7 +8,21 @@
   "kart": 2,
   "fecha": "2026-07-13"
  },
- "record_2025": 48.9,
+ "record_2025": 48.909,
+ "podio_2025": [
+  [
+   "AlvaroGP99",
+   48.909
+  ],
+  [
+   "Alex Cmb",
+   48.986
+  ],
+  [
+   "CALDEEHRT",
+   49.003
+  ]
+ ],
  "jamon": 100,
  "record": {
   "tiempo": 49.506,

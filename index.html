@@ -69,7 +69,7 @@ select{width:100%;padding:11px;border-radius:12px;background:var(--card2);color:
 </style>
 </head>
 <body>
-<header><h1>Karting Salou · <b>Concurso del jamón</b></h1><div class="upd" id="upd"></div></header>
+<header><h1>Karting Salou · <b>Xmas Challenge</b></h1><div class="upd" id="upd"></div></header>
 <main>
 <section id="inicio" class="on"></section>
 <section id="clas"></section>
@@ -213,19 +213,20 @@ function extra(D){
   $("#shareBtn").onclick=()=>shareImg(D);
   // Inicio: previsiones + tiempo
   const falta=PV.dias>=3?"":`<div class="sub">Faltan datos: hacen falta 3 días (hay ${PV.dias}).</div>`;
-  $("#inicio").insertAdjacentHTML("beforeend",`<h2>Previsión para el 27/12</h2>
+  $("#inicio").insertAdjacentHTML("beforeend",`<h2>Xmas Challenge 2025</h2><div class="card">${(D.podio_2025||[]).map((p,i)=>`<div class="row ${p[0]==D.yo?"me":""}">${P(i+1)}<div class="n"><b>${esc(p[0])}</b></div><div class="t">${T(p[1])}</div></div>`).join("")}<div class="sub" style="margin-top:8px">El año pasado el podio acabó por debajo de 49.01: el récord de hoy (${T(R.tiempo)}) bajará mucho antes del 27.</div></div>
+  <h2>Previsión para el 27/12</h2>
    <div class="grid"><div class="card"><div class="lab">Récord previsto</div><div class="num">${T(PV.record)}</div><div class="sub">lo que hará falta para ganar</div></div>
    <div class="card"><div class="lab">Corte top 10</div><div class="num">${T(PV.corte)}</div><div class="sub">${PV.tendencia!=null?G(PV.tendencia)+" s/día":"tendencia —"}</div></div></div>${falta}
    <h2>Tiempo en Salou</h2><div class="card" id="wxHome"><div class="empty">Cargando previsión…</div></div>`);
   // Día D
   const race=D.dia_carrera,rd=new Date(race+"T17:00:00"),dd=Math.ceil((rd-new Date())/864e5);
-  const meta=Math.min(R.tiempo,PV.record??R.tiempo)-0.1;
+  const meta=Math.min(R.tiempo,PV.record??R.tiempo,D.record_2025??99)-0.05;
   const ck=JSON.parse((()=>{try{return localStorage.getItem("ck17")}catch(e){return null}})()||"{}");
   const items=["Mirar el tiempo la noche antes","Ropa cómoda y zapatillas cerradas","Pedir el kart recomendado","Comprar 2–3 tandas seguidas","Captura de mis vueltas al acabar cada tanda","Captura del top 10 del día"];
   $("#d17").innerHTML=`<div class="card hero"><div class="lab">Día D · jueves ${F(race)}</div><div class="big">${dd>0?dd+" días":dd==0?"¡HOY!":"Hecho"}</div><div class="sub">Tiempo a batir: <b>${T(R.tiempo)}</b> · objetivo ${T(D.objetivo)}</div></div>
-   <div class="grid"><div class="card"><div class="lab">Meta mínima</div><div class="num">${T(meta)}</div><div class="sub">récord ${PV.record?"previsto":"actual"} − 0,1 s</div></div>
+   <div class="grid"><div class="card"><div class="lab">Meta mínima</div><div class="num">${T(meta)}</div><div class="sub">lo más rápido entre récord actual, previsto y ganador 2025, − 0,05 s</div></div>
    <div class="card"><div class="lab">Kart</div><div class="num">${D.kart_recomendado??D.karts[0].kart}</div><div class="sub">${D.kart_recomendado?"recomendado":"el más rápido por ahora"}</div></div></div>
-   ${D.mi_record?`<div class="card"><div class="lab">Mi referencia</div><div class="sub" style="margin-top:6px">Mi récord del año: <b>${T(D.mi_record.tiempo)}</b> con el kart ${D.mi_record.kart} (${F(D.mi_record.fecha)}). En 2025 gané con ${T(D.record_2025)}. Si te dan el kart ${D.mi_record.kart}, ¡cógelo!</div></div>`:""}
+   ${D.mi_record?`<div class="card"><div class="lab">Mi referencia</div><div class="sub" style="margin-top:6px">Mi récord del año: <b>${T(D.mi_record.tiempo)}</b> con el kart ${D.mi_record.kart} (${F(D.mi_record.fecha)}). En 2025 gané con ${T(D.record_2025)}, solo 0,077 s por delante del 2º. Si te dan el kart ${D.mi_record.kart}, ¡cógelo!</div></div>`:""}
    <h2>Tiempo ese día</h2><div class="card" id="wxRace"><div class="empty">Cargando…</div></div>
    <h2>Plan de tandas</h2><div class="card">
     <div class="tip"><span>1️⃣</span><div><b>Tanda 1 · referencias.</b> Aprende frenadas y trazadas; no busques el tiempo aún.</div></div>
