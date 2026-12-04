@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d0d0f">
+<title>Karting Salou · Jamón</title>
+<style>
+:root{--bg:#0d0d0f;--card:#17171b;--card2:#1f1f25;--line:#2a2a31;--txt:#f2f2f4;--mut:#8b8b96;--red:#e10600;--gold:#f5c542;--silver:#c9ccd3;--bronze:#d08a52;--green:#2ecc71}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{padding:calc(14px + env(safe-area-inset-top)) 18px 10px;position:sticky;top:0;background:linear-gradient(var(--bg) 80%,transparent);z-index:5}
+header h1{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600}
+header h1 b{color:var(--red)}
+header .upd{font-size:11px;color:var(--mut);margin-top:2px}
+main{padding:0 14px}
+section{display:none;animation:f .25s}section.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.hero{background:radial-gradient(120% 140% at 100% 0,#3a0806 0,var(--card) 55%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;background:repeating-conic-gradient(#fff1 0 25%,transparent 0 50%) 0 0/28px 28px;opacity:.5;transform:rotate(12deg)}
+.lab{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.big{font:700 44px/1.05 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:-.02em;margin:6px 0 4px}
+.sub{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .card{margin:0}
+.num{font:700 24px/1.1 ui-monospace,"SF Mono",Menlo,monospace;margin-top:6px}
+.red{color:var(--red)}.green{color:var(--green)}
+h2{font-size:17px;margin:18px 4px 10px}
+.row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.p{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--card2);flex:none}
+.p1{background:var(--gold);color:#000}.p2{background:var(--silver);color:#000}.p3{background:var(--bronze);color:#000}
+.n{flex:1;min-width:0}.n b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.n small{color:var(--mut);font-size:12px}
+.t{text-align:right;font:600 16px ui-monospace,"SF Mono",Menlo,monospace}.t small{display:block;color:var(--mut);font-size:11px;font-weight:500}
+.me{background:#e1060018;border-radius:12px}
+.bar{height:8px;background:var(--card2);border-radius:9px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#ff6a3d);border-radius:9px}
+.aviso{display:flex;gap:10px;padding:8px 0;font-size:14px}.aviso span{flex:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--txt);font:600 13px inherit}
+.chip.on{background:var(--red);border-color:var(--red)}
+svg{display:block;width:100%}
+.empty{color:var(--mut);text-align:center;padding:22px 8px;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#111114ee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:600 10px inherit;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--txt)}nav button.on svg{color:var(--red)}
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:var(--card2);color:var(--mut)}
+.tag.ok{background:#2ecc7122;color:var(--green)}
+</style>
+</head>
+<body>
+<header><h1>Karting Salou · <b>Concurso del jamón</b></h1><div class="upd" id="upd"></div></header>
+<main>
+<section id="inicio" class="on"></section>
+<section id="clas"></section>
+<section id="dias"></section>
+<section id="karts"></section>
+<section id="yo"></section>
+</main>
+<nav id="nav">
+<button data-s="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V4m0 0h13l-2 4 2 4H4"/></svg>Inicio</button>
+<button data-s="clas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Clasificación</button>
+<button data-s="dias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Días</button>
+<button data-s="karts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6M4 13l3-6h7l3 4h3"/></svg>Karts</button>
+<button data-s="yo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Yo</button>
+</nav>
+<script>
+const $=s=>document.querySelector(s);
+const T=t=>t==null?"—":t.toFixed(3);
+const G=g=>g==null?"—":(g>0?"+":g<0?"−":"")+Math.abs(g).toFixed(3);
+const F=d=>{if(!d)return"—";const[y,m,a]=d.split("-");return a+"/"+m};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P=n=>`<div class="p ${n<=3?"p"+n:""}">${n}</div>`;
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button,section").forEach(e=>e.classList.remove("on"));
+  b.classList.add("on");$("#"+b.dataset.s).classList.add("on");scrollTo(0,0)});
+
+function line(points,{h=170,ref=null,refLab=""}={}){
+  const v=points.flatMap(p=>p.ys.filter(y=>y!=null));if(ref!=null)v.push(ref);
+  if(!v.length)return`<div class="empty">Sin datos todavía</div>`;
+  const W=340,pad=34,mn=Math.min(...v)-.3,mx=Math.max(...v)+.3,n=Math.max(...points.map(p=>p.ys.length));
+  const x=i=>n<2?W/2:pad+i*(W-pad-10)/(n-1),y=t=>10+(t-mn)/(mx-mn)*(h-34);
+  let s=`<svg viewBox="0 0 ${W} ${h}">`;
+  for(let k=0;k<4;k++){const t=mn+(mx-mn)*k/3;s+=`<line x1="${pad}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="#2a2a31"/><text x="0" y="${y(t)+4}" fill="#8b8b96" font-size="10" font-family="ui-monospace">${t.toFixed(1)}</text>`}
+  if(ref!=null)s+=`<line x1="${pad}" x2="${W}" y1="${y(ref)}" y2="${y(ref)}" stroke="#f5c542" stroke-dasharray="4 4"/><text x="${W}" y="${y(ref)-4}" text-anchor="end" fill="#f5c542" font-size="10">${refLab}</text>`;
+  points.forEach(p=>{const pts=p.ys.map((t,i)=>t==null?null:[x(i),y(t)]).filter(Boolean);
+    if(pts.length>1)s+=`<polyline fill="none" stroke="${p.c}" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(q=>q.join(",")).join(" ")}"/>`;
+    pts.forEach(q=>s+=`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="${p.c}"/>`)});
+  if(points[0].xs)points[0].xs.forEach((l,i)=>{if(n<=8||i%Math.ceil(n/8)==0)s+=`<text x="${x(i)}" y="${h-4}" text-anchor="middle" fill="#8b8b96" font-size="10">${l}</text>`});
+  return s+"</svg>"}
+
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(D=>{
+  $("#upd").textContent="Actualizado "+D.actualizado;
+  const fin=new Date(D.fin+"T23:59:00"),hoy=new Date(),dias=Math.max(0,Math.ceil((fin-hoy)/864e5));
+  const R=D.record,M=D.mis,last=D.pordia[D.pordia.length-1],prev=D.pordia[D.pordia.length-2];
+  const yoLider=M.mejor!=null&&M.mejor<=R.tiempo;
+  // INICIO
+  let av=[];
+  if(prev&&last.record<prev.record)av.push(["🏁",`¡Récord batido! ${esc(last.lider)} hace ${T(last.record)}`]);
+  else av.push(["⏱️",`El récord sigue siendo de ${esc(R.piloto)} (${T(R.tiempo)})`]);
+  if(last.nuevos)av.push(["🆕",`${last.nuevos} piloto${last.nuevos>1?"s":""} nuevo${last.nuevos>1?"s":""} en el top 10 el ${F(last.fecha)}`]);
+  if(prev)av.push(["✂️",`Corte del top 10: ${T(last.corte)} (${G(last.corte-prev.corte)} vs. día anterior)`]);
+  if(prev&&last.lider!==prev.lider)av.push(["👑",`Cambio de líder: ahora manda ${esc(last.lider)}`]);
+  $("#inicio").innerHTML=`
+  <div class="card hero"><div class="lab">Récord a batir</div><div class="big">${T(R.tiempo)}</div>
+   <div class="sub">${esc(R.piloto)} · kart ${R.kart} · ${F(R.fecha)}</div></div>
+  <div class="grid">
+   <div class="card"><div class="lab">Quedan</div><div class="num">${dias} días</div><div class="sub">hasta el 27/12</div></div>
+   <div class="card"><div class="lab">Mi mejor</div><div class="num ${yoLider?"green":""}">${T(M.mejor)}</div><div class="sub">${M.mejor==null?"aún sin vueltas":yoLider?"¡vas 1º!":"faltan "+T(M.falta_record)+" s"}</div></div>
+   <div class="card"><div class="lab">Objetivo</div><div class="num">${T(D.objetivo)}</div><div class="sub">mi tiempo de 2025</div></div>
+   <div class="card"><div class="lab">Kart a pedir</div><div class="num">${D.kart_recomendado??"—"}</div><div class="sub">${D.kart_recomendado?"rápido y constante":"faltan datos"}</div></div>
+  </div>
+  <h2>Avisos</h2><div class="card">${av.map(a=>`<div class="aviso"><span>${a[0]}</span><div>${a[1]}</div></div>`).join("")}</div>
+  <h2>Podio del concurso</h2><div class="card">${D.clasificacion.slice(0,3).map(c=>`<div class="row ${c.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>kart ${c.kart} · ${F(c.fecha)}</small></div><div class="t">${T(c.tiempo)}</div></div>`).join("")}</div>
+  <h2>Evolución</h2><div class="card">${line([{c:"#e10600",ys:D.pordia.map(d=>d.mejor),xs:D.pordia.map(d=>F(d.fecha))},{c:"#8b8b96",ys:D.pordia.map(d=>d.corte)}],{ref:D.objetivo,refLab:"mi objetivo"})}
+   <div class="sub" style="margin-top:8px"><span class="red">●</span> mejor del día &nbsp; <span style="color:#8b8b96">●</span> corte top 10</div></div>`;
+  // CLASIFICACIÓN
+  $("#clas").innerHTML=`<h2>Mejor vuelta de cada piloto</h2><div class="card">${D.clasificacion.map(c=>`<div class="row ${c.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>kart ${c.kart} · ${F(c.fecha)} · ${c.dias} día${c.dias>1?"s":""}</small></div><div class="t">${T(c.tiempo)}<small>${c.pos==1?"líder":G(c.gap)}</small></div></div>`).join("")}</div>`;
+  // DÍAS
+  const renderDia=i=>{const d=D.pordia[i];
+    document.querySelectorAll("#dias .chip").forEach((c,j)=>c.classList.toggle("on",j==i));
+    $("#diaBox").innerHTML=`<div class="grid" style="margin-bottom:12px">
+     <div class="card"><div class="lab">Mejor</div><div class="num">${T(d.mejor)}</div><div class="sub">${esc(d.ganador)} · kart ${d.kart}</div></div>
+     <div class="card"><div class="lab">Corte top 10</div><div class="num">${T(d.corte)}</div><div class="sub">media ${T(d.media)}</div></div></div>
+     ${d.pista?`<div class="card"><span class="tag ${d.pista=="Seco"?"ok":""}">${esc(d.pista)}</span> ${d.temp?esc(d.temp)+" °C":""}</div>`:""}
+     <div class="card">${d.top.map(r=>`<div class="row ${r.piloto==D.yo?"me":""}">${P(r.pos)}<div class="n"><b>${esc(r.piloto)}</b><small>kart ${r.kart}</small></div><div class="t">${T(r.tiempo)}</div></div>`).join("")}</div>`};
+  $("#dias").innerHTML=`<h2>Top 10 de cada día</h2><div class="chips">${D.pordia.map((d,i)=>`<button class="chip" data-i="${i}">${F(d.fecha)}</button>`).join("")}</div><div id="diaBox"></div>`;
+  document.querySelectorAll("#dias .chip").forEach(c=>c.onclick=()=>renderDia(+c.dataset.i));
+  renderDia(D.pordia.length-1);
+  // KARTS
+  $("#karts").innerHTML=`<h2>Karts por mejor tiempo</h2><div class="card">${D.karts.map((k,i)=>`<div class="row">${P(i+1)}<div class="n"><b>Kart ${k.kart} ${k.kart==D.kart_recomendado?'<span class="tag ok">recomendado</span>':""}</b><small>${esc(k.piloto)} · ${k.veces} vuelta${k.veces>1?"s":""} · media ${T(k.media)}${k.desv!=null?" · ±"+k.desv.toFixed(2):""}</small></div><div class="t">${T(k.mejor)}</div></div>`).join("")}</div>
+  <div class="sub" style="padding:0 6px">El recomendado necesita al menos 3 vueltas por kart.</div>`;
+  // YO
+  const prog=M.mejor==null||M.vueltas.length<2?null:Math.max(0,Math.min(1,(M.vueltas[0].tiempo-M.mejor)/(M.vueltas[0].tiempo-D.objetivo)));
+  $("#yo").innerHTML=`<div class="card hero"><div class="lab">${esc(D.yo)}</div><div class="big">${T(M.mejor)}</div>
+   <div class="sub">${M.mejor==null?"Aún sin vueltas: el día 17 a por ello 💪":`Puesto ${M.puesto} del concurso · al récord ${G(M.falta_record)} s`}</div>
+   ${prog!=null?`<div class="bar"><i style="width:${prog*100}%"></i></div><div class="sub" style="margin-top:6px">${Math.round(prog*100)}% hacia mi objetivo (${T(D.objetivo)})</div>`:""}</div>
+  <div class="grid"><div class="card"><div class="lab">Tandas pagadas</div><div class="num">${M.tandas_pagadas}</div></div>
+   <div class="card"><div class="lab">Gastado</div><div class="num">${M.gasto.toFixed(0)} €</div><div class="sub">jamón ≈ ${D.jamon} €</div></div></div>
+  <h2>Mis tandas</h2>${M.tandas.length?M.tandas.map(t=>`<div class="card"><div class="row" style="padding-top:0"><div class="n"><b>Tanda ${t.tanda} · kart ${t.kart}</b><small>${F(t.fecha)} · ${t.vueltas.length} vueltas · media ${T(t.media)}${t.desv!=null?" · ±"+t.desv.toFixed(2):""}</small></div><div class="t">${T(t.mejor)}</div></div>
+   ${line([{c:"#e10600",ys:t.vueltas,xs:t.vueltas.map((_,i)=>"V"+(i+1))}],{h:140,ref:R.tiempo,refLab:"récord"})}</div>`).join(""):`<div class="card empty">Cuando corras, mándame las vueltas de cada tanda y aparecerán aquí.</div>`}`;
+}).catch(e=>{$("main").innerHTML=`<div class="card empty">No se pudieron cargar los datos.</div>`});
+</script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+{
+ "actualizado": "04/12/2026 02:21",
+ "fin": "2026-12-27",
+ "yo": "AlvaroGP99",
+ "objetivo": 48.9,
+ "jamon": 100,
+ "record": {
+  "tiempo": 49.506,
+  "piloto": "Ian",
+  "kart": 7,
+  "fecha": "2026-12-03"
+ },
+ "clasificacion": [
+  {
+   "pos": 1,
+   "piloto": "Ian",
+   "tiempo": 49.506,
+   "kart": 7,
+   "fecha": "2026-12-03",
+   "gap": 0.0,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 2,
+   "piloto": "Rich",
+   "tiempo": 50.016,
+   "kart": 19,
+   "fecha": "2026-12-03",
+   "gap": 0.51,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 3,
+   "piloto": "Berni",
+   "tiempo": 50.039,
+   "kart": 2,
+   "fecha": "2026-12-03",
+   "gap": 0.533,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 4,
+   "piloto": "Bing Bong",
+   "tiempo": 50.245,
+   "kart": 12,
+   "fecha": "2026-12-03",
+   "gap": 0.739,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 5,
+   "piloto": "Slag",
+   "tiempo": 50.416,
+   "kart": 5,
+   "fecha": "2026-12-03",
+   "gap": 0.91,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 6,
+   "piloto": "Skippa",
+   "tiempo": 50.492,
+   "kart": 10,
+   "fecha": "2026-12-03",
+   "gap": 0.986,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 7,
+   "piloto": "moya",
+   "tiempo": 50.936,
+   "kart": 8,
+   "fecha": "2026-12-03",
+   "gap": 1.43,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 8,
+   "piloto": "BFMFJ",
+   "tiempo": 51.814,
+   "kart": 16,
+   "fecha": "2026-12-03",
+   "gap": 2.308,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 9,
+   "piloto": "Josh",
+   "tiempo": 54.083,
+   "kart": 12,
+   "fecha": "2026-12-03",
+   "gap": 4.577,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 10,
+   "piloto": "Pedro Mirando",
+   "tiempo": 54.386,
+   "kart": 16,
+   "fecha": "2026-12-03",
+   "gap": 4.88,
+   "dias": 1,
+   "yo": false
+  }
+ ],
+ "pordia": [
+  {
+   "fecha": "2026-12-03",
+   "mejor": 49.506,
+   "ganador": "Ian",
+   "kart": 7,
+   "corte": 54.386,
+   "media": 51.193,
+   "lider": "Ian",
+   "record": 49.506,
+   "nuevos": 10,
+   "pista": "",
+   "temp": "",
+   "top": [
+    {
+     "pos": 1,
+     "piloto": "Ian",
+     "kart": 7,
+     "tiempo": 49.506
+    },
+    {
+     "pos": 2,
+     "piloto": "Rich",
+     "kart": 19,
+     "tiempo": 50.016
+    },
+    {
+     "pos": 3,
+     "piloto": "Berni",
+     "kart": 2,
+     "tiempo": 50.039
+    },
+    {
+     "pos": 4,
+     "piloto": "Bing Bong",
+     "kart": 12,
+     "tiempo": 50.245
+    },
+    {
+     "pos": 5,
+     "piloto": "Slag",
+     "kart": 5,
+     "tiempo": 50.416
+    },
+    {
+     "pos": 6,
+     "piloto": "Skippa",
+     "kart": 10,
+     "tiempo": 50.492
+    },
+    {
+     "pos": 7,
+     "piloto": "moya",
+     "kart": 8,
+     "tiempo": 50.936
+    },
+    {
+     "pos": 8,
+     "piloto": "BFMFJ",
+     "kart": 16,
+     "tiempo": 51.814
+    },
+    {
+     "pos": 9,
+     "piloto": "Josh",
+     "kart": 12,
+     "tiempo": 54.083
+    },
+    {
+     "pos": 10,
+     "piloto": "Pedro Mirando",
+     "kart": 16,
+     "tiempo": 54.386
+    }
+   ]
+  }
+ ],
+ "karts": [
+  {
+   "kart": 7,
+   "veces": 1,
+   "mejor": 49.506,
+   "piloto": "Ian",
+   "media": 49.506,
+   "desv": null,
+   "score": null
+  },
+  {
+   "kart": 19,
+   "veces": 1,
+   "mejor": 50.016,
+   "piloto": "Rich",
+   "media": 50.016,
+   "desv": null,
+   "score": null
+  },
+  {
+   "kart": 2,
+   "veces": 1,
+   "mejor": 50.039,
+   "piloto": "Berni",
+   "media": 50.039,
+   "desv": null,
+   "score": null
+  },
+  {
+   "kart": 12,
+   "veces": 2,
+   "mejor": 50.245,
+   "piloto": "Bing Bong",
+   "media": 52.164,
+   "desv": 2.714,
+   "score": null
+  },
+  {
+   "kart": 5,
+   "veces": 1,
+   "mejor": 50.416,
+   "piloto": "Slag",
+   "media": 50.416,
+   "desv": null,
+   "score": null
+  },
+  {
+   "kart": 10,
+   "veces": 1,
+   "mejor": 50.492,
+   "piloto": "Skippa",
+   "media": 50.492,
+   "desv": null,
+   "score": null
+  },
+  {
+   "kart": 8,
+   "veces": 1,
+   "mejor": 50.936,
+   "piloto": "moya",
+   "media": 50.936,
+   "desv": null,
+   "score": null
+  },
+  {
+   "kart": 16,
+   "veces": 2,
+   "mejor": 51.814,
+   "piloto": "BFMFJ",
+   "media": 53.1,
+   "desv": 1.819,
+   "score": null
+  }
+ ],
+ "kart_recomendado": null,
+ "mis": {
+  "vueltas": [],
+  "mejor": null,
+  "puesto": null,
+  "falta_record": null,
+  "falta_top10": null,
+  "tandas": [],
+  "gasto": 0,
+  "tandas_pagadas": 0
+ }
+}
