@@ -1,8 +1,14 @@
 {
- "actualizado": "04/12/2026 02:28",
+ "actualizado": "04/12/2026 02:33",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
- "objetivo": 48.9,
+ "objetivo": 48.684,
+ "mi_record": {
+  "tiempo": 48.684,
+  "kart": 2,
+  "fecha": "2026-07-13"
+ },
+ "record_2025": 48.9,
  "jamon": 100,
  "record": {
   "tiempo": 49.506,
