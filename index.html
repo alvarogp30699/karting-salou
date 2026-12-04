@@ -7,6 +7,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0d0d0f">
 <title>Karting Salou · Jamón</title>
+<meta name="apple-mobile-web-app-title" content="Karting">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
 <style>
 :root{--bg:#0d0d0f;--card:#17171b;--card2:#1f1f25;--line:#2a2a31;--txt:#f2f2f4;--mut:#8b8b96;--red:#e10600;--gold:#f5c542;--silver:#c9ccd3;--bronze:#d08a52;--green:#2ecc71}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,6 +53,19 @@ nav button svg{width:22px;height:22px}
 nav button.on{color:var(--txt)}nav button.on svg{color:var(--red)}
 .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:var(--card2);color:var(--mut)}
 .tag.ok{background:#2ecc7122;color:var(--green)}
+.tag.bad{background:#e1060022;color:#ff5a52}
+.wx{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.wx::-webkit-scrollbar{display:none}
+.wd{flex:none;width:66px;text-align:center;background:var(--card2);border-radius:14px;padding:10px 4px;border:1px solid transparent;font-size:12px}
+.wd.race{border-color:var(--red)}.wd b{display:block;font-size:12px}.wd .i{font-size:22px;margin:4px 0}.wd small{color:var(--mut);display:block}
+.btn{display:block;width:100%;padding:13px;border-radius:14px;border:0;background:var(--red);color:#fff;font:700 15px inherit;margin:4px 0 12px}
+.btn.sec{background:var(--card2)}
+select{width:100%;padding:11px;border-radius:12px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font:600 15px inherit;-webkit-appearance:none}
+.tip{display:flex;gap:10px;padding:8px 0;font-size:14px;border-bottom:1px solid var(--line)}.tip:last-child{border:0}.tip span{flex:none}
+.chk{display:flex;gap:10px;align-items:center;padding:9px 0;font-size:14px}.chk input{width:20px;height:20px;accent-color:var(--red)}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:20}.modal.on{display:flex}
+.sheet{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.row.tap{cursor:pointer}
 </style>
 </head>
 <body>
@@ -58,13 +75,16 @@ nav button.on{color:var(--txt)}nav button.on svg{color:var(--red)}
 <section id="clas"></section>
 <section id="dias"></section>
 <section id="karts"></section>
+<section id="d17"></section>
 <section id="yo"></section>
 </main>
+<div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet" id="sheet"></div></div>
 <nav id="nav">
 <button data-s="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V4m0 0h13l-2 4 2 4H4"/></svg>Inicio</button>
 <button data-s="clas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Clasificación</button>
 <button data-s="dias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Días</button>
 <button data-s="karts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6M4 13l3-6h7l3 4h3"/></svg>Karts</button>
+<button data-s="d17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Día D</button>
 <button data-s="yo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Yo</button>
 </nav>
 <script>
@@ -142,7 +162,107 @@ fetch("data.json?"+Date.now()).then(r=>r.json()).then(D=>{
    <div class="card"><div class="lab">Gastado</div><div class="num">${M.gasto.toFixed(0)} €</div><div class="sub">jamón ≈ ${D.jamon} €</div></div></div>
   <h2>Mis tandas</h2>${M.tandas.length?M.tandas.map(t=>`<div class="card"><div class="row" style="padding-top:0"><div class="n"><b>Tanda ${t.tanda} · kart ${t.kart}</b><small>${F(t.fecha)} · ${t.vueltas.length} vueltas · media ${T(t.media)}${t.desv!=null?" · ±"+t.desv.toFixed(2):""}</small></div><div class="t">${T(t.mejor)}</div></div>
    ${line([{c:"#e10600",ys:t.vueltas,xs:t.vueltas.map((_,i)=>"V"+(i+1))}],{h:140,ref:R.tiempo,refLab:"récord"})}</div>`).join(""):`<div class="card empty">Cuando corras, mándame las vueltas de cada tanda y aparecerán aquí.</div>`}`;
-}).catch(e=>{$("main").innerHTML=`<div class="card empty">No se pudieron cargar los datos.</div>`});
+  extra(D);
+}).catch(e=>{console.error(e);$("main").innerHTML=`<div class="card empty">No se pudieron cargar los datos.</div>`});
+
+/* ---------- TIEMPO (Open-Meteo, desde el navegador) ---------- */
+const WMO=c=>c==0?["☀️","Despejado"]:c<=2?["🌤️","Poco nuboso"]:c==3?["☁️","Nublado"]:c<=48?["🌫️","Niebla"]:c<=57?["🌦️","Llovizna"]:c<=67?["🌧️","Lluvia"]:c<=77?["🌨️","Nieve"]:c<=82?["🌧️","Chubascos"]:["⛈️","Tormenta"];
+const DIAS=["dom","lun","mar","mié","jue","vie","sáb"];
+let WX=null;
+function getWx(){if(WX)return WX;WX=fetch("https://api.open-meteo.com/v1/forecast?latitude=41.076&longitude=1.131&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&timezone=Europe%2FMadrid&forecast_days=16").then(r=>r.json()).then(j=>j.daily.time.map((t,i)=>({fecha:t,code:j.daily.weathercode[i],max:j.daily.temperature_2m_max[i],min:j.daily.temperature_2m_min[i],lluvia:j.daily.precipitation_sum[i],prob:j.daily.precipitation_probability_max[i],viento:j.daily.wind_speed_10m_max[i]}))).catch(()=>null);return WX}
+const seco=w=>w.lluvia<0.3&&(w.prob??0)<40;
+function wxStrip(list,race){return`<div class="wx">${list.map(w=>{const d=new Date(w.fecha+"T12:00");const[i]=WMO(w.code);
+  return`<div class="wd ${w.fecha==race?"race":""}"><b>${DIAS[d.getDay()]} ${d.getDate()}</b><div class="i">${i}</div>${Math.round(w.max)}° / ${Math.round(w.min)}°<small>${w.prob??0}% lluvia</small>${seco(w)?'<small style="color:var(--green)">seco</small>':'<small style="color:#ff5a52">ojo</small>'}</div>`}).join("")}</div>`}
+
+/* ---------- EXTRAS ---------- */
+function openSheet(html){$("#sheet").innerHTML=html;$("#modal").classList.add("on")}
+function pilotSheet(D,name){
+  const pts=D.pordia.map(d=>{const r=d.top.find(x=>x.piloto==name);return r?r.tiempo:null});
+  const dias=D.pordia.map((d,i)=>({f:d.fecha,t:pts[i],pos:(d.top.find(x=>x.piloto==name)||{}).pos,k:(d.top.find(x=>x.piloto==name)||{}).kart})).filter(x=>x.t!=null);
+  const c=D.clasificacion.find(x=>x.piloto==name);
+  openSheet(`<div class="lab">Piloto</div><h2 style="margin:4px 0 2px">${esc(name)}</h2><div class="sub">Puesto ${c?c.pos:"—"} · mejor ${T(c&&c.tiempo)} · ${dias.length} día${dias.length!=1?"s":""} en el top 10</div>
+   <div class="card" style="margin-top:12px">${line([{c:"#e10600",ys:pts,xs:D.pordia.map(d=>F(d.fecha))}],{ref:D.record.tiempo,refLab:"récord"})}</div>
+   <div class="card">${dias.map(x=>`<div class="row">${P(x.pos)}<div class="n"><b>${F(x.f)}</b><small>kart ${x.k}</small></div><div class="t">${T(x.t)}</div></div>`).join("")}</div>
+   <button class="btn sec" onclick="$('#modal').classList.remove('on')">Cerrar</button>`)}
+
+async function shareImg(D){
+  const c=document.createElement("canvas"),W=1080,rows=Math.min(10,D.clasificacion.length),H=300+rows*92+90;c.width=W;c.height=H;const x=c.getContext("2d");
+  x.fillStyle="#0d0d0f";x.fillRect(0,0,W,H);
+  for(let i=0;i<8;i++)for(let j=0;j<4;j++)if((i+j)%2==0){x.fillStyle="#ffffff10";x.fillRect(W-320+i*40,j*40,40,40)}
+  x.fillStyle="#8b8b96";x.font="600 30px -apple-system,system-ui,sans-serif";x.fillText("KARTING SALOU · CONCURSO DEL JAMÓN",60,90);
+  x.fillStyle="#f2f2f4";x.font="700 64px -apple-system,system-ui,sans-serif";x.fillText("Clasificación",60,170);
+  x.fillStyle="#8b8b96";x.font="500 28px -apple-system,system-ui,sans-serif";x.fillText("Actualizado "+D.actualizado+" · hasta el 27/12",60,220);
+  D.clasificacion.slice(0,rows).forEach((r,i)=>{const y=290+i*92;
+    x.fillStyle=i%2?"#17171b":"#1f1f25";x.beginPath();x.roundRect(40,y-56,W-80,80,18);x.fill();
+    x.fillStyle=["#f5c542","#c9ccd3","#d08a52"][i]||"#2a2a31";x.beginPath();x.arc(100,y-16,26,0,7);x.fill();
+    x.fillStyle=i<3?"#000":"#f2f2f4";x.font="700 28px -apple-system,system-ui,sans-serif";x.textAlign="center";x.fillText(r.pos,100,y-6);
+    x.textAlign="left";x.fillStyle=r.yo?"#ff5a52":"#f2f2f4";x.font="600 36px -apple-system,system-ui,sans-serif";x.fillText(r.piloto.slice(0,22),150,y-4);
+    x.textAlign="right";x.font="700 38px ui-monospace,Menlo,monospace";x.fillStyle="#f2f2f4";x.fillText(r.tiempo.toFixed(3),W-70,y-4);x.textAlign="left"});
+  x.fillStyle="#e10600";x.fillRect(0,H-12,W,12);
+  const blob=await new Promise(r=>c.toBlob(r,"image/png"));const file=new File([blob],"clasificacion-karting.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"Clasificación karting Salou"})}catch(e){}}
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;a.click()}}
+
+function extra(D){
+  const PV=D.prevision||{},M=D.mis,R=D.record;
+  // Clasificación: filas tocables + compartir
+  $("#clas").innerHTML=`<button class="btn" id="shareBtn">📤 Compartir clasificación</button>
+   <h2>Mejor vuelta de cada piloto</h2><div class="card">${D.clasificacion.map(c=>`<div class="row tap ${c.yo?"me":""}" data-p="${esc(c.piloto)}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>kart ${c.kart} · ${F(c.fecha)} · ${c.dias} día${c.dias>1?"s":""}</small></div><div class="t">${T(c.tiempo)}<small>${c.pos==1?"líder":G(c.gap)}</small></div></div>`).join("")}</div>
+   <div class="sub" style="padding:0 6px 10px">Toca un piloto para ver su evolución.</div>`;
+  document.querySelectorAll("#clas .row.tap").forEach(r=>r.onclick=()=>pilotSheet(D,r.dataset.p));
+  $("#shareBtn").onclick=()=>shareImg(D);
+  // Inicio: previsiones + tiempo
+  const falta=PV.dias>=3?"":`<div class="sub">Faltan datos: hacen falta 3 días (hay ${PV.dias}).</div>`;
+  $("#inicio").insertAdjacentHTML("beforeend",`<h2>Previsión para el 27/12</h2>
+   <div class="grid"><div class="card"><div class="lab">Récord previsto</div><div class="num">${T(PV.record)}</div><div class="sub">lo que hará falta para ganar</div></div>
+   <div class="card"><div class="lab">Corte top 10</div><div class="num">${T(PV.corte)}</div><div class="sub">${PV.tendencia!=null?G(PV.tendencia)+" s/día":"tendencia —"}</div></div></div>${falta}
+   <h2>Tiempo en Salou</h2><div class="card" id="wxHome"><div class="empty">Cargando previsión…</div></div>`);
+  // Día D
+  const race=D.dia_carrera,rd=new Date(race+"T17:00:00"),dd=Math.ceil((rd-new Date())/864e5);
+  const meta=Math.min(R.tiempo,PV.record??R.tiempo)-0.1;
+  const ck=JSON.parse((()=>{try{return localStorage.getItem("ck17")}catch(e){return null}})()||"{}");
+  const items=["Mirar el tiempo la noche antes","Ropa cómoda y zapatillas cerradas","Pedir el kart recomendado","Comprar 2–3 tandas seguidas","Captura de mis vueltas al acabar cada tanda","Captura del top 10 del día"];
+  $("#d17").innerHTML=`<div class="card hero"><div class="lab">Día D · jueves ${F(race)}</div><div class="big">${dd>0?dd+" días":dd==0?"¡HOY!":"Hecho"}</div><div class="sub">Tiempo a batir: <b>${T(R.tiempo)}</b> · objetivo ${T(D.objetivo)}</div></div>
+   <div class="grid"><div class="card"><div class="lab">Meta mínima</div><div class="num">${T(meta)}</div><div class="sub">récord ${PV.record?"previsto":"actual"} − 0,1 s</div></div>
+   <div class="card"><div class="lab">Kart</div><div class="num">${D.kart_recomendado??D.karts[0].kart}</div><div class="sub">${D.kart_recomendado?"recomendado":"el más rápido por ahora"}</div></div></div>
+   <h2>Tiempo ese día</h2><div class="card" id="wxRace"><div class="empty">Cargando…</div></div>
+   <h2>Plan de tandas</h2><div class="card">
+    <div class="tip"><span>1️⃣</span><div><b>Tanda 1 · referencias.</b> Aprende frenadas y trazadas; no busques el tiempo aún.</div></div>
+    <div class="tip"><span>2️⃣</span><div><b>Tanda 2 · a por el tiempo.</b> Neumáticos calientes, ataca desde la 2ª vuelta.</div></div>
+    <div class="tip"><span>3️⃣</span><div><b>Tanda 3 · remate.</b> Solo si te quedas a menos de 0,3 s de la meta.</div></div></div>
+   <h2>Pilotaje</h2><div class="card">
+    <div class="tip"><span>🛑</span><div>Frena en recto y fuerte; suelta el freno antes de girar.</div></div>
+    <div class="tip"><span>↪️</span><div>Entra por fuera, toca el vértice, sal abierto.</div></div>
+    <div class="tip"><span>🚀</span><div>Prioriza la salida de las curvas que dan a rectas.</div></div>
+    <div class="tip"><span>🧈</span><div>Volante suave: si el kart derrapa, pierdes velocidad.</div></div>
+    <div class="tip"><span>👀</span><div>Mira lejos, al siguiente punto de frenada.</div></div>
+    <div class="tip"><span>🚦</span><div>Busca hueco: déjate un espacio con el de delante para tener vuelta limpia.</div></div></div>
+   <h2>Checklist</h2><div class="card">${items.map((t,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${ck[i]?"checked":""}>${t}</label>`).join("")}</div>`;
+  document.querySelectorAll("#d17 input").forEach(b=>b.onchange=()=>{ck[b.dataset.i]=b.checked;try{localStorage.setItem("ck17",JSON.stringify(ck))}catch(e){}});
+  // Yo: duelo
+  const rivals=D.clasificacion.filter(c=>!c.yo);
+  $("#yo").insertAdjacentHTML("beforeend",`<h2>Duelo</h2><div class="card"><select id="rival">${rivals.map(c=>`<option>${esc(c.piloto)}</option>`).join("")}</select><div id="duelo" style="margin-top:12px"></div></div>`);
+  const renderDuelo=()=>{const name=$("#rival").value,c=D.clasificacion.find(x=>x.piloto==name),mine=M.mejor;
+    const rows=D.pordia.map(d=>{const r=d.top.find(x=>x.piloto==name),m=M.por_dia[d.fecha];return{f:d.fecha,r:r?r.tiempo:null,m:m??null}}).filter(x=>x.r!=null||x.m!=null);
+    const diff=mine!=null?mine-c.tiempo:null;
+    $("#duelo").innerHTML=`<div class="grid"><div class="card" style="background:var(--card2)"><div class="lab">${esc(name)}</div><div class="num">${T(c.tiempo)}</div></div>
+     <div class="card" style="background:var(--card2)"><div class="lab">Yo</div><div class="num ${diff!=null&&diff<0?"green":""}">${T(mine)}</div><div class="sub">${diff==null?"aún sin vueltas":diff<0?"le ganas por "+T(-diff):"me faltan "+T(diff)}</div></div></div>
+     ${line([{c:"#8b8b96",ys:rows.map(x=>x.r),xs:rows.map(x=>F(x.f))},{c:"#e10600",ys:rows.map(x=>x.m)}],{h:150})}
+     <div class="sub"><span style="color:#8b8b96">●</span> ${esc(name)} &nbsp; <span class="red">●</span> yo</div>`};
+  if(rivals.length){$("#rival").onchange=renderDuelo;renderDuelo()}
+  // tiempo
+  getWx().then(w=>{
+    if(!w){$("#wxHome").innerHTML=$("#wxRace").innerHTML=`<div class="empty">No se pudo cargar el tiempo.</div>`;return}
+    const fin=w.filter(x=>x.fecha<=D.fin);
+    const secos=fin.filter(seco).length;
+    $("#wxHome").innerHTML=wxStrip(fin,race)+`<div class="sub" style="margin-top:10px">${secos} de ${fin.length} días previstos sin lluvia · el día D va marcado en rojo.</div>`;
+    const r=w.find(x=>x.fecha==race);
+    if(!r){$("#wxRace").innerHTML=`<div class="empty">La previsión aún no llega al ${F(race)}. Aparecerá unos días antes.</div>`;return}
+    const[ic,txt]=WMO(r.code),ok=seco(r);
+    $("#wxRace").innerHTML=`<div style="display:flex;align-items:center;gap:14px"><div style="font-size:44px">${ic}</div><div><b>${txt}</b><div class="sub">${Math.round(r.max)}° / ${Math.round(r.min)}° · lluvia ${r.prob??0}% (${r.lluvia} mm) · viento ${Math.round(r.viento)} km/h</div></div></div>
+     <div style="margin-top:10px"><span class="tag ${ok?"ok":"bad"}">${ok?"Pista seca prevista: adelante":"Riesgo de pista mojada: plantéate cambiar de día"}</span></div>
+     ${!ok?`<div class="sub" style="margin-top:8px">Días secos alternativos: ${w.filter(x=>x.fecha>race&&x.fecha<=D.fin&&seco(x)).map(x=>F(x.fecha)).join(", ")||"ninguno en la previsión"}</div>`:""}`});
+}
 </script>
 </body>
 </html>

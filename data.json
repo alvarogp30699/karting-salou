@@ -1,5 +1,5 @@
 {
- "actualizado": "04/12/2026 02:21",
+ "actualizado": "04/12/2026 02:28",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.9,
@@ -272,6 +272,11 @@
   "falta_top10": null,
   "tandas": [],
   "gasto": 0,
-  "tandas_pagadas": 0
- }
+  "tandas_pagadas": 0,
+  "por_dia": {}
+ },
+ "prevision": {
+  "dias": 1
+ },
+ "dia_carrera": "2026-12-17"
 }
