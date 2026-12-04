@@ -238,6 +238,10 @@ function extra(D){
     <div class="tip"><span>🧈</span><div>Volante suave: si el kart derrapa, pierdes velocidad.</div></div>
     <div class="tip"><span>👀</span><div>Mira lejos, al siguiente punto de frenada.</div></div>
     <div class="tip"><span>🚦</span><div>Busca hueco: déjate un espacio con el de delante para tener vuelta limpia.</div></div></div>
+   <h2>Mis curvas críticas (donde bota)</h2><div class="card">
+    <div class="tip"><span>🔄</span><div><b>Horquilla del centro.</b> Entra muy abierto y frena en recto antes de girar. Gira una sola vez, fuerte y corto, con el vértice tardío (en V), y endereza pronto para salir recto. Cuanto menos tiempo tengas el volante a tope, menos bota.</div></div>
+    <div class="tip"><span>↩️</span><div><b>Curva de abajo a la izquierda (antes de la recta de la carretera).</b> Es la que más tiempo da: sacrifica la entrada para ganar la salida. Vértice tardío, abre el volante pronto y gas a fondo con el kart ya recto. Aquí no hace falta un volantazo, sino una curva redonda.</div></div>
+    <div class="tip"><span>🧠</span><div>Si empieza a botar a mitad de curva, abre un poco el volante. Irte un palmo hacia fuera cuesta menos que saltar.</div></div></div>
    <h2>Checklist</h2><div class="card">${items.map((t,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${ck[i]?"checked":""}>${t}</label>`).join("")}</div>`;
   document.querySelectorAll("#d17 input").forEach(b=>b.onchange=()=>{ck[b.dataset.i]=b.checked;try{localStorage.setItem("ck17",JSON.stringify(ck))}catch(e){}});
   // Yo: duelo
