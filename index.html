@@ -230,7 +230,7 @@ function extra(D){
   document.querySelectorAll("#clas .row.tap").forEach(r=>r.onclick=()=>pilotSheet(D,r.dataset.p));
   $("#shareBtn").onclick=()=>shareImg(D);
   // Inicio: previsiones + tiempo
-  const falta=PV.dias>=3?"":`<div class="sub">Faltan datos: hacen falta 3 días (hay ${PV.dias}).</div>`;
+  const falta=PV.record!=null?"":`<div class="sub">Faltan datos: hacen falta 7 días (hay ${PV.dias}).</div>`;
   $("#inicio").insertAdjacentHTML("beforeend",`<h2>Xmas Challenge 2025</h2><div class="card">${(D.podio_2025||[]).map((p,i)=>`<div class="row ${p[0]==D.yo?"me":""}">${P(i+1)}<div class="n"><b>${esc(p[0])}</b></div><div class="t">${T(p[1])}</div></div>`).join("")}<div class="sub" style="margin-top:8px">El año pasado el podio acabó por debajo de 49.01: el récord de hoy (${T(R.tiempo)}) bajará mucho antes del 27.</div></div>
   <h2>Fastest lap noviembre (oficial)</h2><div class="card">${(D.noviembre||[]).slice(0,5).map((p,i)=>`<div class="row">${P(i+1)}<div class="n"><b>${esc(p[0])} ${p[0]=="Rumanet"?'<span class="tag">trabajador</span>':isR(p[0])?'<span class="tag bad">rival</span>':""}</b></div><div class="t">${T(p[1])}</div></div>`).join("")}<div class="sub" style="margin-top:8px">Sin contar a Rumanet (trabajador), el mejor cliente de noviembre hizo ${T((D.noviembre||[[0,0],[0,0]])[1][1])}.</div></div>
   <h2>Previsión para el 27/12</h2>
