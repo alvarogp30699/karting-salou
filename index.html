@@ -66,10 +66,41 @@ select{width:100%;padding:11px;border-radius:12px;background:var(--card2);color:
 .sheet{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;animation:up .25s}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .row.tap{cursor:pointer}
+
+/* ---------- Escritorio ---------- */
+@media (min-width:900px){
+ body{padding-bottom:30px}
+ header{max-width:1180px;margin:0 auto;padding:22px 24px 8px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;position:sticky;top:0;background:var(--bg);z-index:6}
+ header h1{font-size:14px}
+ main{max-width:1180px;margin:0 auto;padding:0 24px}
+ nav{position:sticky;top:62px;bottom:auto;max-width:1180px;margin:0 auto 14px;border:1px solid var(--line);border-radius:16px;padding:4px;background:#141418;backdrop-filter:none;z-index:5}
+ nav button{flex-direction:row;justify-content:center;gap:8px;font-size:13px;padding:10px 0;border-radius:12px}
+ nav button svg{width:18px;height:18px}
+ nav button.on{background:var(--card2)}
+ section.on{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
+ .blk{min-width:0}
+ .blk.full{grid-column:1/-1}
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .blk .grid{grid-template-columns:1fr 1fr}
+ .blk.full .grid{grid-template-columns:repeat(4,1fr)}
+ .big{font-size:56px}
+ svg{max-height:260px}
+ .modal{align-items:center;justify-content:center}
+ .sheet{max-width:560px;border-radius:22px}
+ .btn{max-width:360px}
+}
 </style>
 </head>
 <body>
 <header><h1>Karting Salou · <b>Xmas Challenge</b></h1><div class="upd" id="upd"></div></header>
+<nav id="nav">
+<button data-s="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V4m0 0h13l-2 4 2 4H4"/></svg>Inicio</button>
+<button data-s="clas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Clasificación</button>
+<button data-s="dias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Días</button>
+<button data-s="karts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6M4 13l3-6h7l3 4h3"/></svg>Karts</button>
+<button data-s="d17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Día D</button>
+<button data-s="yo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Yo</button>
+</nav>
 <main>
 <section id="inicio" class="on"></section>
 <section id="clas"></section>
@@ -79,14 +110,6 @@ select{width:100%;padding:11px;border-radius:12px;background:var(--card2);color:
 <section id="yo"></section>
 </main>
 <div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet" id="sheet"></div></div>
-<nav id="nav">
-<button data-s="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V4m0 0h13l-2 4 2 4H4"/></svg>Inicio</button>
-<button data-s="clas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Clasificación</button>
-<button data-s="dias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Días</button>
-<button data-s="karts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6M4 13l3-6h7l3 4h3"/></svg>Karts</button>
-<button data-s="d17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Día D</button>
-<button data-s="yo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Yo</button>
-</nav>
 <script>
 const $=s=>document.querySelector(s);
 const T=t=>t==null?"—":t.toFixed(3);
@@ -164,6 +187,7 @@ fetch("data.json").then(r=>r.json()).then(D=>{
   <h2>Mis tandas</h2>${M.tandas.length?M.tandas.map(t=>`<div class="card"><div class="row" style="padding-top:0"><div class="n"><b>Tanda ${t.tanda} · kart ${t.kart}</b><small>${F(t.fecha)} · ${t.vueltas.length} vueltas · media ${T(t.media)}${t.desv!=null?" · ±"+t.desv.toFixed(2):""}</small></div><div class="t">${T(t.mejor)}</div></div>
    ${line([{c:"#e10600",ys:t.vueltas,xs:t.vueltas.map((_,i)=>"V"+(i+1))}],{h:140,ref:R.tiempo,refLab:"récord"})}</div>`).join(""):`<div class="card empty">Cuando corras, mándame las vueltas de cada tanda y aparecerán aquí.</div>`}`;
   extra(D);
+  blocks();
 }).catch(e=>{console.error(e);$("main").innerHTML=`<div class="card empty">No se pudieron cargar los datos.</div>`});
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -177,6 +201,13 @@ const seco=w=>w.lluvia<0.3&&(w.prob??0)<40;
 function wxStrip(list,race){return`<div class="wx">${list.map(w=>{const d=new Date(w.fecha+"T12:00");const[i]=WMO(w.code);
   return`<div class="wd ${w.fecha==race?"race":""}"><b>${DIAS[d.getDay()]} ${d.getDate()}</b><div class="i">${i}</div>${Math.round(w.max)}° / ${Math.round(w.min)}°<small>${w.prob??0}% lluvia</small>${seco(w)?'<small style="color:var(--green)">seco</small>':'<small style="color:#ff5a52">ojo</small>'}</div>`}).join("")}</div>`}
 
+
+/* agrupa cada título con su contenido para el diseño de 2 columnas en PC */
+function blocks(){document.querySelectorAll("main section").forEach(s=>{
+  if(s.dataset.g==="1")return;const kids=[...s.children];if(!kids.length)return;
+  let cur=document.createElement("div");cur.className="blk full";const out=[cur];
+  kids.forEach(k=>{if(k.tagName==="H2"){cur=document.createElement("div");cur.className="blk";out.push(cur)}cur.appendChild(k)});
+  s.innerHTML="";out.filter(b=>b.children.length).forEach(b=>s.appendChild(b));s.dataset.g="1"})}
 /* ---------- EXTRAS ---------- */
 function openSheet(html){$("#sheet").innerHTML=html;$("#modal").classList.add("on")}
 function pilotSheet(D,name){
