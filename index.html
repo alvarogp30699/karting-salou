@@ -153,7 +153,7 @@ fetch("data.json").then(r=>r.json()).then(D=>{
   <div class="grid">
    <div class="card"><div class="lab">Quedan</div><div class="num" id="cd">${dias} días</div><div class="sub" id="cdsub">hasta el 27/12 a las ${D.cierre||"20:00"}</div></div>
    <div class="card"><div class="lab">Mi mejor</div><div class="num ${yoLider?"green":""}">${T(M.mejor)}</div><div class="sub">${M.mejor==null?"aún sin vueltas":yoLider?"¡vas 1º!":"faltan "+T(M.falta_record)+" s"}</div></div>
-   <div class="card"><div class="lab">Objetivo</div><div class="num">${T(D.objetivo)}</div><div class="sub">mi récord 2026 · kart ${D.mi_record?D.mi_record.kart:"—"}</div></div>
+   <div class="card"><div class="lab">Objetivo</div><div class="num">${T(D.objetivo)}</div><div class="sub">ganar con margen · récord 2026: ${D.mi_record?T(D.mi_record.tiempo):"—"}</div></div>
    <div class="card"><div class="lab">Kart a pedir</div><div class="num">${D.kart_recomendado??"—"}</div><div class="sub">${D.kart_recomendado?"rápido y constante":"faltan datos"}</div></div>
   </div>
   <h2>Avisos</h2><div class="card">${av.map(a=>`<div class="aviso"><span>${a[0]}</span><div>${a[1]}</div></div>`).join("")}</div>
@@ -181,7 +181,7 @@ fetch("data.json").then(r=>r.json()).then(D=>{
   const prog=M.mejor==null||M.vueltas.length<2?null:Math.max(0,Math.min(1,(M.vueltas[0].tiempo-M.mejor)/(M.vueltas[0].tiempo-D.objetivo)));
   $("#yo").innerHTML=`<div class="card hero"><div class="lab">${esc(D.yo)}</div><div class="big">${T(M.mejor)}</div>
    <div class="sub">${M.mejor==null?"Aún sin vueltas: el día 17 a por ello 💪":`Puesto ${M.puesto} del concurso · al récord ${G(M.falta_record)} s`}</div>
-   ${prog!=null?`<div class="bar"><i style="width:${prog*100}%"></i></div><div class="sub" style="margin-top:6px">${Math.round(prog*100)}% hacia mi récord del año (${T(D.objetivo)})</div>`:""}</div>
+   ${prog!=null?`<div class="bar"><i style="width:${prog*100}%"></i></div><div class="sub" style="margin-top:6px">${Math.round(prog*100)}% hacia mi objetivo (${T(D.objetivo)})</div>`:""}</div>
   <div class="grid"><div class="card"><div class="lab">Tandas pagadas</div><div class="num">${M.tandas_pagadas}</div></div>
    <div class="card"><div class="lab">Gastado</div><div class="num">${M.gasto.toFixed(0)} €</div><div class="sub">premio ≈ ${D.jamon} €</div></div></div>
   <h2>Mis tandas</h2>${M.tandas.length?M.tandas.map(t=>`<div class="card"><div class="row" style="padding-top:0"><div class="n"><b>Tanda ${t.tanda} · kart ${t.kart}</b><small>${F(t.fecha)} · ${t.vueltas.length} vueltas · media ${T(t.media)}${t.desv!=null?" · ±"+t.desv.toFixed(2):""}</small></div><div class="t">${T(t.mejor)}</div></div>
