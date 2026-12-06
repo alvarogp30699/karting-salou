@@ -219,6 +219,25 @@ function pilotSheet(D,name){
    <div class="card">${dias.map(x=>`<div class="row">${P(x.pos)}<div class="n"><b>${F(x.f)}</b><small>kart ${x.k}</small></div><div class="t">${T(x.t)}</div></div>`).join("")}</div>
    <button class="btn sec" onclick="$('#modal').classList.remove('on')">Cerrar</button>`)}
 
+
+async function shareList(title,rows,file){
+  const c=document.createElement("canvas"),W=1080,n=Math.min(20,rows.length),H=300+n*92+90;c.width=W;c.height=H;const x=c.getContext("2d");
+  x.fillStyle="#0d0d0f";x.fillRect(0,0,W,H);
+  for(let i=0;i<8;i++)for(let j=0;j<4;j++)if((i+j)%2==0){x.fillStyle="#ffffff10";x.fillRect(W-320+i*40,j*40,40,40)}
+  x.fillStyle="#8b8b96";x.font="600 30px -apple-system,system-ui,sans-serif";x.fillText("KARTING SALOU · XMAS CHALLENGE 2026",60,90);
+  x.fillStyle="#f2f2f4";x.font="700 64px -apple-system,system-ui,sans-serif";x.fillText(title,60,170);
+  x.fillStyle="#8b8b96";x.font="500 28px -apple-system,system-ui,sans-serif";x.fillText("Actualizado "+window.__D.actualizado+" · hasta el 27/12",60,220);
+  rows.slice(0,n).forEach((r,i)=>{const y=290+i*92;
+    x.fillStyle=i%2?"#17171b":"#1f1f25";x.beginPath();x.roundRect(40,y-56,W-80,80,18);x.fill();
+    x.fillStyle=["#f5c542","#c9ccd3","#d08a52"][i]||"#2a2a31";x.beginPath();x.arc(100,y-16,26,0,7);x.fill();
+    x.fillStyle=i<3?"#000":"#f2f2f4";x.font="700 28px -apple-system,system-ui,sans-serif";x.textAlign="center";x.fillText(i+1,100,y-6);
+    x.textAlign="left";x.fillStyle=r.hl?"#ff5a52":"#f2f2f4";x.font="600 36px -apple-system,system-ui,sans-serif";x.fillText(String(r.label).slice(0,22),150,y-12);
+    if(r.sub){x.fillStyle="#8b8b96";x.font="500 22px -apple-system,system-ui,sans-serif";x.fillText(String(r.sub).slice(0,48),150,y+16)}
+    x.textAlign="right";x.font="700 38px ui-monospace,Menlo,monospace";x.fillStyle="#f2f2f4";x.fillText(r.value,W-70,y-4);x.textAlign="left"});
+  x.fillStyle="#e10600";x.fillRect(0,H-12,W,12);
+  const blob=await new Promise(r=>c.toBlob(r,"image/png"));const f=new File([blob],file,{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title})}catch(e){}}
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file;a.click()}}
 async function shareImg(D){
   const c=document.createElement("canvas"),W=1080,rows=Math.min(10,D.clasificacion.length),H=300+rows*92+90;c.width=W;c.height=H;const x=c.getContext("2d");
   x.fillStyle="#0d0d0f";x.fillRect(0,0,W,H);
@@ -238,6 +257,9 @@ async function shareImg(D){
   else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;a.click()}}
 
 function extra(D){
+  window.__D=D;
+  $("#karts").insertAdjacentHTML("afterbegin",`<button class="btn" id="shareK">📤 Compartir karts</button>`);
+  $("#shareK").onclick=()=>shareList("Karts más rápidos",D.karts.map(k=>({label:"Kart "+k.kart+(k.kart==D.kart_recomendado?" ★":""),sub:k.piloto+" · "+k.veces+" vuelta"+(k.veces>1?"s":"")+" · media "+T(k.media),value:T(k.mejor),hl:k.kart==D.kart_recomendado})),"karts-karting.png");
   const PV=D.prevision||{},M=D.mis,R=D.record;
   /* cuenta atrás hasta el cierre */
   const fin=new Date(D.fin+"T"+(D.cierre||"20:00")+":00");
