@@ -175,8 +175,8 @@ fetch("data.json").then(r=>r.json()).then(D=>{
   document.querySelectorAll("#dias .chip").forEach(c=>c.onclick=()=>renderDia(+c.dataset.i));
   renderDia(D.pordia.length-1);
   // KARTS
-  $("#karts").innerHTML=`<h2>Karts por mejor tiempo</h2><div class="card">${D.karts.map((k,i)=>`<div class="row">${P(i+1)}<div class="n"><b>Kart ${k.kart} ${k.kart==D.kart_recomendado?'<span class="tag ok">recomendado</span>':""}</b><small>${esc(k.piloto)} · ${k.veces} vuelta${k.veces>1?"s":""} · media ${T(k.media)}${k.desv!=null?" · ±"+k.desv.toFixed(2):""}</small></div><div class="t">${T(k.mejor)}</div></div>`).join("")}</div>
-  <div class="sub" style="padding:0 6px">El recomendado necesita al menos 3 vueltas por kart.</div>`;
+  $("#karts").innerHTML=`<h2>Karts por mejor tiempo</h2><div class="card">${D.karts.map((k,i)=>`<div class="row">${P(i+1)}<div class="n"><b>Kart ${k.kart} ${k.kart==D.kart_recomendado?'<span class="tag ok">recomendado</span>':""}</b><small>${esc(k.piloto)} · ${k.veces} ${k.veces>1?"veces":"vez"} en top 10 · media ${T(k.media)}${k.desv!=null?" · ±"+k.desv.toFixed(2):""}</small></div><div class="t">${T(k.mejor)}</div></div>`).join("")}</div>
+  <div class="sub" style="padding:0 6px">El recomendado necesita que el kart haya salido al menos 3 veces en el top 10.</div>`;
   // YO
   const prog=M.mejor==null||M.vueltas.length<2?null:Math.max(0,Math.min(1,(M.vueltas[0].tiempo-M.mejor)/(M.vueltas[0].tiempo-D.objetivo)));
   $("#yo").innerHTML=`<div class="card hero"><div class="lab">${esc(D.yo)}</div><div class="big">${T(M.mejor)}</div>
@@ -259,7 +259,7 @@ async function shareImg(D){
 function extra(D){
   window.__D=D;
   $("#karts").insertAdjacentHTML("afterbegin",`<button class="btn" id="shareK">📤 Compartir karts</button>`);
-  $("#shareK").onclick=()=>shareList("Karts más rápidos",D.karts.map(k=>({label:"Kart "+k.kart+(k.kart==D.kart_recomendado?" ★":""),sub:k.piloto+" · "+k.veces+" vuelta"+(k.veces>1?"s":"")+" · media "+T(k.media),value:T(k.mejor),hl:k.kart==D.kart_recomendado})),"karts-karting.png");
+  $("#shareK").onclick=()=>shareList("Karts más rápidos",D.karts.map(k=>({label:"Kart "+k.kart+(k.kart==D.kart_recomendado?" ★":""),sub:k.piloto+" · "+k.veces+(k.veces>1?" veces":" vez")+" en top 10"+" · media "+T(k.media),value:T(k.mejor),hl:k.kart==D.kart_recomendado})),"karts-karting.png");
   const PV=D.prevision||{},M=D.mis,R=D.record;
   /* cuenta atrás hasta el cierre */
   const fin=new Date(D.fin+"T"+(D.cierre||"20:00")+":00");
