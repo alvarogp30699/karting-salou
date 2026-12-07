@@ -135,7 +135,7 @@ function line(points,{h=170,ref=null,refLab=""}={}){
   if(points[0].xs)points[0].xs.forEach((l,i)=>{if(n<=8||i%Math.ceil(n/8)==0)s+=`<text x="${x(i)}" y="${h-4}" text-anchor="middle" fill="#8b8b96" font-size="10">${l}</text>`});
   return s+"</svg>"}
 
-fetch("data.json").then(r=>r.json()).then(D=>{
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{
   $("#upd").textContent="Actualizado "+D.actualizado;
   const fin=new Date(D.fin+"T"+(D.cierre||"20:00")+":00"),hoy=new Date(),dias=Math.max(0,Math.ceil((fin-hoy)/864e5));
   const R=D.record,M=D.mis,last=D.pordia[D.pordia.length-1],prev=D.pordia[D.pordia.length-2];
@@ -170,7 +170,7 @@ fetch("data.json").then(r=>r.json()).then(D=>{
      <div class="card"><div class="lab">Mejor</div><div class="num">${T(d.mejor)}</div><div class="sub">${esc(d.ganador)} · kart ${d.kart}</div></div>
      <div class="card"><div class="lab">Corte top 10</div><div class="num">${T(d.corte)}</div><div class="sub">media ${T(d.media)}</div></div></div>
      ${d.pista?`<div class="card"><span class="tag ${d.pista=="Seco"?"ok":""}">${esc(d.pista)}</span> ${d.temp?esc(d.temp)+" °C":""}</div>`:""}
-     <div class="card">${d.top.map(r=>`<div class="row ${r.piloto==D.yo?"me":""}">${P(r.pos)}<div class="n"><b>${esc(r.piloto)}</b><small>kart ${r.kart}</small></div><div class="t">${T(r.tiempo)}</div></div>`).join("")}${(d.trabajadores||[]).length?`<div class="sub" style="margin-top:6px;opacity:.75">Fuera del ranking oficial: ${d.trabajadores.map(w=>`${esc(w.piloto)} ${T(w.tiempo)} (k${w.kart})`).join(" · ")}</div>`:""}</div>`};
+     <div class="card">${d.top.map(r=>`<div class="row ${r.piloto==D.yo?"me":""}">${P(r.pos)}<div class="n"><b>${esc(r.piloto)}</b><small>kart ${r.kart}</small></div><div class="t">${T(r.tiempo)}</div></div>`).join("")}${(d.trabajadores||[]).filter(w=>!/ranking oficial/.test(w.motivo||"")).length?`<div class="sub" style="margin-top:6px;opacity:.75">Fuera del ranking oficial: ${d.trabajadores.filter(w=>!/ranking oficial/.test(w.motivo||"")).map(w=>`${esc(w.piloto)} ${T(w.tiempo)} (k${w.kart})`).join(" · ")}</div>`:""}</div>`};
   $("#dias").innerHTML=`<h2>Top 10 de cada día</h2><div class="chips">${D.pordia.map((d,i)=>`<button class="chip" data-i="${i}">${F(d.fecha)}</button>`).join("")}</div><div id="diaBox"></div>`;
   document.querySelectorAll("#dias .chip").forEach(c=>c.onclick=()=>renderDia(+c.dataset.i));
   renderDia(D.pordia.length-1);
