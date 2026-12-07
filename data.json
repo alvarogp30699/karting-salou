@@ -1,5 +1,5 @@
 {
- "actualizado": "06/12/2026 21:37",
+ "actualizado": "07/12/2026 16:11",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.9,
@@ -119,16 +119,6 @@
   },
   {
    "pos": 9,
-   "piloto": "GRINCH",
-   "tiempo": 49.935,
-   "kart": 19,
-   "fecha": "2026-12-04",
-   "gap": 0.958,
-   "dias": 1,
-   "yo": false
-  },
-  {
-   "pos": 10,
    "piloto": "El nano",
    "tiempo": 50.01,
    "kart": 11,
@@ -138,7 +128,7 @@
    "yo": false
   },
   {
-   "pos": 11,
+   "pos": 10,
    "piloto": "ironman",
    "tiempo": 50.014,
    "kart": 18,
@@ -148,7 +138,7 @@
    "yo": false
   },
   {
-   "pos": 12,
+   "pos": 11,
    "piloto": "Rich",
    "tiempo": 50.016,
    "kart": 19,
@@ -158,7 +148,7 @@
    "yo": false
   },
   {
-   "pos": 13,
+   "pos": 12,
    "piloto": "Berni",
    "tiempo": 50.039,
    "kart": 2,
@@ -168,7 +158,7 @@
    "yo": false
   },
   {
-   "pos": 14,
+   "pos": 13,
    "piloto": "titusans",
    "tiempo": 50.224,
    "kart": 17,
@@ -178,7 +168,7 @@
    "yo": false
   },
   {
-   "pos": 15,
+   "pos": 14,
    "piloto": "canalda67",
    "tiempo": 50.23,
    "kart": 12,
@@ -188,7 +178,7 @@
    "yo": false
   },
   {
-   "pos": 16,
+   "pos": 15,
    "piloto": "Bing Bong",
    "tiempo": 50.245,
    "kart": 12,
@@ -198,7 +188,7 @@
    "yo": false
   },
   {
-   "pos": 17,
+   "pos": 16,
    "piloto": "Jonathan",
    "tiempo": 50.253,
    "kart": 18,
@@ -208,7 +198,7 @@
    "yo": false
   },
   {
-   "pos": 18,
+   "pos": 17,
    "piloto": "el cactus",
    "tiempo": 50.282,
    "kart": 19,
@@ -218,7 +208,7 @@
    "yo": false
   },
   {
-   "pos": 19,
+   "pos": 18,
    "piloto": "stianxii",
    "tiempo": 50.415,
    "kart": 5,
@@ -228,7 +218,7 @@
    "yo": false
   },
   {
-   "pos": 20,
+   "pos": 19,
    "piloto": "BlackWhite11",
    "tiempo": 50.415,
    "kart": 18,
@@ -238,7 +228,7 @@
    "yo": false
   },
   {
-   "pos": 21,
+   "pos": 20,
    "piloto": "Slag",
    "tiempo": 50.416,
    "kart": 5,
@@ -248,7 +238,7 @@
    "yo": false
   },
   {
-   "pos": 22,
+   "pos": 21,
    "piloto": "Richiii",
    "tiempo": 50.453,
    "kart": 16,
@@ -258,7 +248,7 @@
    "yo": false
   },
   {
-   "pos": 23,
+   "pos": 22,
    "piloto": "jancar",
    "tiempo": 50.456,
    "kart": 18,
@@ -268,7 +258,7 @@
    "yo": false
   },
   {
-   "pos": 24,
+   "pos": 23,
    "piloto": "Skippa",
    "tiempo": 50.492,
    "kart": 10,
@@ -278,7 +268,7 @@
    "yo": false
   },
   {
-   "pos": 25,
+   "pos": 24,
    "piloto": "Doc",
    "tiempo": 50.684,
    "kart": 11,
@@ -288,7 +278,7 @@
    "yo": false
   },
   {
-   "pos": 26,
+   "pos": 25,
    "piloto": "Gonzalez",
    "tiempo": 50.697,
    "kart": 9,
@@ -298,7 +288,7 @@
    "yo": false
   },
   {
-   "pos": 27,
+   "pos": 26,
    "piloto": "nico",
    "tiempo": 50.89,
    "kart": 7,
@@ -308,7 +298,7 @@
    "yo": false
   },
   {
-   "pos": 28,
+   "pos": 27,
    "piloto": "Arguedas",
    "tiempo": 50.924,
    "kart": 9,
@@ -318,7 +308,7 @@
    "yo": false
   },
   {
-   "pos": 29,
+   "pos": 28,
    "piloto": "moya",
    "tiempo": 50.936,
    "kart": 8,
@@ -328,7 +318,7 @@
    "yo": false
   },
   {
-   "pos": 30,
+   "pos": 29,
    "piloto": "maikel",
    "tiempo": 50.968,
    "kart": 19,
@@ -338,7 +328,7 @@
    "yo": false
   },
   {
-   "pos": 31,
+   "pos": 30,
    "piloto": "MARIO BROS",
    "tiempo": 50.993,
    "kart": 19,
@@ -348,7 +338,7 @@
    "yo": false
   },
   {
-   "pos": 32,
+   "pos": 31,
    "piloto": "devil",
    "tiempo": 50.997,
    "kart": 17,
@@ -358,7 +348,7 @@
    "yo": false
   },
   {
-   "pos": 33,
+   "pos": 32,
    "piloto": "Jai",
    "tiempo": 51.538,
    "kart": 18,
@@ -368,7 +358,7 @@
    "yo": false
   },
   {
-   "pos": 34,
+   "pos": 33,
    "piloto": "Orujo",
    "tiempo": 51.718,
    "kart": 13,
@@ -378,7 +368,7 @@
    "yo": false
   },
   {
-   "pos": 35,
+   "pos": 34,
    "piloto": "BFMFJ",
    "tiempo": 51.814,
    "kart": 16,
@@ -388,7 +378,7 @@
    "yo": false
   },
   {
-   "pos": 36,
+   "pos": 35,
    "piloto": "Josh",
    "tiempo": 54.083,
    "kart": 12,
@@ -398,7 +388,7 @@
    "yo": false
   },
   {
-   "pos": 37,
+   "pos": 36,
    "piloto": "Pedro Mirando",
    "tiempo": 54.386,
    "kart": 16,
@@ -492,13 +482,13 @@
    "ganador": "Alvaro",
    "kart": 18,
    "corte": 50.924,
-   "media": 50.285,
+   "media": 50.335,
    "lider": "Alvaro",
    "record": 49.396,
-   "nuevos": 8,
+   "nuevos": 7,
    "pista": "",
    "temp": "",
-   "validos": 8,
+   "validos": 7,
    "top": [
     {
      "pos": 1,
@@ -508,42 +498,36 @@
     },
     {
      "pos": 2,
-     "piloto": "GRINCH",
-     "kart": 19,
-     "tiempo": 49.935
-    },
-    {
-     "pos": 3,
      "piloto": "ironman",
      "kart": 18,
      "tiempo": 50.014
     },
     {
-     "pos": 4,
+     "pos": 3,
      "piloto": "stianxii",
      "kart": 5,
      "tiempo": 50.415
     },
     {
-     "pos": 5,
+     "pos": 4,
      "piloto": "Richiii",
      "kart": 16,
      "tiempo": 50.453
     },
     {
-     "pos": 6,
+     "pos": 5,
      "piloto": "jancar",
      "kart": 18,
      "tiempo": 50.456
     },
     {
-     "pos": 7,
+     "pos": 6,
      "piloto": "Doc",
      "kart": 11,
      "tiempo": 50.684
     },
     {
-     "pos": 8,
+     "pos": 7,
      "piloto": "Arguedas",
      "kart": 9,
      "tiempo": 50.924
@@ -561,6 +545,12 @@
      "kart": 18,
      "tiempo": 49.199,
      "motivo": "Trabajador probando kart"
+    },
+    {
+     "piloto": "GRINCH",
+     "kart": 19,
+     "tiempo": 49.935,
+     "motivo": "No aparece en el ranking oficial"
     }
    ]
   },

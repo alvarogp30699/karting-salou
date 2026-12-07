@@ -6,8 +6,9 @@ import csv, json, re, statistics as st, datetime as dt, os
 from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = {"rumanet"}                       # trabajadores de referencia
-def trabajador(p): return p.lower() in REF or re.fullmatch(r"adultos\s*\d+", p.strip(), re.I) is not None
-def motivo(p): return "Trabajador · récord del circuito" if p.lower() in REF else "Trabajador probando kart"
+EXCL = {"grinch"}                       # fuera del ranking oficial del karting
+def trabajador(p): return p.lower() in REF or p.strip().lower() in EXCL or re.fullmatch(r"adultos\s*\d+", p.strip(), re.I) is not None
+def motivo(p): return "Trabajador · récord del circuito" if p.lower() in REF else "No aparece en el ranking oficial" if p.strip().lower() in EXCL else "Trabajador probando kart"
 
 R = list(csv.DictReader(open(os.path.join(ROOT, "tools/registro.csv"), encoding="utf-8")))
 for r in R: r["pos"] = int(r["pos"]); r["kart"] = int(r["kart"]); r["tiempo"] = float(r["tiempo"]); r["cuenta"] = not trabajador(r["piloto"])
