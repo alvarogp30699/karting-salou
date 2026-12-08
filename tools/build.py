@@ -11,7 +11,7 @@ def trabajador(p): return p.lower() in REF or p.strip().lower() in EXCL or re.fu
 def motivo(p): return "Trabajador · récord del circuito" if p.lower() in REF else "No aparece en el ranking oficial" if p.strip().lower() in EXCL else "Trabajador probando kart"
 
 R = list(csv.DictReader(open(os.path.join(ROOT, "tools/registro.csv"), encoding="utf-8")))
-for r in R: r["pos"] = int(r["pos"]); r["kart"] = int(r["kart"]); r["tiempo"] = float(r["tiempo"]); r["cuenta"] = not trabajador(r["piloto"])
+for r in R: r["pos"] = int(r["pos"]); r["kart"] = int(r["kart"]) if str(r["kart"]).strip() else None; r["tiempo"] = float(r["tiempo"]); r["cuenta"] = not trabajador(r["piloto"])
 V = [r for r in R if r["cuenta"]]
 W = [r for r in R if not r["cuenta"]]
 D = json.load(open(os.path.join(ROOT, "data.json"), encoding="utf-8"))
@@ -43,7 +43,7 @@ for d in days:
                                     for r in sorted([x for x in W if x["captura"] == d], key=lambda x: x["tiempo"])]})
 
 karts = []
-for k in sorted({r["kart"] for r in R}):
+for k in sorted({r["kart"] for r in R if r["kart"] is not None}):
     t = [r["tiempo"] for r in R if r["kart"] == k]; b = min((r for r in R if r["kart"] == k), key=lambda r: r["tiempo"])
     karts.append({"kart": k, "veces": len(t), "mejor": min(t), "piloto": b["piloto"], "media": round(st.mean(t), 3),
                   "desv": round(st.stdev(t), 3) if len(t) > 1 else None,
@@ -60,6 +60,9 @@ if mibest is not None:
     M["puesto"] = sum(1 for c in clasif if not c["yo"] and c["tiempo"] < mibest) + 1
     M["falta_record"] = round(mibest - top["tiempo"], 3)
     M["falta_top10"] = round(max(0, mibest - corte_mes), 3) if corte_mes else None
+    otros = [c for c in clasif if not c["yo"]]
+    M["ventaja"] = round(otros[0]["tiempo"] - mibest, 3) if otros else None
+    M["segundo"] = otros[0]["piloto"] if otros else None
 
 D.update({
     "actualizado": dt.datetime.now(ZoneInfo("Europe/Madrid")).strftime("%d/%m/%Y %H:%M"),
@@ -149,7 +152,7 @@ wp = wb.create_sheet("Pilotos")
 header(wp, ["Piloto", "Tipo", "Mejor (s)", "Media (s)", "Vueltas", "Karts usados"], [20, 26, 11, 11, 9, 16])
 allp = sorted({r["piloto"] for r in R}, key=lambda p: min(r["tiempo"] for r in R if r["piloto"] == p))
 for i, p in enumerate(allp, 2):
-    ks = sorted({r["kart"] for r in R if r["piloto"] == p})
+    ks = sorted({r["kart"] for r in R if r["piloto"] == p and r["kart"] is not None})
     row = [p, "Concursante" if not trabajador(p) else motivo(p), f"=_xlfn.MINIFS({RT},{RP},A{i})", f"=AVERAGEIFS({RT},{RP},A{i})", f"=COUNTIF({RP},A{i})", ", ".join(map(str, ks))]
     for j, v in enumerate(row, 1):
         x = wp.cell(i, j, v); x.font = f(italic=trabajador(p), color="7F7F7F" if trabajador(p) else "000000"); x.border = BD; x.alignment = CEN

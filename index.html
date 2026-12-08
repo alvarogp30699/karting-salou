@@ -112,6 +112,7 @@ select{width:100%;padding:11px;border-radius:12px;background:var(--card2);color:
 <div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet" id="sheet"></div></div>
 <script>
 const $=s=>document.querySelector(s);
+const K=k=>k==null?"—":k;
 const T=t=>t==null?"—":t.toFixed(3);
 const G=g=>g==null?"—":(g>0?"+":g<0?"−":"")+Math.abs(g).toFixed(3);
 const F=d=>{if(!d)return"—";const[y,m,a]=d.split("-");return a+"/"+m};
@@ -148,29 +149,29 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{
   if(prev)av.push(["✂️",`Corte del top 10: ${T(last.corte)} (${G(last.corte-prev.corte)} vs. día anterior)`]);
   if(prev&&last.lider!==prev.lider)av.push(["👑",`Cambio de líder: ahora manda ${esc(last.lider)}`]);
   $("#inicio").innerHTML=`
-  <div class="card hero"><div class="lab">Récord a batir</div><div class="big">${T(R.tiempo)}</div>
-   <div class="sub">${esc(R.piloto)} · kart ${R.kart} · ${F(R.fecha)}</div></div>
+  <div class="card hero"><div class="lab">${R.piloto==D.yo?"🏆 Vas 1º del concurso":"Récord a batir"}</div><div class="big ${R.piloto==D.yo?"green":""}">${T(R.tiempo)}</div>
+   <div class="sub">${R.piloto==D.yo?`Tú · ${F(R.fecha)} · ventaja sobre ${esc(M.segundo||"el 2º")}: ${T(M.ventaja)} s`:`${esc(R.piloto)} · kart ${K(R.kart)} · ${F(R.fecha)}`}</div></div>
   <div class="grid">
    <div class="card"><div class="lab">Quedan</div><div class="num" id="cd">${dias} días</div><div class="sub" id="cdsub">hasta el 27/12 a las ${D.cierre||"20:00"}</div></div>
-   <div class="card"><div class="lab">Mi mejor</div><div class="num ${yoLider?"green":""}">${T(M.mejor)}</div><div class="sub">${M.mejor==null?"aún sin vueltas":yoLider?"¡vas 1º!":"faltan "+T(M.falta_record)+" s"}</div></div>
-   <div class="card"><div class="lab">Objetivo</div><div class="num">${T(D.objetivo)}</div><div class="sub">ganar con margen · récord 2026: ${D.mi_record?T(D.mi_record.tiempo):"—"}</div></div>
+   <div class="card"><div class="lab">Mi mejor</div><div class="num ${yoLider?"green":""}">${T(M.mejor)}</div><div class="sub">${M.mejor==null?"aún sin vueltas":yoLider?"¡vas 1º! +"+T(M.ventaja)+" s":"faltan "+T(M.falta_record)+" s"}</div></div>
+   <div class="card"><div class="lab">Objetivo</div><div class="num">${T(D.objetivo)}</div><div class="sub">${M.mejor!=null&&M.mejor<=D.objetivo?"✅ conseguido":"ganar con margen"} · récord 2026: ${D.mi_record?T(D.mi_record.tiempo):"—"}</div></div>
    <div class="card"><div class="lab">Kart a pedir</div><div class="num">${D.kart_recomendado??"—"}</div><div class="sub">${D.kart_recomendado?"rápido y constante":"faltan datos"}</div></div>
   </div>
   <h2>Avisos</h2><div class="card">${av.map(a=>`<div class="aviso"><span>${a[0]}</span><div>${a[1]}</div></div>`).join("")}</div>
-  <h2>Podio del concurso</h2><div class="card">${D.clasificacion.slice(0,3).map(c=>`<div class="row ${c.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>kart ${c.kart} · ${F(c.fecha)}</small></div><div class="t">${T(c.tiempo)}</div></div>`).join("")}</div>
-  ${D.referencia?`<h2>Referencia del circuito</h2><div class="card"><div class="row"><div class="n"><b>${esc(D.referencia.piloto)} <span class="tag">trabajador</span></b><small>no participa · kart ${D.referencia.kart} · ${F(D.referencia.fecha)}</small></div><div class="t">${T(D.referencia.tiempo)}</div></div><div class="sub" style="margin-top:6px">El líder del concurso está a ${T(D.referencia.gap_lider)} s.${D.mi_record?` Tu récord 2026 (${T(D.mi_record.tiempo)}) está a ${T(Math.round((D.mi_record.tiempo-D.referencia.tiempo)*1000)/1000)} s.`:""} Los «Adultos N» son trabajadores probando karts y tampoco cuentan.</div></div>`:""}
+  <h2>Podio del concurso</h2><div class="card">${D.clasificacion.slice(0,3).map(c=>`<div class="row ${c.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>kart ${K(c.kart)} · ${F(c.fecha)}</small></div><div class="t">${T(c.tiempo)}</div></div>`).join("")}</div>
+  ${D.referencia?`<h2>Referencia del circuito</h2><div class="card"><div class="row"><div class="n"><b>${esc(D.referencia.piloto)} <span class="tag">trabajador</span></b><small>no participa · kart ${K(D.referencia.kart)} · ${F(D.referencia.fecha)}</small></div><div class="t">${T(D.referencia.tiempo)}</div></div><div class="sub" style="margin-top:6px">El líder del concurso está a ${T(D.referencia.gap_lider)} s.${D.mi_record?` Tu récord 2026 (${T(D.mi_record.tiempo)}) está a ${T(Math.round((D.mi_record.tiempo-D.referencia.tiempo)*1000)/1000)} s.`:""} Los «Adultos N» son trabajadores probando karts y tampoco cuentan.</div></div>`:""}
   <h2>Evolución</h2><div class="card">${line([{c:"#e10600",ys:D.pordia.map(d=>d.mejor),xs:D.pordia.map(d=>F(d.fecha))},{c:"#8b8b96",ys:D.pordia.map(d=>d.corte)}],{ref:D.objetivo,refLab:"mi objetivo"})}
    <div class="sub" style="margin-top:8px"><span class="red">●</span> mejor del día &nbsp; <span style="color:#8b8b96">●</span> corte top 10</div></div>`;
   // CLASIFICACIÓN
-  $("#clas").innerHTML=`<h2>Mejor vuelta de cada piloto</h2><div class="card">${D.clasificacion.map(c=>`<div class="row ${c.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>kart ${c.kart} · ${F(c.fecha)} · ${c.dias} día${c.dias>1?"s":""}</small></div><div class="t">${T(c.tiempo)}<small>${c.pos==1?"líder":G(c.gap)}</small></div></div>`).join("")}</div>`;
+  $("#clas").innerHTML=`<h2>Mejor vuelta de cada piloto</h2><div class="card">${D.clasificacion.map(c=>`<div class="row ${c.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>kart ${K(c.kart)} · ${F(c.fecha)} · ${c.dias} día${c.dias>1?"s":""}</small></div><div class="t">${T(c.tiempo)}<small>${c.pos==1?"líder":G(c.gap)}</small></div></div>`).join("")}</div>`;
   // DÍAS
   const renderDia=i=>{const d=D.pordia[i];
     document.querySelectorAll("#dias .chip").forEach((c,j)=>c.classList.toggle("on",j==i));
     $("#diaBox").innerHTML=`<div class="grid" style="margin-bottom:12px">
-     <div class="card"><div class="lab">Mejor</div><div class="num">${T(d.mejor)}</div><div class="sub">${esc(d.ganador)} · kart ${d.kart}</div></div>
+     <div class="card"><div class="lab">Mejor</div><div class="num">${T(d.mejor)}</div><div class="sub">${esc(d.ganador)} · kart ${K(d.kart)}</div></div>
      <div class="card"><div class="lab">Corte top 10</div><div class="num">${T(d.corte)}</div><div class="sub">media ${T(d.media)}</div></div></div>
      ${d.pista?`<div class="card"><span class="tag ${d.pista=="Seco"?"ok":""}">${esc(d.pista)}</span> ${d.temp?esc(d.temp)+" °C":""}</div>`:""}
-     <div class="card">${d.top.map(r=>`<div class="row ${r.piloto==D.yo?"me":""}">${P(r.pos)}<div class="n"><b>${esc(r.piloto)}</b><small>kart ${r.kart}</small></div><div class="t">${T(r.tiempo)}</div></div>`).join("")}${(d.trabajadores||[]).filter(w=>!/ranking oficial/.test(w.motivo||"")).length?`<div class="sub" style="margin-top:6px;opacity:.75">Fuera del ranking oficial: ${d.trabajadores.filter(w=>!/ranking oficial/.test(w.motivo||"")).map(w=>`${esc(w.piloto)} ${T(w.tiempo)} (k${w.kart})`).join(" · ")}</div>`:""}</div>`};
+     <div class="card">${d.top.map(r=>`<div class="row ${r.piloto==D.yo?"me":""}">${P(r.pos)}<div class="n"><b>${esc(r.piloto)}</b><small>kart ${K(r.kart)}</small></div><div class="t">${T(r.tiempo)}</div></div>`).join("")}${(d.trabajadores||[]).filter(w=>!/ranking oficial/.test(w.motivo||"")).length?`<div class="sub" style="margin-top:6px;opacity:.75">Fuera del ranking oficial: ${d.trabajadores.filter(w=>!/ranking oficial/.test(w.motivo||"")).map(w=>`${esc(w.piloto)} ${T(w.tiempo)} (k${w.kart})`).join(" · ")}</div>`:""}</div>`};
   $("#dias").innerHTML=`<h2>Top 10 de cada día</h2><div class="chips">${D.pordia.map((d,i)=>`<button class="chip" data-i="${i}">${F(d.fecha)}</button>`).join("")}</div><div id="diaBox"></div>`;
   document.querySelectorAll("#dias .chip").forEach(c=>c.onclick=()=>renderDia(+c.dataset.i));
   renderDia(D.pordia.length-1);
@@ -184,7 +185,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{
    ${prog!=null?`<div class="bar"><i style="width:${prog*100}%"></i></div><div class="sub" style="margin-top:6px">${Math.round(prog*100)}% hacia mi objetivo (${T(D.objetivo)})</div>`:""}</div>
   <div class="grid"><div class="card"><div class="lab">Tandas pagadas</div><div class="num">${M.tandas_pagadas}</div></div>
    <div class="card"><div class="lab">Gastado</div><div class="num">${M.gasto.toFixed(0)} €</div><div class="sub">premio ≈ ${D.jamon} €</div></div></div>
-  <h2>Mis tandas</h2>${M.tandas.length?M.tandas.map(t=>`<div class="card"><div class="row" style="padding-top:0"><div class="n"><b>Tanda ${t.tanda} · kart ${t.kart}</b><small>${F(t.fecha)} · ${t.vueltas.length} vueltas · media ${T(t.media)}${t.desv!=null?" · ±"+t.desv.toFixed(2):""}</small></div><div class="t">${T(t.mejor)}</div></div>
+  <h2>Mis tandas</h2>${M.tandas.length?M.tandas.map(t=>`<div class="card"><div class="row" style="padding-top:0"><div class="n"><b>Tanda ${t.tanda} · kart ${K(t.kart)}</b><small>${F(t.fecha)} · ${t.vueltas.length} vueltas · media ${T(t.media)}${t.desv!=null?" · ±"+t.desv.toFixed(2):""}</small></div><div class="t">${T(t.mejor)}</div></div>
    ${line([{c:"#e10600",ys:t.vueltas,xs:t.vueltas.map((_,i)=>"V"+(i+1))}],{h:140,ref:R.tiempo,refLab:"récord"})}</div>`).join(""):`<div class="card empty">Cuando corras, mándame las vueltas de cada tanda y aparecerán aquí.</div>`}`;
   extra(D);
   blocks();
@@ -216,7 +217,7 @@ function pilotSheet(D,name){
   const c=D.clasificacion.find(x=>x.piloto==name);
   openSheet(`<div class="lab">Piloto</div><h2 style="margin:4px 0 2px">${esc(name)}</h2><div class="sub">Puesto ${c?c.pos:"—"} · mejor ${T(c&&c.tiempo)} · ${dias.length} día${dias.length!=1?"s":""} en el top 10</div>
    <div class="card" style="margin-top:12px">${line([{c:"#e10600",ys:pts,xs:D.pordia.map(d=>F(d.fecha))}],{ref:D.record.tiempo,refLab:"récord"})}</div>
-   <div class="card">${dias.map(x=>`<div class="row">${P(x.pos)}<div class="n"><b>${F(x.f)}</b><small>kart ${x.k}</small></div><div class="t">${T(x.t)}</div></div>`).join("")}</div>
+   <div class="card">${dias.map(x=>`<div class="row">${P(x.pos)}<div class="n"><b>${F(x.f)}</b><small>kart ${K(x.k)}</small></div><div class="t">${T(x.t)}</div></div>`).join("")}</div>
    <button class="btn sec" onclick="$('#modal').classList.remove('on')">Cerrar</button>`)}
 
 
@@ -278,7 +279,7 @@ function extra(D){
     return`<div class="row"><div class="n"><b>${esc(n)}</b><small>${p25?"2025: "+T(p25[1])+" · ":""}${c?"este año "+c.pos+"º":"aún no aparece"}</small></div><div class="t">${c?T(c.tiempo):'<span class="tag">—</span>'}</div></div>`}).join("")}</div>`);
   // Clasificación: filas tocables + compartir
   $("#clas").innerHTML=`<button class="btn" id="shareBtn">📤 Compartir clasificación</button>
-   <h2>Mejor vuelta de cada piloto</h2><div class="card">${D.clasificacion.map(c=>`<div class="row tap ${c.yo?"me":""}" data-p="${esc(c.piloto)}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)} ${isR(c.piloto)?'<span class="tag bad">rival</span>':""}</b><small>kart ${c.kart} · ${F(c.fecha)} · ${c.dias} día${c.dias>1?"s":""}</small></div><div class="t">${T(c.tiempo)}<small>${c.pos==1?"líder":G(c.gap)}</small></div></div>`).join("")}</div>
+   <h2>Mejor vuelta de cada piloto</h2><div class="card">${D.clasificacion.map(c=>`<div class="row tap ${c.yo?"me":""}" data-p="${esc(c.piloto)}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)} ${isR(c.piloto)?'<span class="tag bad">rival</span>':""}</b><small>kart ${K(c.kart)} · ${F(c.fecha)} · ${c.dias} día${c.dias>1?"s":""}</small></div><div class="t">${T(c.tiempo)}<small>${c.pos==1?"líder":G(c.gap)}</small></div></div>`).join("")}</div>
    <div class="sub" style="padding:0 6px 10px">Toca un piloto para ver su evolución.</div>`;
   document.querySelectorAll("#clas .row.tap").forEach(r=>r.onclick=()=>pilotSheet(D,r.dataset.p));
   $("#shareBtn").onclick=()=>shareImg(D);
@@ -298,7 +299,7 @@ function extra(D){
   $("#d17").innerHTML=`<div class="card hero"><div class="lab">Día D · jueves ${F(race)}</div><div class="big">${dd>0?dd+" días":dd==0?"¡HOY!":"Hecho"}</div><div class="sub">Tiempo a batir: <b>${T(R.tiempo)}</b> · objetivo ${T(D.objetivo)}</div></div>
    <div class="grid"><div class="card"><div class="lab">Meta mínima</div><div class="num">${T(meta)}</div><div class="sub">lo más rápido entre récord actual, previsto y ganador 2025, − 0,05 s</div></div>
    <div class="card"><div class="lab">Kart</div><div class="num">${D.kart_recomendado??D.karts[0].kart}</div><div class="sub">${D.kart_recomendado?"recomendado":"el más rápido por ahora"}</div></div></div>
-   ${D.mi_record?`<div class="card"><div class="lab">Mi referencia</div><div class="sub" style="margin-top:6px">Mi récord del año: <b>${T(D.mi_record.tiempo)}</b> con el kart ${D.mi_record.kart} (${F(D.mi_record.fecha)}). En 2025 gané con ${T(D.record_2025)}, solo 0,077 s por delante del 2º. Si te dan el kart ${D.mi_record.kart}, ¡cógelo!</div></div>`:""}
+   ${D.mi_record?`<div class="card"><div class="lab">Mi referencia</div><div class="sub" style="margin-top:6px">Mi récord del año: <b>${T(D.mi_record.tiempo)}</b> con el kart ${K(D.mi_record.kart)} (${F(D.mi_record.fecha)}). En 2025 gané con ${T(D.record_2025)}, solo 0,077 s por delante del 2º. Si te dan el kart ${K(D.mi_record.kart)}, ¡cógelo!</div></div>`:""}
    <h2>Tiempo ese día</h2><div class="card" id="wxRace"><div class="empty">Cargando…</div></div>
    <h2>Plan de tandas</h2><div class="card">
     <div class="tip"><span>1️⃣</span><div><b>Tanda 1 · referencias.</b> Aprende frenadas y trazadas; no busques el tiempo aún.</div></div>
