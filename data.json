@@ -1,5 +1,5 @@
 {
- "actualizado": "08/12/2026 17:58",
+ "actualizado": "08/12/2026 20:01",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.9,
@@ -51,7 +51,7 @@
    "pos": 2,
    "piloto": "Muñoz",
    "tiempo": 48.529,
-   "kart": null,
+   "kart": 18,
    "fecha": "2026-12-08",
    "gap": 0.305,
    "dias": 1,
@@ -61,7 +61,7 @@
    "pos": 3,
    "piloto": "velasco",
    "tiempo": 48.895,
-   "kart": null,
+   "kart": 18,
    "fecha": "2026-12-08",
    "gap": 0.671,
    "dias": 1,
@@ -81,7 +81,7 @@
    "pos": 5,
    "piloto": "El nano",
    "tiempo": 49.039,
-   "kart": null,
+   "kart": 18,
    "fecha": "2026-12-08",
    "gap": 0.815,
    "dias": 2,
@@ -141,7 +141,7 @@
    "pos": 11,
    "piloto": "ADMA",
    "tiempo": 49.501,
-   "kart": null,
+   "kart": 18,
    "fecha": "2026-12-08",
    "gap": 1.277,
    "dias": 1,
@@ -161,7 +161,7 @@
    "pos": 13,
    "piloto": "nico",
    "tiempo": 49.531,
-   "kart": null,
+   "kart": 7,
    "fecha": "2026-12-08",
    "gap": 1.307,
    "dias": 2,
@@ -181,7 +181,7 @@
    "pos": 15,
    "piloto": "Rubensti07",
    "tiempo": 49.695,
-   "kart": null,
+   "kart": 13,
    "fecha": "2026-12-08",
    "gap": 1.471,
    "dias": 1,
@@ -291,7 +291,7 @@
    "pos": 26,
    "piloto": "Akira",
    "tiempo": 50.245,
-   "kart": null,
+   "kart": 13,
    "fecha": "2026-12-08",
    "gap": 2.021,
    "dias": 1,
@@ -304,7 +304,7 @@
    "kart": 18,
    "fecha": "2026-12-05",
    "gap": 2.029,
-   "dias": 2,
+   "dias": 1,
    "yo": false
   },
   {
@@ -951,14 +951,14 @@
    "mejor": 48.224,
    "ganador": "AlvaroGP99",
    "kart": 18,
-   "corte": 50.299,
-   "media": 49.329,
+   "corte": 50.245,
+   "media": 49.207,
    "lider": "AlvaroGP99",
    "record": 48.224,
    "nuevos": 6,
    "pista": "",
    "temp": "",
-   "validos": 9,
+   "validos": 8,
    "top": [
     {
      "pos": 1,
@@ -969,53 +969,53 @@
     {
      "pos": 2,
      "piloto": "Muñoz",
-     "kart": null,
+     "kart": 18,
      "tiempo": 48.529
     },
     {
      "pos": 3,
      "piloto": "velasco",
-     "kart": null,
+     "kart": 18,
      "tiempo": 48.895
     },
     {
      "pos": 4,
      "piloto": "El nano",
-     "kart": null,
+     "kart": 18,
      "tiempo": 49.039
     },
     {
      "pos": 5,
      "piloto": "ADMA",
-     "kart": null,
+     "kart": 18,
      "tiempo": 49.501
     },
     {
      "pos": 6,
      "piloto": "nico",
-     "kart": null,
+     "kart": 7,
      "tiempo": 49.531
     },
     {
      "pos": 7,
      "piloto": "Rubensti07",
-     "kart": null,
+     "kart": 13,
      "tiempo": 49.695
     },
     {
      "pos": 8,
      "piloto": "Akira",
-     "kart": null,
+     "kart": 13,
      "tiempo": 50.245
-    },
-    {
-     "pos": 9,
-     "piloto": "Jonathan",
-     "kart": null,
-     "tiempo": 50.299
     }
    ],
    "trabajadores": [
+    {
+     "piloto": "Rumanet",
+     "kart": 18,
+     "tiempo": 48.074,
+     "motivo": "Trabajador · récord del circuito"
+    },
     {
      "piloto": "Adultos 18",
      "kart": 18,
@@ -1028,12 +1028,12 @@
  "karts": [
   {
    "kart": 18,
-   "veces": 21,
-   "mejor": 48.224,
-   "piloto": "AlvaroGP99",
-   "media": 49.602,
-   "desv": 0.789,
-   "score": 50.391
+   "veces": 26,
+   "mejor": 48.074,
+   "piloto": "Rumanet",
+   "media": 49.45,
+   "desv": 0.804,
+   "score": 50.253
   },
   {
    "kart": 19,
@@ -1046,12 +1046,21 @@
   },
   {
    "kart": 7,
-   "veces": 2,
+   "veces": 3,
    "mejor": 49.506,
    "piloto": "Ian",
-   "media": 50.198,
-   "desv": 0.979,
-   "score": null
+   "media": 49.976,
+   "desv": 0.792,
+   "score": 50.768
+  },
+  {
+   "kart": 13,
+   "veces": 4,
+   "mejor": 49.695,
+   "piloto": "Rubensti07",
+   "media": 50.609,
+   "desv": 0.861,
+   "score": 51.47
   },
   {
    "kart": 11,
@@ -1124,15 +1133,6 @@
    "media": 50.953,
    "desv": 0.272,
    "score": 51.226
-  },
-  {
-   "kart": 13,
-   "veces": 2,
-   "mejor": 50.777,
-   "piloto": "Matthew Poole",
-   "media": 51.248,
-   "desv": 0.665,
-   "score": null
   },
   {
    "kart": 8,
@@ -1300,10 +1300,10 @@
  "dia_carrera": "2026-12-17",
  "referencia": {
   "piloto": "Rumanet",
-  "tiempo": 48.425,
+  "tiempo": 48.074,
   "kart": 18,
-  "fecha": "2026-12-04",
-  "gap_lider": -0.201
+  "fecha": "2026-12-08",
+  "gap_lider": 0.15
  },
  "noviembre": [
   [
