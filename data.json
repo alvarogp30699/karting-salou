@@ -1,11 +1,11 @@
 {
- "actualizado": "08/12/2026 17:55",
+ "actualizado": "08/12/2026 17:58",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.9,
  "mi_record": {
   "tiempo": 48.224,
-  "kart": null,
+  "kart": 18,
   "fecha": "2026-12-08"
  },
  "record_2025": 48.909,
@@ -33,7 +33,7 @@
  "record": {
   "tiempo": 48.224,
   "piloto": "AlvaroGP99",
-  "kart": null,
+  "kart": 18,
   "fecha": "2026-12-08"
  },
  "clasificacion": [
@@ -41,7 +41,7 @@
    "pos": 1,
    "piloto": "AlvaroGP99",
    "tiempo": 48.224,
-   "kart": null,
+   "kart": 18,
    "fecha": "2026-12-08",
    "gap": 0.0,
    "dias": 1,
@@ -950,7 +950,7 @@
    "fecha": "2026-12-08",
    "mejor": 48.224,
    "ganador": "AlvaroGP99",
-   "kart": null,
+   "kart": 18,
    "corte": 50.299,
    "media": 49.329,
    "lider": "AlvaroGP99",
@@ -963,7 +963,7 @@
     {
      "pos": 1,
      "piloto": "AlvaroGP99",
-     "kart": null,
+     "kart": 18,
      "tiempo": 48.224
     },
     {
@@ -1028,12 +1028,12 @@
  "karts": [
   {
    "kart": 18,
-   "veces": 20,
-   "mejor": 48.425,
-   "piloto": "Rumanet",
-   "media": 49.671,
-   "desv": 0.741,
-   "score": 50.413
+   "veces": 21,
+   "mejor": 48.224,
+   "piloto": "AlvaroGP99",
+   "media": 49.602,
+   "desv": 0.789,
+   "score": 50.391
   },
   {
    "kart": 19,
@@ -1150,97 +1150,97 @@
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 48.224
    },
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 49.657
    },
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 49.585
    },
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 48.68
    },
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 48.511
    },
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 48.578
    },
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 50.04
    },
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 48.337
    },
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 48.838
    },
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 48.332
    },
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 48.257
    },
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 48.545
    },
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 48.34
    },
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 48.263
    },
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 48.237
    },
    {
     "fecha": "2026-12-08",
     "hora": "",
-    "kart": null,
+    "kart": 18,
     "tiempo": 48.452
    }
   ],
@@ -1252,7 +1252,7 @@
    {
     "tanda": 1,
     "fecha": "2026-12-08",
-    "kart": null,
+    "kart": 18,
     "vueltas": [
      48.224,
      49.657,
@@ -1271,7 +1271,7 @@
    {
     "tanda": 2,
     "fecha": "2026-12-08",
-    "kart": null,
+    "kart": 18,
     "vueltas": [
      48.332,
      48.257,
