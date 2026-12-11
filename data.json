@@ -1,5 +1,5 @@
 {
- "actualizado": "10/12/2026 20:02",
+ "actualizado": "11/12/2026 21:01",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.9,
@@ -499,6 +499,16 @@
   },
   {
    "pos": 47,
+   "piloto": "Oriol Gomis",
+   "tiempo": 50.999,
+   "kart": 7,
+   "fecha": "2026-12-11",
+   "gap": 2.775,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 48,
    "piloto": "Orujo",
    "tiempo": 51.085,
    "kart": 5,
@@ -508,7 +518,17 @@
    "yo": false
   },
   {
-   "pos": 48,
+   "pos": 49,
+   "piloto": "encargado de obra",
+   "tiempo": 51.218,
+   "kart": 17,
+   "fecha": "2026-12-11",
+   "gap": 2.994,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 50,
    "piloto": "AJ",
    "tiempo": 51.239,
    "kart": 9,
@@ -518,7 +538,7 @@
    "yo": false
   },
   {
-   "pos": 49,
+   "pos": 51,
    "piloto": "Joan Armengol",
    "tiempo": 51.342,
    "kart": 19,
@@ -528,7 +548,7 @@
    "yo": false
   },
   {
-   "pos": 50,
+   "pos": 52,
    "piloto": "Jai",
    "tiempo": 51.538,
    "kart": 18,
@@ -538,7 +558,7 @@
    "yo": false
   },
   {
-   "pos": 51,
+   "pos": 53,
    "piloto": "Correcaminos",
    "tiempo": 51.56,
    "kart": 10,
@@ -548,7 +568,7 @@
    "yo": false
   },
   {
-   "pos": 52,
+   "pos": 54,
    "piloto": "BFMFJ",
    "tiempo": 51.814,
    "kart": 16,
@@ -558,7 +578,27 @@
    "yo": false
   },
   {
-   "pos": 53,
+   "pos": 55,
+   "piloto": "el gemelo",
+   "tiempo": 52.932,
+   "kart": 2,
+   "fecha": "2026-12-11",
+   "gap": 4.708,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 56,
+   "piloto": "Brayan Rojas",
+   "tiempo": 53.211,
+   "kart": 18,
+   "fecha": "2026-12-11",
+   "gap": 4.987,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 57,
    "piloto": "revochi",
    "tiempo": 53.666,
    "kart": 15,
@@ -568,7 +608,17 @@
    "yo": false
   },
   {
-   "pos": 54,
+   "pos": 58,
+   "piloto": "43204",
+   "tiempo": 53.908,
+   "kart": 13,
+   "fecha": "2026-12-11",
+   "gap": 5.684,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 59,
    "piloto": "Josh",
    "tiempo": 54.083,
    "kart": 12,
@@ -578,7 +628,7 @@
    "yo": false
   },
   {
-   "pos": 55,
+   "pos": 60,
    "piloto": "nacho",
    "tiempo": 54.099,
    "kart": 5,
@@ -588,7 +638,7 @@
    "yo": false
   },
   {
-   "pos": 56,
+   "pos": 61,
    "piloto": "Pedro Mirando",
    "tiempo": 54.386,
    "kart": 16,
@@ -598,7 +648,7 @@
    "yo": false
   },
   {
-   "pos": 57,
+   "pos": 62,
    "piloto": "Jincho",
    "tiempo": 54.652,
    "kart": 1,
@@ -608,12 +658,62 @@
    "yo": false
   },
   {
-   "pos": 58,
+   "pos": 63,
    "piloto": "aissi",
    "tiempo": 54.927,
    "kart": 17,
    "fecha": "2026-12-10",
    "gap": 6.703,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 64,
+   "piloto": "use",
+   "tiempo": 55.518,
+   "kart": 18,
+   "fecha": "2026-12-11",
+   "gap": 7.294,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 65,
+   "piloto": "elmarcha",
+   "tiempo": 56.186,
+   "kart": 7,
+   "fecha": "2026-12-11",
+   "gap": 7.962,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 66,
+   "piloto": "makinillas",
+   "tiempo": 57.793,
+   "kart": 18,
+   "fecha": "2026-12-11",
+   "gap": 9.569,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 67,
+   "piloto": "sag",
+   "tiempo": 58.405,
+   "kart": 5,
+   "fecha": "2026-12-11",
+   "gap": 10.181,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 68,
+   "piloto": "jota",
+   "tiempo": 58.749,
+   "kart": 2,
+   "fecha": "2026-12-11",
+   "gap": 10.525,
    "dias": 1,
    "yo": false
   }
@@ -1161,17 +1261,94 @@
      "motivo": "Trabajador probando kart"
     }
    ]
+  },
+  {
+   "fecha": "2026-12-11",
+   "mejor": 50.999,
+   "ganador": "Oriol Gomis",
+   "kart": 7,
+   "corte": 58.749,
+   "media": 54.892,
+   "lider": "AlvaroGP99",
+   "record": 48.224,
+   "nuevos": 10,
+   "pista": "",
+   "temp": "",
+   "validos": 10,
+   "top": [
+    {
+     "pos": 1,
+     "piloto": "Oriol Gomis",
+     "kart": 7,
+     "tiempo": 50.999
+    },
+    {
+     "pos": 2,
+     "piloto": "encargado de obra",
+     "kart": 17,
+     "tiempo": 51.218
+    },
+    {
+     "pos": 3,
+     "piloto": "el gemelo",
+     "kart": 2,
+     "tiempo": 52.932
+    },
+    {
+     "pos": 4,
+     "piloto": "Brayan Rojas",
+     "kart": 18,
+     "tiempo": 53.211
+    },
+    {
+     "pos": 5,
+     "piloto": "43204",
+     "kart": 13,
+     "tiempo": 53.908
+    },
+    {
+     "pos": 6,
+     "piloto": "use",
+     "kart": 18,
+     "tiempo": 55.518
+    },
+    {
+     "pos": 7,
+     "piloto": "elmarcha",
+     "kart": 7,
+     "tiempo": 56.186
+    },
+    {
+     "pos": 8,
+     "piloto": "makinillas",
+     "kart": 18,
+     "tiempo": 57.793
+    },
+    {
+     "pos": 9,
+     "piloto": "sag",
+     "kart": 5,
+     "tiempo": 58.405
+    },
+    {
+     "pos": 10,
+     "piloto": "jota",
+     "kart": 2,
+     "tiempo": 58.749
+    }
+   ],
+   "trabajadores": []
   }
  ],
  "karts": [
   {
    "kart": 18,
-   "veces": 30,
+   "veces": 33,
    "mejor": 48.074,
    "piloto": "Rumanet",
-   "media": 49.407,
-   "desv": 0.756,
-   "score": 50.163
+   "media": 49.962,
+   "desv": 2.004,
+   "score": 51.966
   },
   {
    "kart": 19,
@@ -1184,21 +1361,21 @@
   },
   {
    "kart": 7,
-   "veces": 4,
+   "veces": 6,
    "mejor": 49.506,
    "piloto": "Ian",
-   "media": 49.869,
-   "desv": 0.681,
-   "score": 50.55
+   "media": 51.11,
+   "desv": 2.582,
+   "score": 53.692
   },
   {
    "kart": 13,
-   "veces": 4,
+   "veces": 5,
    "mejor": 49.695,
    "piloto": "Rubensti07",
-   "media": 50.609,
-   "desv": 0.861,
-   "score": 51.47
+   "media": 51.269,
+   "desv": 1.653,
+   "score": 52.922
   },
   {
    "kart": 11,
@@ -1211,21 +1388,21 @@
   },
   {
    "kart": 2,
-   "veces": 1,
+   "veces": 3,
    "mejor": 50.039,
    "piloto": "Berni",
-   "media": 50.039,
-   "desv": null,
-   "score": null
+   "media": 53.907,
+   "desv": 4.436,
+   "score": 58.343
   },
   {
    "kart": 17,
-   "veces": 3,
+   "veces": 4,
    "mejor": 50.224,
    "piloto": "titusans",
-   "media": 52.049,
-   "desv": 2.522,
-   "score": 54.571
+   "media": 51.841,
+   "desv": 2.101,
+   "score": 53.942
   },
   {
    "kart": 12,
@@ -1247,12 +1424,12 @@
   },
   {
    "kart": 5,
-   "veces": 4,
+   "veces": 5,
    "mejor": 50.415,
    "piloto": "stianxii",
-   "media": 51.504,
-   "desv": 1.759,
-   "score": 53.262
+   "media": 52.884,
+   "desv": 3.442,
+   "score": 56.326
   },
   {
    "kart": 10,
@@ -1300,7 +1477,7 @@
    "score": null
   }
  ],
- "kart_recomendado": 18,
+ "kart_recomendado": 19,
  "mis": {
   "vueltas": [
    {
@@ -1451,7 +1628,7 @@
   "segundo": "Muñoz"
  },
  "prevision": {
-  "dias": 7
+  "dias": 8
  },
  "dia_carrera": "2026-12-17",
  "referencia": {
