@@ -1,5 +1,5 @@
 {
- "actualizado": "12/12/2026 01:42",
+ "actualizado": "12/12/2026 01:51",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.9,
@@ -2685,7 +2685,381 @@
     "gap_pot": 0.98,
     "nivel": ""
    }
-  ]
+  ],
+  "mas": {
+   "por_pos": [
+    {
+     "pos": 1,
+     "mediana": 49.088,
+     "mejor": 48.224,
+     "peor": 49.506
+    },
+    {
+     "pos": 2,
+     "mediana": 49.333,
+     "mejor": 48.529,
+     "peor": 50.016
+    },
+    {
+     "pos": 3,
+     "mediana": 49.881,
+     "mejor": 48.895,
+     "peor": 50.415
+    },
+    {
+     "pos": 4,
+     "mediana": 49.913,
+     "mejor": 49.039,
+     "peor": 50.453
+    },
+    {
+     "pos": 5,
+     "mediana": 50.281,
+     "mejor": 49.501,
+     "peor": 51.085
+    },
+    {
+     "pos": 6,
+     "mediana": 50.492,
+     "mejor": 49.531,
+     "peor": 53.666
+    },
+    {
+     "pos": 7,
+     "mediana": 50.924,
+     "mejor": 49.695,
+     "peor": 54.099
+    },
+    {
+     "pos": 8,
+     "mediana": 51.388,
+     "mejor": 50.245,
+     "peor": 54.652
+    },
+    {
+     "pos": 9,
+     "mediana": 51.718,
+     "mejor": 50.968,
+     "peor": 54.927
+    },
+    {
+     "pos": 10,
+     "mediana": 51.56,
+     "mejor": 50.997,
+     "peor": 54.386
+    }
+   ],
+   "huecos": [
+    {
+     "de": 1,
+     "a": 2,
+     "media": 0.351
+    },
+    {
+     "de": 2,
+     "a": 3,
+     "media": 0.319
+    },
+    {
+     "de": 3,
+     "a": 4,
+     "media": 0.131
+    },
+    {
+     "de": 4,
+     "a": 5,
+     "media": 0.44
+    },
+    {
+     "de": 5,
+     "a": 6,
+     "media": 0.536
+    },
+    {
+     "de": 6,
+     "a": 7,
+     "media": 0.268
+    },
+    {
+     "de": 7,
+     "a": 8,
+     "media": 0.545
+    },
+    {
+     "de": 8,
+     "a": 9,
+     "media": 0.62
+    },
+    {
+     "de": 9,
+     "a": 10,
+     "media": 0.183
+    }
+   ],
+   "semana": [
+    {
+     "dia": "Lunes",
+     "n": 1,
+     "mejor": 49.42,
+     "corte": 51.56
+    },
+    {
+     "dia": "Martes",
+     "n": 1,
+     "mejor": 48.224,
+     "corte": 50.245
+    },
+    {
+     "dia": "Jueves",
+     "n": 2,
+     "mejor": 49.209,
+     "corte": 54.657
+    },
+    {
+     "dia": "Viernes",
+     "n": 1,
+     "mejor": 49.396,
+     "corte": 50.924
+    },
+    {
+     "dia": "Sábado",
+     "n": 1,
+     "mejor": 48.977,
+     "corte": 51.718
+    },
+    {
+     "dia": "Domingo",
+     "n": 1,
+     "mejor": 49.088,
+     "corte": 50.997
+    }
+   ],
+   "fin_semana": {
+    "finde": 49.032,
+    "laborable": 49.396,
+    "n_finde": 2,
+    "n_lab": 5
+   },
+   "dispersion": [
+    {
+     "fecha": "2026-12-03",
+     "rango": 4.88,
+     "lento": false
+    },
+    {
+     "fecha": "2026-12-04",
+     "rango": 1.528,
+     "lento": false
+    },
+    {
+     "fecha": "2026-12-05",
+     "rango": 2.741,
+     "lento": false
+    },
+    {
+     "fecha": "2026-12-06",
+     "rango": 1.909,
+     "lento": false
+    },
+    {
+     "fecha": "2026-12-07",
+     "rango": 2.14,
+     "lento": false
+    },
+    {
+     "fecha": "2026-12-08",
+     "rango": 2.021,
+     "lento": false
+    },
+    {
+     "fecha": "2026-12-10",
+     "rango": 6.014,
+     "lento": false
+    },
+    {
+     "fecha": "2026-12-11",
+     "rango": 7.75,
+     "lento": true
+    }
+   ],
+   "cuota": [
+    {
+     "kart": 18,
+     "top10": 30,
+     "podio": 17,
+     "victorias": 6,
+     "pct": 42.9
+    },
+    {
+     "kart": 19,
+     "top10": 7,
+     "podio": 2,
+     "victorias": 0,
+     "pct": 10.0
+    },
+    {
+     "kart": 7,
+     "top10": 4,
+     "podio": 1,
+     "victorias": 1,
+     "pct": 5.7
+    },
+    {
+     "kart": 5,
+     "top10": 4,
+     "podio": 0,
+     "victorias": 0,
+     "pct": 5.7
+    },
+    {
+     "kart": 16,
+     "top10": 4,
+     "podio": 0,
+     "victorias": 0,
+     "pct": 5.7
+    },
+    {
+     "kart": 13,
+     "top10": 4,
+     "podio": 0,
+     "victorias": 0,
+     "pct": 5.7
+    },
+    {
+     "kart": 12,
+     "top10": 3,
+     "podio": 0,
+     "victorias": 0,
+     "pct": 4.3
+    },
+    {
+     "kart": 9,
+     "top10": 3,
+     "podio": 0,
+     "victorias": 0,
+     "pct": 4.3
+    },
+    {
+     "kart": 17,
+     "top10": 3,
+     "podio": 0,
+     "victorias": 0,
+     "pct": 4.3
+    },
+    {
+     "kart": 10,
+     "top10": 2,
+     "podio": 0,
+     "victorias": 0,
+     "pct": 2.9
+    },
+    {
+     "kart": 11,
+     "top10": 2,
+     "podio": 0,
+     "victorias": 0,
+     "pct": 2.9
+    },
+    {
+     "kart": 2,
+     "top10": 1,
+     "podio": 1,
+     "victorias": 0,
+     "pct": 1.4
+    },
+    {
+     "kart": 8,
+     "top10": 1,
+     "podio": 0,
+     "victorias": 0,
+     "pct": 1.4
+    },
+    {
+     "kart": 15,
+     "top10": 1,
+     "podio": 0,
+     "victorias": 0,
+     "pct": 1.4
+    },
+    {
+     "kart": 1,
+     "top10": 1,
+     "podio": 0,
+     "victorias": 0,
+     "pct": 1.4
+    }
+   ],
+   "hist_record": [
+    {
+     "fecha": "2026-12-03",
+     "piloto": "Ian",
+     "tiempo": 49.506,
+     "kart": 7,
+     "mejora": null
+    },
+    {
+     "fecha": "2026-12-04",
+     "piloto": "Alvaro",
+     "tiempo": 49.396,
+     "kart": 18,
+     "mejora": 0.11
+    },
+    {
+     "fecha": "2026-12-05",
+     "piloto": "pau senna",
+     "tiempo": 48.977,
+     "kart": 18,
+     "mejora": 0.419
+    },
+    {
+     "fecha": "2026-12-08",
+     "piloto": "AlvaroGP99",
+     "tiempo": 48.224,
+     "kart": 18,
+     "mejora": 0.753
+    }
+   ],
+   "repetidores": {
+    "total": 68,
+    "repiten": 5,
+    "pct": 7.4,
+    "lista": [
+     {
+      "piloto": "pau senna",
+      "dias": 2
+     },
+     {
+      "piloto": "Trujilleitor",
+      "dias": 2
+     },
+     {
+      "piloto": "El nano",
+      "dias": 2
+     },
+     {
+      "piloto": "nico",
+      "dias": 2
+     },
+     {
+      "piloto": "Orujo",
+      "dias": 2
+     }
+    ]
+   },
+   "yo": {
+    "n": 16,
+    "mejor": 48.224,
+    "media5": 48.263,
+    "mediana": 48.481,
+    "desv": 0.57,
+    "bajo_485": 50.0,
+    "bajo_record_rival": 9,
+    "limpias": 9,
+    "primera_vuelta": -0.459,
+    "tendencia": -0.005,
+    "malas": 3
+   }
+  }
  },
  "historico": [
   [

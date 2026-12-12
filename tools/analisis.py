@@ -167,3 +167,79 @@ def estadisticas(V, R, days, ME, lentos, historico, noviembre, podio_2025):
     pot.sort(key=lambda x: (orden[x["nivel"]], x["potencial"]))
     return {"evol": evol, "hist": {"bins": bins, "mi": mi, "n": len(ts)}, "heat": {"karts": karts, "dias": days, "t": heat},
             "stats": stats, "potencial": pot}
+
+
+DIAS_ES = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+
+def mas_analisis(V, R, days, ME, lentos, mis):
+    norm = [d for d in days if d not in lentos]
+    por_dia = {d: sorted([r for r in V if r["captura"] == d], key=lambda r: r["tiempo"]) for d in days}
+    # tiempo típico de cada posición del top 10 diario
+    por_pos = []
+    for p in range(1, 11):
+        ts = [por_dia[d][p - 1]["tiempo"] for d in norm if len(por_dia[d]) >= p]
+        if ts: por_pos.append({"pos": p, "mediana": round(st.median(ts), 3), "mejor": min(ts), "peor": max(ts)})
+    # huecos entre posiciones consecutivas
+    huecos = []
+    for p in range(1, 10):
+        g = [por_dia[d][p]["tiempo"] - por_dia[d][p - 1]["tiempo"] for d in norm if len(por_dia[d]) > p]
+        if g: huecos.append({"de": p, "a": p + 1, "media": round(st.mean(g), 3)})
+    # día de la semana y fin de semana
+    sem = []
+    for i, nombre in enumerate(DIAS_ES):
+        ds = [d for d in norm if dt.date.fromisoformat(d).weekday() == i]
+        if ds:
+            sem.append({"dia": nombre, "n": len(ds), "mejor": round(st.median(por_dia[d][0]["tiempo"] for d in ds), 3),
+                        "corte": round(st.median(por_dia[d][-1]["tiempo"] for d in ds), 3)})
+    fds = [d for d in norm if dt.date.fromisoformat(d).weekday() >= 5]; lab = [d for d in norm if dt.date.fromisoformat(d).weekday() < 5]
+    fin_semana = {"finde": round(st.median(por_dia[d][0]["tiempo"] for d in fds), 3) if fds else None,
+                  "laborable": round(st.median(por_dia[d][0]["tiempo"] for d in lab), 3) if lab else None,
+                  "n_finde": len(fds), "n_lab": len(lab)}
+    # dispersión del top 10 (1º a 10º) por día
+    dispersion = [{"fecha": d, "rango": round(por_dia[d][-1]["tiempo"] - por_dia[d][0]["tiempo"], 3), "lento": d in lentos} for d in days]
+    # cuota de cada kart en el top 10 y en el podio (todas las vueltas, sin días lentos)
+    tot = [r for r in R if r["captura"] not in lentos and r["kart"] is not None]
+    cuota = {}
+    for r in tot:
+        c = cuota.setdefault(r["kart"], {"kart": r["kart"], "top10": 0, "podio": 0, "victorias": 0})
+        c["top10"] += 1; c["podio"] += r["pos"] <= 3; c["victorias"] += r["pos"] == 1
+    cuota = sorted(cuota.values(), key=lambda c: -c["top10"])
+    for c in cuota: c["pct"] = round(100 * c["top10"] / len(tot), 1)
+    # historial del récord del concurso
+    hist_rec = []; rec = None
+    for d in days:
+        b = por_dia[d][0]
+        if rec is None or b["tiempo"] < rec:
+            hist_rec.append({"fecha": d, "piloto": b["piloto"], "tiempo": b["tiempo"], "kart": b["kart"], "mejora": round(rec - b["tiempo"], 3) if rec else None})
+            rec = b["tiempo"]
+    # repetidores
+    pil = {}
+    for r in V: pil.setdefault(r["piloto"], set()).add(r["captura"])
+    rep = sorted([{"piloto": p, "dias": len(ds)} for p, ds in pil.items() if len(ds) > 1], key=lambda x: -x["dias"])
+    repetidores = {"total": len(pil), "repiten": len(rep), "pct": round(100 * len(rep) / len(pil), 1) if pil else 0, "lista": rep[:15]}
+    # mis vueltas en detalle
+    yo = None
+    vs = [v["tiempo"] for v in (mis.get("vueltas") or []) if v["tiempo"] < 60]
+    if vs:
+        vs_s = sorted(vs)
+        tandas = mis.get("tandas") or []
+        prim = [t["vueltas"][0] for t in tandas if t["vueltas"]]
+        resto = [x for t in tandas for x in t["vueltas"][1:] if x < 60]
+        slopes = []
+        for t in tandas:
+            v = [x for x in t["vueltas"] if x < 60]
+            if len(v) >= 3:
+                n = len(v); mx = (n - 1) / 2; my = st.mean(v)
+                slopes.append(sum((i - mx) * (x - my) for i, x in enumerate(v)) / sum((i - mx) ** 2 for i in range(n)))
+        yo = {"n": len(vs), "mejor": vs_s[0], "media5": round(st.mean(vs_s[:5]), 3), "mediana": round(st.median(vs), 3),
+              "desv": round(st.stdev(vs), 3) if len(vs) > 1 else None,
+              "bajo_485": round(100 * sum(1 for x in vs if x < 48.5) / len(vs), 1),
+              "bajo_record_rival": None,
+              "limpias": sum(1 for x in vs if x - vs_s[0] <= 0.3),
+              "primera_vuelta": round(st.mean(prim) - st.mean(resto), 3) if prim and resto else None,
+              "tendencia": round(st.mean(slopes), 3) if slopes else None,
+              "malas": sum(1 for x in vs if x - st.median(vs) > 0.8)}
+        rivals = [r["tiempo"] for r in V if r["piloto"] != ME]
+        if rivals: yo["bajo_record_rival"] = sum(1 for x in vs if x < min(rivals))
+    return {"por_pos": por_pos, "huecos": huecos, "semana": sem, "fin_semana": fin_semana, "dispersion": dispersion,
+            "cuota": cuota, "hist_record": hist_rec, "repetidores": repetidores, "yo": yo}

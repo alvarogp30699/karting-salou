@@ -75,9 +75,10 @@ D.update({
 })
 D["prevision"] = {**(D.get("prevision") or {}), "dias": len(days)}
 import sys; sys.path.insert(0, os.path.join(ROOT, "tools"))
-from analisis import analizar, estadisticas
+from analisis import analizar, estadisticas, mas_analisis
 D["analisis"] = analizar(V, W, R, days, ME, dt.datetime.now(ZoneInfo("Europe/Madrid")).date())
 D["analisis"].update(estadisticas(V, R, days, ME, set(D["analisis"]["lentos"]), D.get("historico"), D.get("noviembre"), D.get("podio_2025")))
+D["analisis"]["mas"] = mas_analisis(V, R, days, ME, set(D["analisis"]["lentos"]), D.get("mis") or {})
 # kart recomendado: el más rápido respecto a la mediana de su día, con muestra suficiente
 D["kart_recomendado"] = next((k["kart"] for k in D["analisis"]["karts"] if k["fiable"]), D.get("kart_recomendado"))
 json.dump(D, open(os.path.join(ROOT, "data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
