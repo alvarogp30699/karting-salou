@@ -1,5 +1,5 @@
 {
- "actualizado": "12/12/2026 15:16",
+ "actualizado": "12/12/2026 15:22",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.9,
@@ -3333,6 +3333,28 @@
    48.529,
    18,
    "2026-12-08"
+  ]
+ ],
+ "premios": [
+  [
+   "🥇",
+   "Jamón 5J (+200 €)"
+  ],
+  [
+   "🥈",
+   "Cesta de Navidad (+100 €)"
+  ],
+  [
+   "🥉",
+   "Grand Race"
+  ],
+  [
+   "🏁",
+   "Sprint Race"
+  ],
+  [
+   "🎟️",
+   "Carrera individual"
   ]
  ]
 }
