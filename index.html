@@ -200,7 +200,13 @@ window.addEventListener('offline',()=>{$('#upd').textContent+=' · sin conexión
 const WMO=c=>c==0?["☀️","Despejado"]:c<=2?["🌤️","Poco nuboso"]:c==3?["☁️","Nublado"]:c<=48?["🌫️","Niebla"]:c<=57?["🌦️","Llovizna"]:c<=67?["🌧️","Lluvia"]:c<=77?["🌨️","Nieve"]:c<=82?["🌧️","Chubascos"]:["⛈️","Tormenta"];
 const DIAS=["dom","lun","mar","mié","jue","vie","sáb"];
 let WX=null;
-function getWx(){if(WX)return WX;WX=fetch("https://api.open-meteo.com/v1/forecast?latitude=41.076&longitude=1.131&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&timezone=Europe%2FMadrid&forecast_days=16").then(r=>r.json()).then(j=>j.daily.time.map((t,i)=>({fecha:t,code:j.daily.weathercode[i],max:j.daily.temperature_2m_max[i],min:j.daily.temperature_2m_min[i],lluvia:j.daily.precipitation_sum[i],prob:j.daily.precipitation_probability_max[i],viento:j.daily.wind_speed_10m_max[i]}))).catch(()=>null);return WX}
+function getWx(){if(WX)return WX;WX=fetch("https://api.open-meteo.com/v1/forecast?latitude=41.076&longitude=1.131&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&hourly=precipitation,temperature_2m,relative_humidity_2m&timezone=Europe%2FMadrid&past_days=31&forecast_days=16").then(r=>r.json()).then(j=>{
+  const H=j.hourly,byDay={};H.time.forEach((t,i)=>{const d=t.slice(0,10),h=+t.slice(11,13);(byDay[d]=byDay[d]||[]).push({h,p:H.precipitation[i]||0,t:H.temperature_2m[i],rh:H.relative_humidity_2m[i]})});
+  return j.daily.time.map((t,i)=>{const hs=byDay[t]||[],ab=hs.filter(x=>x.h>=10&&x.h<=20),pre=hs.filter(x=>x.h<10);
+    const lluviaAb=ab.reduce((a,x)=>a+x.p,0),lluviaPre=pre.reduce((a,x)=>a+x.p,0),tAb=ab.length?ab.reduce((a,x)=>a+x.t,0)/ab.length:null,rh=ab.length?ab.reduce((a,x)=>a+x.rh,0)/ab.length:null;
+    const estado=lluviaAb>=1?"Mojada":(lluviaAb>=0.2||lluviaPre>=1)?"Húmeda":"Seca";
+    return{fecha:t,code:j.daily.weathercode[i],max:j.daily.temperature_2m_max[i],min:j.daily.temperature_2m_min[i],lluvia:j.daily.precipitation_sum[i],prob:j.daily.precipitation_probability_max[i],viento:j.daily.wind_speed_10m_max[i],
+      lluviaAb:+lluviaAb.toFixed(1),lluviaPre:+lluviaPre.toFixed(1),tAb:tAb==null?null:+tAb.toFixed(1),rh:rh==null?null:Math.round(rh),estado,frio:tAb!=null&&tAb<12}})}).catch(()=>null);return WX}
 const seco=w=>w.lluvia<0.3&&(w.prob??0)<40;
 function wxStrip(list,race){return`<div class="wx">${list.map(w=>{const d=new Date(w.fecha+"T12:00");const[i]=WMO(w.code);
   return`<div class="wd ${w.fecha==race?"race":""}"><b>${DIAS[d.getDay()]} ${d.getDate()}</b><div class="i">${i}</div>${Math.round(w.max)}° / ${Math.round(w.min)}°<small>${w.prob??0}% lluvia</small>${seco(w)?'<small style="color:var(--green)">seco</small>':'<small style="color:#ff5a52">ojo</small>'}</div>`}).join("")}</div>`}
@@ -418,6 +424,29 @@ function extra(D){
        .map(x=>`<div class="card" style="margin:0"><div class="lab">${x[0]}</div><div class="num" style="font-size:20px">${x[1]}</div><div class="sub">${x[2]}</div></div>`).join("")}</div>
      <div class="card" style="margin-top:12px"><div class="sub">${Y.primera_vuelta!=null&&Y.primera_vuelta<0?"Tu primera vuelta es de las mejores: sales muy fuerte con neumáticos frescos. Aprovecha la 1ª vuelta lanzada de cada tanda. ":""}${Y.tendencia!=null&&Math.abs(Y.tendencia)<0.03?"Dentro de la tanda no te degradas: mantienes el ritmo hasta el final. ":""}${Y.malas?`Tienes ${Y.malas} vueltas malas (tráfico o botes): si las evitas, tu media baja mucho.`:""}</div></div>`);
   }
+
+  /* ---------- PISTA SEGÚN EL TIEMPO (días pasados) ---------- */
+  getWx().then(w=>{if(!w)return;const W={};w.forEach(x=>W[x.fecha]=x);
+    const ico=e=>e=="Mojada"?"🌧️":e=="Húmeda"?"💧":"☀️";
+    // chips de Días
+    document.querySelectorAll("#dias .chip").forEach(c=>{const d=D.pordia[+c.dataset.i];if(d&&W[d.fecha]&&!c.dataset.wx){c.dataset.wx=1;c.textContent=F(d.fecha)+" "+ico(W[d.fecha].estado)}});
+    const showWx=()=>{const i=[...document.querySelectorAll("#dias .chip")].findIndex(c=>c.classList.contains("on"));const d=D.pordia[i];const x=d&&W[d.fecha];if(!x||!$("#diaBox")||$("#diaWx"))return;
+      $("#diaBox").insertAdjacentHTML("afterbegin",`<div class="card" id="diaWx"><div style="display:flex;align-items:center;gap:12px"><div style="font-size:34px">${ico(x.estado)}</div><div><b>Pista ${x.estado.toLowerCase()}${x.frio?" y fría":""}</b><div class="sub">${x.tAb??"—"} °C de media en horario de apertura · lluvia ${x.lluviaAb} mm (antes de abrir ${x.lluviaPre} mm) · humedad ${x.rh??"—"}% · viento ${Math.round(x.viento)} km/h</div></div></div><div class="sub" style="margin-top:6px">Estimado con el tiempo que hizo en Salou ese día (Open-Meteo).</div></div>`)};
+    showWx();document.querySelectorAll("#dias .chip").forEach(c=>c.addEventListener("click",()=>setTimeout(showWx,0)));
+    // análisis en Stats
+    const rows=D.pordia.filter(d=>W[d.fecha]).map(d=>({d,x:W[d.fecha],med:(()=>{const t=d.top.map(r=>r.tiempo).sort((a,b)=>a-b);return t[Math.floor(t.length/2)]})()}));
+    if(!rows.length)return;
+    const grp=e=>rows.filter(r=>r.x.estado==e);const md=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y);return s[Math.floor(s.length/2)]};
+    const sum=["Seca","Húmeda","Mojada"].map(e=>({e,n:grp(e).length,mejor:md(grp(e).map(r=>r.d.mejor)),med:md(grp(e).map(r=>r.med))})).filter(x=>x.n);
+    const lentos=((D.analisis||{}).lentos||[]);
+    const fr=rows.filter(r=>r.x.estado=="Seca"),cold=fr.filter(r=>r.x.frio),warm=fr.filter(r=>!r.x.frio);
+    const tbl=`<table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="color:var(--mut);font-size:11px"><th style="text-align:left">Día</th><th>Pista</th><th>Temp.</th><th style="text-align:right">Mejor</th><th style="text-align:right">Mediana top 10</th></tr>${rows.map(r=>`<tr style="border-top:1px solid var(--line)"><td style="padding:6px 0">${F(r.d.fecha)}${lentos.includes(r.d.fecha)?" 🐢":""}</td><td style="text-align:center">${ico(r.x.estado)}</td><td style="text-align:center">${r.x.tAb??"—"}°</td><td style="text-align:right;font-family:ui-monospace,Menlo,monospace">${T(r.d.mejor)}</td><td style="text-align:right;font-family:ui-monospace,Menlo,monospace">${T(r.med)}</td></tr>`).join("")}</table>`;
+    const concl=lentos.map(f=>{const x=W[f];return x?`${F(f)}: ${x.estado=="Seca"?"la pista estaba seca, así que fue un día de pilotos lentos":"hubo "+x.estado.toLowerCase()+", así que la lentitud fue por la pista"}.`:""}).filter(Boolean).join(" ");
+    $("#stats").insertAdjacentHTML("beforeend",`<h2>Pista y tiempo</h2><div class="card">${sum.map(s=>`<div class="row"><div class="n"><b>${ico(s.e)} Pista ${s.e.toLowerCase()}</b><small>${s.n} día${s.n>1?"s":""} · mediana del top 10 ${T(s.med)}</small></div><div class="t">${T(s.mejor)}<small>mejor típico</small></div></div>`).join("")}
+      ${cold.length&&warm.length?`<div class="sub" style="margin:8px 0">Seca y fría (&lt;12 °C): mejor típico ${T(md(cold.map(r=>r.d.mejor)))} · seca y templada: ${T(md(warm.map(r=>r.d.mejor)))}</div>`:""}
+      ${concl?`<div class="sub" style="margin:8px 0">🐢 ${concl}</div>`:""}${tbl}
+      <div class="sub" style="margin-top:8px">Estado estimado con el tiempo de Salou entre las 10 y las 21 h (Open-Meteo): lluvia ≥1 mm = mojada; algo de lluvia o lluvia de madrugada = húmeda. Es una aproximación, no lo que vio la gente en pista.</div></div>`);
+  });
   // Yo: vueltas en directo
   const LK="vueltasHoy";const load=()=>{try{return JSON.parse(localStorage.getItem(LK)||"[]")}catch(e){return[]}};const save=v=>{try{localStorage.setItem(LK,JSON.stringify(v))}catch(e){}};
   const otros=D.clasificacion.filter(c=>!c.yo);
@@ -454,7 +483,7 @@ function extra(D){
   // tiempo
   getWx().then(w=>{
     if(!w){$("#wxHome").innerHTML=$("#wxRace").innerHTML=`<div class="empty">No se pudo cargar el tiempo.</div>`;return}
-    const fin=w.filter(x=>x.fecha<=D.fin);
+    const hoyS=new Date().toISOString().slice(0,10);const fin=w.filter(x=>x.fecha<=D.fin&&x.fecha>=hoyS);
     const secos=fin.filter(seco).length;
     $("#wxHome").innerHTML=wxStrip(fin,race)+`<div class="sub" style="margin-top:10px">${secos} de ${fin.length} días previstos sin lluvia · el día D va marcado en rojo.</div>`;
     const r=w.find(x=>x.fecha==race);
