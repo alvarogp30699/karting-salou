@@ -1903,9 +1903,8 @@
    "media_mejor_rival": 49.029,
    "desv": 0.41,
    "p_dia": 0.02472,
-   "dias_quedan": 11,
+   "dias_quedan": 10,
    "quedan": [
-    12,
     13,
     17,
     18,
@@ -1917,19 +1916,19 @@
     26,
     27
    ],
-   "p_total": 0.2407,
+   "p_total": 0.2214,
    "umbrales": [
     {
      "tiempo": 48.2,
-     "prob": 0.2128
+     "prob": 0.1955
     },
     {
      "tiempo": 48.1,
-     "prob": 0.1212
+     "prob": 0.1109
     },
     {
      "tiempo": 48.0,
-     "prob": 0.0642
+     "prob": 0.0585
     }
    ]
   },

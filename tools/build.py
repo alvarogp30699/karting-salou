@@ -76,7 +76,9 @@ D.update({
 D["prevision"] = {**(D.get("prevision") or {}), "dias": len(days)}
 import sys; sys.path.insert(0, os.path.join(ROOT, "tools"))
 from analisis import analizar, estadisticas, mas_analisis
-D["analisis"] = analizar(V, W, R, days, ME, dt.datetime.now(ZoneInfo("Europe/Madrid")).date())
+_now = dt.datetime.now(ZoneInfo("Europe/Madrid"))
+_hoy = _now.date() + dt.timedelta(days=1) if _now.hour >= 21 or (_now.hour >= 20 and _now.date().day in (3,6,7,8,10,13,17,20,21,22,27)) else _now.date()  # tras el cierre, cuenta desde mañana
+D["analisis"] = analizar(V, W, R, days, ME, _hoy)
 D["analisis"].update(estadisticas(V, R, days, ME, set(D["analisis"]["lentos"]), D.get("historico"), D.get("noviembre"), D.get("podio_2025")))
 D["analisis"]["mas"] = mas_analisis(V, R, days, ME, set(D["analisis"]["lentos"]), D.get("mis") or {})
 # kart recomendado: el más rápido respecto a la mediana de su día, con muestra suficiente
