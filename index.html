@@ -227,7 +227,8 @@ function blocks(){document.querySelectorAll("main section").forEach(s=>{
 /* ---------- REORGANIZACIÓN: Inicio solo con lo esencial ---------- */
 function moveSec(from,title,to,where="beforeend"){const s=$(from);if(!s)return;const h2=[...s.querySelectorAll(":scope > h2")].find(x=>x.textContent.trim()==title);if(!h2)return;
   const grp=[h2];let n=h2.nextElementSibling;while(n&&n.tagName!=="H2"){grp.push(n);n=n.nextElementSibling}
-  const dst=$(to);if(where==="afterbegin")grp.reverse().forEach(e=>dst.prepend(e));else grp.forEach(e=>dst.appendChild(e))}
+  const dst=$(to);if(where.startsWith("before:")){const t=[...dst.querySelectorAll(":scope > h2")].find(x=>x.textContent.trim()==where.slice(7));if(t){grp.forEach(e=>dst.insertBefore(e,t));return}}
+  if(where==="afterbegin")grp.reverse().forEach(e=>dst.prepend(e));else grp.forEach(e=>dst.appendChild(e))}
 function dropSec(from,title){const s=$(from);const h2=[...s.querySelectorAll(":scope > h2")].find(x=>x.textContent.trim()==title);if(!h2)return;let n=h2.nextElementSibling;while(n&&n.tagName!=="H2"){const x=n;n=n.nextElementSibling;x.remove()}h2.remove()}
 function reorganizar(D){
   // Rivales: todo lo de rivales en una pestaña
@@ -237,7 +238,7 @@ function reorganizar(D){
   // Duplicados u obsoletos en Inicio
   ["Evolución","Xmas Challenge 2025","Previsión para el 27/12"].forEach(t=>dropSec("#inicio",t));
   // El tiempo, a Día D
-  moveSec("#inicio","Tiempo en Salou","#d17","afterbegin");
+  moveSec("#inicio","Tiempo en Salou","#d17","before:Tiempo ese día");
   // Karts, al principio de Stats
   const st=$("#stats"),ks=[...$("#karts").children];const anchor=[...st.querySelectorAll(":scope > h2")].find(x=>x.textContent=="Karts día a día")||st.firstChild;
   st.insertBefore(Object.assign(document.createElement("h2"),{textContent:"Karts"}),anchor);
@@ -336,11 +337,12 @@ function extra(D){
    <h2>Tiempo en Salou</h2><div class="card" id="wxHome"><div class="empty">Cargando previsión…</div></div>`);
   // Día D
   const race=D.dia_carrera,rd=new Date(race+"T17:00:00"),dd=Math.ceil((rd-new Date())/864e5);
-  const meta=Math.min(R.tiempo,PV.record??R.tiempo,D.record_2025??99)-0.05;
+  const _sg=((D.analisis||{}).seguimiento||[])[0],_aj=_sg&&_sg.ajuste;const yoL=D.mis.mejor!=null&&D.mis.mejor<=R.tiempo;
+  const meta=yoL?(_aj?Math.min(_aj.optimista,D.mis.mejor):D.mis.mejor-0.1):R.tiempo-0.05;
   const ck=JSON.parse((()=>{try{return localStorage.getItem("ck17")}catch(e){return null}})()||"{}");
   const items=["Mirar el tiempo la noche antes","Ropa cómoda y zapatillas cerradas","Pedir el kart recomendado","Comprar 2–3 tandas seguidas","Captura de mis vueltas al acabar cada tanda","Captura del top 10 del día"];
-  $("#d17").innerHTML=`<div class="card hero"><div class="lab">Día D · jueves ${F(race)}</div><div class="big">${dd>0?dd+" días":dd==0?"¡HOY!":"Hecho"}</div><div class="sub">Tiempo a batir: <b>${T(R.tiempo)}</b> · objetivo ${T(D.objetivo)}</div></div>
-   <div class="grid"><div class="card"><div class="lab">Meta mínima</div><div class="num">${T(meta)}</div><div class="sub">lo más rápido entre récord actual, previsto y ganador 2025, − 0,05 s</div></div>
+  $("#d17").innerHTML=`<div class="card hero"><div class="lab">Día D · ${["domingo","lunes","martes","miércoles","jueves","viernes","sábado"][new Date(race+"T12:00").getDay()]} ${F(race)}</div><div class="big">${dd>0?dd+" días":dd==0?"¡HOY!":"Hecho"}</div><div class="sub">${yoL?`Vas 1º con <b>${T(D.mis.mejor)}</b> · a defender`:`Tiempo a batir: <b>${T(R.tiempo)}</b>`} · alternativas si hace falta adelantarse: lunes 21 o martes 22</div></div>
+   <div class="grid"><div class="card"><div class="lab">Tiempo para estar a salvo</div><div class="num">${T(meta)}</div><div class="sub">${yoL&&_aj?"por debajo del límite optimista de "+esc(_sg.piloto):yoL?"mejorar tu marca":"récord − 0,05 s"}</div></div>
    <div class="card"><div class="lab">Kart</div><div class="num">${D.kart_recomendado??D.karts[0].kart}</div><div class="sub">${D.kart_recomendado?"recomendado":"el más rápido por ahora"}</div></div></div>
    ${D.mi_record?`<div class="card"><div class="lab">Mi referencia</div><div class="sub" style="margin-top:6px">Mi récord del año: <b>${T(D.mi_record.tiempo)}</b> con el kart ${K(D.mi_record.kart)} (${F(D.mi_record.fecha)}). En 2025 gané con ${T(D.record_2025)}, solo 0,077 s por delante del 2º. Si te dan el kart ${K(D.mi_record.kart)}, ¡cógelo!</div></div>`:""}
    <h2>Días que abre el karting</h2><div class="card"><div class="chips" style="flex-wrap:wrap">${abiertosQuedan().map(d=>`<span class="chip ${d==race?"on":""}" style="cursor:default">${["dom","lun","mar","mié","jue","vie","sáb"][new Date(d+"T12:00").getDay()]} ${F(d)} · ${HORARIO[d]}</span>`).join("")}</div><div class="sub">Cerrado: 14, 15, 16, 24 y 25. Horario de kartingsalou.com.</div></div>
