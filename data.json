@@ -1,5 +1,5 @@
 {
- "actualizado": "12/12/2026 01:31",
+ "actualizado": "12/12/2026 01:32",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.9,
@@ -1757,20 +1757,16 @@
    "p_total": 0.0551,
    "umbrales": [
     {
-     "tiempo": 48.4,
-     "prob": 0.1959
-    },
-    {
-     "tiempo": 48.3,
-     "prob": 0.099
-    },
-    {
      "tiempo": 48.2,
      "prob": 0.0453
     },
     {
      "tiempo": 48.1,
      "prob": 0.0189
+    },
+    {
+     "tiempo": 48.0,
+     "prob": 0.0073
     }
    ]
   },

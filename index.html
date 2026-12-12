@@ -328,7 +328,7 @@ function extra(D){
     firstH.insertAdjacentHTML("beforebegin",`<h2>¿Me quitan el jamón?</h2><div class="card">
      <div class="lab">Probabilidad de que un rival baje de ${T(pr.mi_mejor)} antes del 27</div><div class="big ${col}" style="font-size:40px">${pct(pr.p_total)}</div>
      <div class="sub">${pr.dias_quedan} días abiertos por delante · un día normal el mejor rival hace ${T(pr.media_mejor_rival)} ± ${pr.desv.toFixed(2)} s</div>
-     <div style="margin-top:10px">${pr.umbrales.map(u=>`<div class="row" style="padding:7px 4px"><div class="n"><small>Si mejoras hasta</small><b>${T(u.tiempo)}</b></div><div class="t">${pct(u.prob)}</div></div>`).join("")}</div>
+     <div style="margin-top:10px">${pr.umbrales.map(u=>`<div class="row" style="padding:7px 4px"><div class="n"><small>Si bajas a</small><b>${T(u.tiempo)}</b></div><div class="t">${pct(u.prob)}</div></div>`).join("")}</div>
      <div class="sub" style="margin-top:6px">Estimación con ${pr.dias_base} días normales (sin días lentos). Orientativa: un piloto muy rápido que aparezca de golpe no sale en los números.</div></div>`)}
   // rivales en forma (sustituye a la lista fija)
   const rvH=[...document.querySelectorAll("#inicio h2")].find(x=>x.textContent=="Rivales a vigilar");

@@ -27,7 +27,7 @@ def analizar(V, W, R, days, ME, hoy):
         p_dia = phi((mi - mu) / sd)
         p_tot = 1 - (1 - p_dia) ** len(quedan)
         umbrales = []
-        for u in (48.4, 48.3, 48.2, 48.1):
+        for u in [x for x in (48.2, 48.1, 48.0, 47.9) if x < mi][:3]:
             pu = 1 - (1 - phi((u - mu) / sd)) ** len(quedan)
             umbrales.append({"tiempo": u, "prob": round(pu, 4)})
         prob = {"mi_mejor": mi, "dias_base": len(rb), "media_mejor_rival": round(mu, 3), "desv": round(sd, 3),
