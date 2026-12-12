@@ -142,23 +142,28 @@ def estadisticas(V, R, days, ME, lentos, historico, noviembre, podio_2025):
              "mayor_mejora": {"piloto": mm[0], "mejora": mm[1]} if mm else None,
              "media_top10": round(st.mean(ts), 3) if ts else None, "percentil_yo": percentil,
              "pilotos_bajo_49": sum(1 for rs in pil.values() if min(r["tiempo"] for r in rs) < 49)}
-    # potencial de rivales: mejor de diciembre vs mejor histórico conocido
-    hist = {h[0].lower(): h[1] for h in (historico or [])}
+    # potencial de rivales: lo que cuenta es diciembre; el histórico solo avisa
+    hist = {h[0].lower(): h for h in (historico or [])}
     nov = {n[0].lower(): n[1] for n in (noviembre or [])}
+    def es_verano(f): return f is not None and 5 <= int(f[5:7]) <= 9
     pot = []
-    for p, rs in pil.items():
-        if p == ME: continue
-        bd = min(r["tiempo"] for r in rs)
-        hb = hist.get(p.lower()); nb = nov.get(p.lower())
-        cand = [x for x in (bd, hb, nb) if x]
-        best_known = min(cand)
-        if mi and best_known - mi <= 1.0:
-            pot.append({"piloto": p, "diciembre": bd, "historico": hb, "noviembre": nb, "potencial": best_known,
-                        "gap_dic": round(bd - mi, 3), "gap_pot": round(best_known - mi, 3)})
-    for h in (historico or []):  # históricos rápidos que aún no han corrido en diciembre
-        if h[0] != ME and h[0].lower() not in {p.lower() for p in pil} and h[0].lower() not in ("rumanet",) and not h[0].lower().startswith("adultos") and mi and h[1] - mi <= 1.0:
-            pot.append({"piloto": h[0], "diciembre": None, "historico": h[1], "noviembre": nov.get(h[0].lower()), "potencial": h[1],
-                        "gap_dic": None, "gap_pot": round(h[1] - mi, 3)})
-    pot.sort(key=lambda x: x["potencial"])
+    nombres = {p.lower() for p in pil}
+    cands = [(p, min(r["tiempo"] for r in rs)) for p, rs in pil.items() if p != ME]
+    cands += [(h[0], None) for h in (historico or []) if h[0].lower() not in nombres and h[0] != ME]
+    for p, bd in cands:
+        if p.lower() == "rumanet" or p.lower().startswith("adultos"): continue
+        h = hist.get(p.lower()); hb = h[1] if h else None; hf = h[3] if h and len(h) > 3 else None
+        nb = nov.get(p.lower())
+        ref = bd if bd is not None else min(x for x in (hb, nb) if x) if (hb or nb) else None
+        if ref is None or not mi or ref - mi > 1.0: continue
+        gap_dic = round(bd - mi, 3) if bd is not None else None
+        if bd is not None and gap_dic <= 0.35: nivel = "peligro"
+        elif bd is None and hb and hb - mi <= 0.25 and not es_verano(hf): nivel = "ojo si aparece"
+        elif bd is None and hb and hb - mi <= 0.25: nivel = "rápido en verano"
+        else: nivel = ""
+        pot.append({"piloto": p, "diciembre": bd, "historico": hb, "fecha_hist": hf, "verano": es_verano(hf), "noviembre": nb,
+                    "potencial": ref, "gap_dic": gap_dic, "gap_pot": round(ref - mi, 3), "nivel": nivel})
+    orden = {"peligro": 0, "ojo si aparece": 1, "rápido en verano": 2, "": 3}
+    pot.sort(key=lambda x: (orden[x["nivel"]], x["potencial"]))
     return {"evol": evol, "hist": {"bins": bins, "mi": mi, "n": len(ts)}, "heat": {"karts": karts, "dias": days, "t": heat},
             "stats": stats, "potencial": pot}

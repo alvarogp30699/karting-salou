@@ -1,5 +1,5 @@
 {
- "actualizado": "12/12/2026 01:39",
+ "actualizado": "12/12/2026 01:42",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.9,
@@ -2542,112 +2542,148 @@
   },
   "potencial": [
    {
-    "piloto": "sito93",
-    "diciembre": null,
-    "historico": 48.223,
+    "piloto": "Muñoz",
+    "diciembre": 48.529,
+    "historico": 48.529,
+    "fecha_hist": "2026-12-08",
+    "verano": false,
     "noviembre": null,
-    "potencial": 48.223,
-    "gap_dic": null,
-    "gap_pot": -0.001
-   },
-   {
-    "piloto": "Dani16",
-    "diciembre": null,
-    "historico": 48.307,
-    "noviembre": null,
-    "potencial": 48.307,
-    "gap_dic": null,
-    "gap_pot": 0.083
-   },
-   {
-    "piloto": "JEREMY",
-    "diciembre": null,
-    "historico": 48.333,
-    "noviembre": null,
-    "potencial": 48.333,
-    "gap_dic": null,
-    "gap_pot": 0.109
+    "potencial": 48.529,
+    "gap_dic": 0.305,
+    "gap_pot": 0.305,
+    "nivel": "peligro"
    },
    {
     "piloto": "Daniel452",
     "diciembre": null,
     "historico": 48.381,
+    "fecha_hist": "2026-10-31",
+    "verano": false,
     "noviembre": null,
     "potencial": 48.381,
     "gap_dic": null,
-    "gap_pot": 0.157
+    "gap_pot": 0.157,
+    "nivel": "ojo si aparece"
    },
    {
-    "piloto": "pau senna",
-    "diciembre": 48.913,
-    "historico": 48.432,
+    "piloto": "sito93",
+    "diciembre": null,
+    "historico": 48.223,
+    "fecha_hist": "2026-07-11",
+    "verano": true,
     "noviembre": null,
-    "potencial": 48.432,
-    "gap_dic": 0.689,
-    "gap_pot": 0.208
+    "potencial": 48.223,
+    "gap_dic": null,
+    "gap_pot": -0.001,
+    "nivel": "rápido en verano"
+   },
+   {
+    "piloto": "Dani16",
+    "diciembre": null,
+    "historico": 48.307,
+    "fecha_hist": "2026-08-19",
+    "verano": true,
+    "noviembre": null,
+    "potencial": 48.307,
+    "gap_dic": null,
+    "gap_pot": 0.083,
+    "nivel": "rápido en verano"
+   },
+   {
+    "piloto": "JEREMY",
+    "diciembre": null,
+    "historico": 48.333,
+    "fecha_hist": "2026-05-21",
+    "verano": true,
+    "noviembre": null,
+    "potencial": 48.333,
+    "gap_dic": null,
+    "gap_pot": 0.109,
+    "nivel": "rápido en verano"
    },
    {
     "piloto": "zotak",
     "diciembre": null,
     "historico": 48.439,
+    "fecha_hist": "2026-05-24",
+    "verano": true,
     "noviembre": null,
     "potencial": 48.439,
     "gap_dic": null,
-    "gap_pot": 0.215
-   },
-   {
-    "piloto": "Muñoz",
-    "diciembre": 48.529,
-    "historico": 48.529,
-    "noviembre": null,
-    "potencial": 48.529,
-    "gap_dic": 0.305,
-    "gap_pot": 0.305
+    "gap_pot": 0.215,
+    "nivel": "rápido en verano"
    },
    {
     "piloto": "velasco",
     "diciembre": 48.895,
     "historico": null,
+    "fecha_hist": null,
+    "verano": false,
     "noviembre": null,
     "potencial": 48.895,
     "gap_dic": 0.671,
-    "gap_pot": 0.671
+    "gap_pot": 0.671,
+    "nivel": ""
+   },
+   {
+    "piloto": "pau senna",
+    "diciembre": 48.913,
+    "historico": 48.432,
+    "fecha_hist": "2026-05-21",
+    "verano": true,
+    "noviembre": null,
+    "potencial": 48.913,
+    "gap_dic": 0.689,
+    "gap_pot": 0.689,
+    "nivel": ""
    },
    {
     "piloto": "El nano",
     "diciembre": 49.039,
     "historico": null,
+    "fecha_hist": null,
+    "verano": false,
     "noviembre": null,
     "potencial": 49.039,
     "gap_dic": 0.815,
-    "gap_pot": 0.815
+    "gap_pot": 0.815,
+    "nivel": ""
    },
    {
     "piloto": "Donald Trump",
     "diciembre": 49.088,
     "historico": null,
+    "fecha_hist": null,
+    "verano": false,
     "noviembre": null,
     "potencial": 49.088,
     "gap_dic": 0.864,
-    "gap_pot": 0.864
+    "gap_pot": 0.864,
+    "nivel": ""
    },
    {
     "piloto": "luismi790",
     "diciembre": 49.121,
     "historico": null,
+    "fecha_hist": null,
+    "verano": false,
     "noviembre": null,
     "potencial": 49.121,
     "gap_dic": 0.897,
-    "gap_pot": 0.897
+    "gap_pot": 0.897,
+    "nivel": ""
    },
    {
     "piloto": "Tonite",
     "diciembre": 49.204,
     "historico": null,
+    "fecha_hist": null,
+    "verano": false,
     "noviembre": null,
     "potencial": 49.204,
     "gap_dic": 0.98,
-    "gap_pot": 0.98
+    "gap_pot": 0.98,
+    "nivel": ""
    }
   ]
  },
