@@ -114,6 +114,9 @@ select{width:100%;padding:11px;border-radius:12px;background:var(--card2);color:
 <div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('on')"><div class="sheet" id="sheet"></div></div>
 <script>
 const $=s=>document.querySelector(s);
+// Días que abre el karting hasta el final (kartingsalou.com/contacto)
+const HORARIO={"2026-12-12":"21:00","2026-12-13":"20:00","2026-12-17":"20:00","2026-12-18":"21:00","2026-12-19":"21:00","2026-12-20":"20:00","2026-12-21":"20:00","2026-12-22":"20:00","2026-12-23":"21:00","2026-12-26":"21:00","2026-12-27":"20:00"};
+const abiertosQuedan=()=>{const n=new Date(),hoy=n.toISOString().slice(0,10),hm=n.toTimeString().slice(0,5);return Object.entries(HORARIO).filter(([d,c])=>d>hoy||(d==hoy&&hm<c)).map(([d])=>d)};
 const K=k=>k==null?"—":k;
 const T=t=>t==null?"—":t.toFixed(3);
 const G=g=>g==null?"—":(g>0?"+":g<0?"−":"")+Math.abs(g).toFixed(3);
@@ -154,7 +157,8 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{
   <div class="card hero"><div class="lab">${R.piloto==D.yo?"🏆 Vas 1º del concurso":"Récord a batir"}</div><div class="big ${R.piloto==D.yo?"green":""}">${T(R.tiempo)}</div>
    <div class="sub">${R.piloto==D.yo?`Tú · ${F(R.fecha)} · ventaja sobre ${esc(M.segundo||"el 2º")}: ${T(M.ventaja)} s`:`${esc(R.piloto)} · kart ${K(R.kart)} · ${F(R.fecha)}`}</div></div>
   <div class="grid">
-   <div class="card"><div class="lab">Quedan</div><div class="num" id="cd">${dias} días</div><div class="sub" id="cdsub">hasta el 27/12 a las ${D.cierre||"20:00"}</div></div>
+   <div class="card"><div class="lab">Días de pista</div><div class="num">${abiertosQuedan().length}</div><div class="sub">abiertos hasta el 27/12${(()=>{const q=abiertosQuedan()[0];if(!q)return"";return q==new Date().toISOString().slice(0,10)?" · hoy abierto hasta las "+HORARIO[q]:" · próximo: "+F(q)})()}</div></div>
+   <div class="card"><div class="lab">Cierre del concurso</div><div class="num" id="cd">${dias} días</div><div class="sub" id="cdsub">27/12 a las ${D.cierre||"20:00"}</div></div>
    <div class="card"><div class="lab">Mi mejor</div><div class="num ${yoLider?"green":""}">${T(M.mejor)}</div><div class="sub">${M.mejor==null?"aún sin vueltas":yoLider?"¡vas 1º! +"+T(M.ventaja)+" s":"faltan "+T(M.falta_record)+" s"}</div></div>
    <div class="card"><div class="lab">Objetivo</div><div class="num">${T(D.objetivo)}</div><div class="sub">${M.mejor!=null&&M.mejor<=D.objetivo?"✅ conseguido":"ganar con margen"} · récord 2026: ${D.mi_record?T(D.mi_record.tiempo):"—"}</div></div>
    <div class="card"><div class="lab">Kart a pedir</div><div class="num">${D.kart_recomendado??"—"}</div><div class="sub">${D.kart_recomendado?"rápido y constante":"faltan datos"}</div></div>
@@ -310,6 +314,7 @@ function extra(D){
    <div class="grid"><div class="card"><div class="lab">Meta mínima</div><div class="num">${T(meta)}</div><div class="sub">lo más rápido entre récord actual, previsto y ganador 2025, − 0,05 s</div></div>
    <div class="card"><div class="lab">Kart</div><div class="num">${D.kart_recomendado??D.karts[0].kart}</div><div class="sub">${D.kart_recomendado?"recomendado":"el más rápido por ahora"}</div></div></div>
    ${D.mi_record?`<div class="card"><div class="lab">Mi referencia</div><div class="sub" style="margin-top:6px">Mi récord del año: <b>${T(D.mi_record.tiempo)}</b> con el kart ${K(D.mi_record.kart)} (${F(D.mi_record.fecha)}). En 2025 gané con ${T(D.record_2025)}, solo 0,077 s por delante del 2º. Si te dan el kart ${K(D.mi_record.kart)}, ¡cógelo!</div></div>`:""}
+   <h2>Días que abre el karting</h2><div class="card"><div class="chips" style="flex-wrap:wrap">${abiertosQuedan().map(d=>`<span class="chip ${d==race?"on":""}" style="cursor:default">${["dom","lun","mar","mié","jue","vie","sáb"][new Date(d+"T12:00").getDay()]} ${F(d)} · ${HORARIO[d]}</span>`).join("")}</div><div class="sub">Cerrado: 14, 15, 16, 24 y 25. Horario de kartingsalou.com.</div></div>
    <h2>Tiempo ese día</h2><div class="card" id="wxRace"><div class="empty">Cargando…</div></div>
    <h2>Plan de tandas</h2><div class="card">
     <div class="tip"><span>1️⃣</span><div><b>Tanda 1 · referencias.</b> Aprende frenadas y trazadas; no busques el tiempo aún.</div></div>
