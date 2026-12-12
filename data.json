@@ -1,5 +1,5 @@
 {
- "actualizado": "12/12/2026 15:22",
+ "actualizado": "12/12/2026 16:56",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.9,
@@ -49,22 +49,22 @@
   },
   {
    "pos": 2,
+   "piloto": "pau senna",
+   "tiempo": 48.469,
+   "kart": 18,
+   "fecha": "2026-12-12",
+   "gap": 0.245,
+   "dias": 3,
+   "yo": false
+  },
+  {
+   "pos": 3,
    "piloto": "Muñoz",
    "tiempo": 48.529,
    "kart": 18,
    "fecha": "2026-12-08",
    "gap": 0.305,
    "dias": 1,
-   "yo": false
-  },
-  {
-   "pos": 3,
-   "piloto": "pau senna",
-   "tiempo": 48.644,
-   "kart": 18,
-   "fecha": "2026-12-12",
-   "gap": 0.42,
-   "dias": 3,
    "yo": false
   },
   {
@@ -1431,11 +1431,11 @@
   },
   {
    "fecha": "2026-12-12",
-   "mejor": 48.644,
+   "mejor": 48.469,
    "ganador": "pau senna",
    "kart": 18,
    "corte": 51.928,
-   "media": 50.82,
+   "media": 50.802,
    "lider": "AlvaroGP99",
    "record": 48.224,
    "nuevos": 9,
@@ -1447,7 +1447,7 @@
      "pos": 1,
      "piloto": "pau senna",
      "kart": 18,
-     "tiempo": 48.644
+     "tiempo": 48.469
     },
     {
      "pos": 2,
@@ -1513,9 +1513,9 @@
    "veces": 36,
    "mejor": 48.074,
    "piloto": "Rumanet",
-   "media": 49.97,
-   "desv": 1.939,
-   "score": 51.909
+   "media": 49.965,
+   "desv": 1.943,
+   "score": 51.908
   },
   {
    "kart": 19,
@@ -1791,8 +1791,8 @@
   "por_dia": {
    "2026-12-08": 48.224
   },
-  "ventaja": 0.305,
-  "segundo": "Muñoz"
+  "ventaja": 0.245,
+  "segundo": "pau senna"
  },
  "prevision": {
   "dias": 9
@@ -1900,7 +1900,7 @@
    {
     "fecha": "2026-12-12",
     "mediana": 51.1,
-    "mejor": 48.644,
+    "mejor": 48.469,
     "lento": false
    }
   ],
@@ -1910,9 +1910,9 @@
   "prob": {
    "mi_mejor": 48.224,
    "dias_base": 8,
-   "media_mejor_rival": 49.059,
-   "desv": 0.364,
-   "p_dia": 0.01082,
+   "media_mejor_rival": 49.037,
+   "desv": 0.396,
+   "p_dia": 0.02001,
    "dias_quedan": 11,
    "quedan": [
     12,
@@ -1927,23 +1927,33 @@
     26,
     27
    ],
-   "p_total": 0.1128,
+   "p_total": 0.1993,
    "umbrales": [
     {
      "tiempo": 48.2,
-     "prob": 0.0954
+     "prob": 0.1742
     },
     {
      "tiempo": 48.1,
-     "prob": 0.045
+     "prob": 0.0944
     },
     {
      "tiempo": 48.0,
-     "prob": 0.0195
+     "prob": 0.0474
     }
    ]
   },
   "rivales": [
+   {
+    "piloto": "pau senna",
+    "mejor": 48.469,
+    "gap": 0.245,
+    "dias": 3,
+    "ultimo": "2026-12-12",
+    "mejora": 0.508,
+    "kart": 18,
+    "nivel": "alto"
+   },
    {
     "piloto": "Muñoz",
     "mejor": 48.529,
@@ -1953,16 +1963,6 @@
     "mejora": null,
     "kart": 18,
     "nivel": "alto"
-   },
-   {
-    "piloto": "pau senna",
-    "mejor": 48.644,
-    "gap": 0.42,
-    "dias": 3,
-    "ultimo": "2026-12-12",
-    "mejora": 0.333,
-    "kart": 18,
-    "nivel": "medio"
    },
    {
     "piloto": "velasco",
@@ -2074,14 +2074,14 @@
      },
      {
       "pos": 2,
-      "piloto": "Muñoz",
-      "tiempo": 48.529,
+      "piloto": "pau senna",
+      "tiempo": 48.469,
       "kart": 18
      },
      {
       "pos": 3,
-      "piloto": "pau senna",
-      "tiempo": 48.644,
+      "piloto": "Muñoz",
+      "tiempo": 48.529,
       "kart": 18
      },
      {
@@ -2133,7 +2133,7 @@
    {
     "kart": 18,
     "n": 33,
-    "vs_dia": -0.801,
+    "vs_dia": -0.806,
     "top3": 19,
     "vs_mismo_piloto": -0.971,
     "n_cruce": 1,
@@ -2419,12 +2419,12 @@
       "tiempo": 48.224
      },
      {
-      "piloto": "Muñoz",
-      "tiempo": 48.529
+      "piloto": "pau senna",
+      "tiempo": 48.469
      },
      {
-      "piloto": "pau senna",
-      "tiempo": 48.644
+      "piloto": "Muñoz",
+      "tiempo": 48.529
      }
     ],
     "yo": 48.224
@@ -2440,12 +2440,12 @@
     {
      "desde": 48.25,
      "hasta": 48.5,
-     "n": 0
+     "n": 1
     },
     {
      "desde": 48.5,
      "hasta": 48.75,
-     "n": 2
+     "n": 1
     },
     {
      "desde": 48.75,
@@ -2703,7 +2703,7 @@
      "2026-12-08": 48.074,
      "2026-12-10": 48.913,
      "2026-12-11": 53.211,
-     "2026-12-12": 48.644
+     "2026-12-12": 48.469
     },
     "19": {
      "2026-12-03": 50.016,
@@ -2743,11 +2743,23 @@
     "piloto": "nico",
     "mejora": 1.359
    },
-   "media_top10": 50.565,
+   "media_top10": 50.562,
    "percentil_yo": 98.6,
    "pilotos_bajo_49": 4
   },
   "potencial": [
+   {
+    "piloto": "pau senna",
+    "diciembre": 48.469,
+    "historico": 48.432,
+    "fecha_hist": "2026-05-21",
+    "verano": true,
+    "noviembre": null,
+    "potencial": 48.469,
+    "gap_dic": 0.245,
+    "gap_pot": 0.245,
+    "nivel": "peligro"
+   },
    {
     "piloto": "Muñoz",
     "diciembre": 48.529,
@@ -2819,18 +2831,6 @@
     "gap_dic": null,
     "gap_pot": 0.215,
     "nivel": "rápido en verano"
-   },
-   {
-    "piloto": "pau senna",
-    "diciembre": 48.644,
-    "historico": 48.432,
-    "fecha_hist": "2026-05-21",
-    "verano": true,
-    "noviembre": null,
-    "potencial": 48.644,
-    "gap_dic": 0.42,
-    "gap_pot": 0.42,
-    "nivel": ""
    },
    {
     "piloto": "velasco",
@@ -2960,7 +2960,7 @@
     {
      "de": 1,
      "a": 2,
-     "media": 0.512
+     "media": 0.534
     },
     {
      "de": 2,
@@ -3031,7 +3031,7 @@
     {
      "dia": "Sábado",
      "n": 2,
-     "mejor": 48.81,
+     "mejor": 48.723,
      "corte": 51.823
     },
     {
@@ -3090,7 +3090,7 @@
     },
     {
      "fecha": "2026-12-12",
-     "rango": 3.284,
+     "rango": 3.459,
      "lento": false
     }
    ],
@@ -3265,7 +3265,7 @@
     "mediana": 48.481,
     "desv": 0.57,
     "bajo_485": 50.0,
-    "bajo_record_rival": 9,
+    "bajo_record_rival": 8,
     "limpias": 9,
     "primera_vuelta": -0.459,
     "tendencia": -0.005,
