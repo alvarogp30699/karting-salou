@@ -75,12 +75,25 @@ D.update({
 })
 D["prevision"] = {**(D.get("prevision") or {}), "dias": len(days)}
 import sys; sys.path.insert(0, os.path.join(ROOT, "tools"))
-from analisis import analizar, estadisticas, mas_analisis
+from analisis import analizar, estadisticas, mas_analisis, seguimiento, riesgo_historico, ABIERTOS, FIN
 _now = dt.datetime.now(ZoneInfo("Europe/Madrid"))
 _hoy = _now.date() + dt.timedelta(days=1) if _now.hour >= 21 or (_now.hour >= 20 and _now.date().day in (3,6,7,8,10,13,17,20,21,22,27)) else _now.date()  # tras el cierre, cuenta desde mañana
 D["analisis"] = analizar(V, W, R, days, ME, _hoy)
 D["analisis"].update(estadisticas(V, R, days, ME, set(D["analisis"]["lentos"]), D.get("historico"), D.get("noviembre"), D.get("podio_2025")))
 D["analisis"]["mas"] = mas_analisis(V, R, days, ME, set(D["analisis"]["lentos"]), D.get("mis") or {})
+# capturas con hora (varias por día)
+_cp = os.path.join(ROOT, "tools", "capturas.csv")
+CAP = []
+if os.path.exists(_cp):
+    for c in csv.DictReader(open(_cp, encoding="utf-8")):
+        c["tiempo"] = float(c["tiempo"]); c["pos"] = int(c["pos"]); CAP.append(c)
+CAP = [c for c in CAP if not trabajador(c["piloto"])]
+D["capturas"] = {}
+for c in CAP:
+    D["capturas"].setdefault(c["fecha"], {}).setdefault(c["hora"], []).append({"pos": c["pos"], "piloto": c["piloto"], "kart": c["kart"], "tiempo": c["tiempo"]})
+_mi = min((r["tiempo"] for r in V if r["piloto"] == ME), default=None)
+D["analisis"]["seguimiento"] = seguimiento(V, CAP, ME, _mi)
+D["analisis"]["riesgo_hist"] = riesgo_historico(V, days, ME, set(D["analisis"]["lentos"]), ABIERTOS, FIN)
 # kart recomendado: el más rápido respecto a la mediana de su día, con muestra suficiente
 D["kart_recomendado"] = next((k["kart"] for k in D["analisis"]["karts"] if k["fiable"]), D.get("kart_recomendado"))
 json.dump(D, open(os.path.join(ROOT, "data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

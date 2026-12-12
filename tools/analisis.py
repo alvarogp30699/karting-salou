@@ -243,3 +243,65 @@ def mas_analisis(V, R, days, ME, lentos, mis):
         if rivals: yo["bajo_record_rival"] = sum(1 for x in vs if x < min(rivals))
     return {"por_pos": por_pos, "huecos": huecos, "semana": sem, "fin_semana": fin_semana, "dispersion": dispersion,
             "cuota": cuota, "hist_record": hist_rec, "repetidores": repetidores, "yo": yo}
+
+
+def _ajuste(ts):
+    """Cada mejora suele ser una fracción de la anterior. Con las últimas mejoras se estima cuánto le queda.
+    Devuelve el límite estimado (realista) y uno optimista."""
+    d = [round(ts[i] - ts[i + 1], 3) for i in range(len(ts) - 1)]
+    d = [x for x in d if x > 0]
+    if len(d) < 3: return None
+    ult = d[-3:]
+    qs = [ult[i + 1] / ult[i] for i in range(len(ult) - 1) if ult[i] > 0]
+    q = min(0.85, max(0.15, sum(qs) / len(qs)))
+    best, last = ts[-1], d[-1]
+    resto = last * q / (1 - q)
+    q_opt = min(0.9, q + 0.3)
+    resto_opt = last * q_opt / (1 - q_opt)
+    return {"limite": round(best - resto, 3), "optimista": round(best - resto_opt, 3), "siguiente": round(best - last * q, 3),
+            "ratio": round(q, 2), "ultima_mejora": last}
+
+def seguimiento(V, capturas, ME, mi):
+    """Progresión de los rivales: mejor tiempo acumulado en cada captura (día y hora) y estimación de su límite."""
+    puntos = {}
+    # mejores por día (registro) como puntos a las 23:59 si no hay capturas con hora ese día
+    con_hora = {c["fecha"] for c in capturas}
+    for r in V:
+        if r["piloto"] == ME: continue
+        if r["captura"] not in con_hora:
+            puntos.setdefault(r["piloto"], []).append((r["captura"], "cierre", r["tiempo"]))
+    for c in capturas:
+        if c["piloto"] == ME: continue
+        puntos.setdefault(c["piloto"], []).append((c["fecha"], c["hora"], c["tiempo"]))
+    out = []
+    for p, pts in puntos.items():
+        pts.sort()
+        serie, best = [], None
+        for f, h, t in pts:
+            if best is None or t < best - 1e-9:
+                best = t; serie.append({"fecha": f, "hora": h, "tiempo": t})
+        if len(serie) < 2: continue
+        dias = len({s["fecha"] for s in serie})
+        aj = _ajuste([s["tiempo"] for s in serie]) if len(serie) >= 4 else None
+        out.append({"piloto": p, "serie": serie, "dias": dias, "mejor": best, "gap": round(best - mi, 3) if mi else None,
+                    "mejora_total": round(serie[0]["tiempo"] - best, 3), "ajuste": aj})
+    out.sort(key=lambda x: x["mejor"])
+    return out[:6]
+
+def riesgo_historico(V, days, ME, lentos, abiertos, fin):
+    """Riesgo de perder el jamón recalculado al cierre de cada día con los datos que había entonces."""
+    out = []
+    for i, d in enumerate(days):
+        vd = [r for r in V if r["captura"] <= d]
+        mi = min((r["tiempo"] for r in vd if r["piloto"] == ME), default=None)
+        if mi is None: continue
+        norm = [x for x in days[:i + 1] if x not in lentos]
+        rb = [min((r["tiempo"] for r in vd if r["captura"] == x and r["piloto"] != ME), default=None) for x in norm]
+        rb = [x for x in rb if x is not None]
+        if len(rb) < 4: continue
+        mu, sd = st.mean(rb), st.stdev(rb)
+        dd = dt.date.fromisoformat(d)
+        q = [x for x in abiertos if dt.date(2026, 12, x) > dd and dt.date(2026, 12, x) <= fin]
+        p = 1 - (1 - phi((mi - mu) / sd)) ** len(q)
+        out.append({"fecha": d, "riesgo": round(p, 4), "dias_quedan": len(q), "mi_mejor": mi})
+    return out

@@ -452,6 +452,31 @@ function extra(D){
       ${concl?`<div class="sub" style="margin:8px 0">🐢 ${concl}</div>`:""}${tbl}
       <div class="sub" style="margin-top:8px">Estado estimado con el tiempo de Salou entre las 10 y las 21 h (Open-Meteo): lluvia ≥1 mm = mojada; algo de lluvia o lluvia de madrugada = húmeda. Es una aproximación, no lo que vio la gente en pista.</div></div>`);
   });
+
+  /* ---------- RIESGO HISTÓRICO, SEGUIMIENTO Y CAPTURAS POR HORA ---------- */
+  {const RH=A.riesgo_hist||[],SG=A.seguimiento||[],CP=D.capturas||{};
+   const ph=document.querySelector("#inicio h2");  // primer h2 = "¿Me quitan el jamón?"
+   if(RH.length>1&&ph&&ph.textContent.startsWith("¿Me quitan")){
+     const W=340,H=140,mx=Math.max(.3,...RH.map(r=>r.riesgo)),x=i=>30+i*(W-40)/(RH.length-1),y=v=>H-24-(v/mx)*(H-44);
+     const pts=RH.map((r,i)=>[x(i),y(r.riesgo)]);
+     let svg=`<svg viewBox="0 0 ${W} ${H}">${[0,.5,1].map(f=>`<line x1="30" x2="${W}" y1="${y(mx*f)}" y2="${y(mx*f)}" stroke="#2a2a31"/><text x="0" y="${y(mx*f)+4}" fill="#8b8b96" font-size="10">${Math.round(mx*f*100)}%</text>`).join("")}<polyline fill="none" stroke="#e10600" stroke-width="2.5" points="${pts.map(p=>p.join(",")).join(" ")}"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#e10600"/><text x="${p[0]}" y="${p[1]-8}" text-anchor="middle" fill="#f2f2f4" font-size="10">${Math.round(RH[i].riesgo*100)}%</text><text x="${p[0]}" y="${H-6}" text-anchor="middle" fill="#8b8b96" font-size="10">${F(RH[i].fecha)}</text>`).join("")}</svg>`;
+     ph.nextElementSibling.insertAdjacentHTML("beforeend",`<div class="lab" style="margin-top:14px">Cómo ha cambiado el riesgo</div>${svg}<div class="sub">Recalculado al cierre de cada día con los datos de ese momento.</div>`)}
+   // seguimiento de rivales
+   if(SG.length){const top=SG[0],aj=top.ajuste;
+     const card=`<h2>Seguimiento de rivales</h2><div class="card"><div class="lab">${esc(top.piloto)} · ${top.dias} días · ha mejorado ${T(top.mejora_total)} s</div>
+       ${line([{c:"#8b8b96",ys:top.serie.map(s=>s.tiempo),xs:top.serie.map(s=>F(s.fecha)+(s.hora!="cierre"?" "+s.hora:""))}],{h:170,ref:D.mis.mejor,refLab:"tú"})}
+       ${aj?`<div class="grid" style="margin-top:10px"><div class="card" style="margin:0;background:var(--card2)"><div class="lab">Límite estimado</div><div class="num" style="font-size:20px">${T(aj.limite)}</div><div class="sub">si sigue recortando como ahora</div></div><div class="card" style="margin:0;background:var(--card2)"><div class="lab">Optimista para él</div><div class="num" style="font-size:20px">${T(aj.optimista)}</div><div class="sub">si encuentra más ritmo</div></div></div>
+       <div class="sub" style="margin-top:8px">Cada mejora suya es ~${Math.round(aj.ratio*100)}% de la anterior (la última: ${T(aj.ultima_mejora)} s). ${D.mis.mejor<aj.limite?`Con tu ${T(D.mis.mejor)} ya estás por debajo de su límite realista`:`Su límite realista te supera`}${D.mis.mejor<aj.optimista?" e incluso del optimista.":`; para estar a salvo incluso en el caso optimista necesitas bajar de ${T(aj.optimista)}.`} Estimación orientativa con pocos datos.</div>`:`<div class="sub">Aún pocos datos para estimar su límite.</div>`}
+       ${SG.slice(1).map(s=>`<div class="row tap" data-p="${esc(s.piloto)}"><div class="n"><b>${esc(s.piloto)}</b><small>${s.serie.map(x=>T(x.tiempo)).join(" → ")}</small></div><div class="t">${T(s.mejor)}<small>+${T(s.gap)}</small></div></div>`).join("")}</div>`;
+     const pot=[...document.querySelectorAll("#inicio h2")].find(x=>x.textContent=="Potencial de los rivales");
+     if(pot)pot.insertAdjacentHTML("beforebegin",card);else $("#inicio").insertAdjacentHTML("beforeend",card);
+     document.querySelectorAll("#inicio .row.tap[data-p]").forEach(r=>r.onclick=()=>pilotSheet(D,r.dataset.p))}
+   // capturas por hora en Días
+   const showCap=()=>{const i=[...document.querySelectorAll("#dias .chip")].findIndex(c=>c.classList.contains("on"));const d=D.pordia[i];if(!d||!CP[d.fecha]||$("#capBox"))return;
+     const hs=Object.keys(CP[d.fecha]).sort();
+     $("#diaBox").insertAdjacentHTML("afterbegin",`<div class="card" id="capBox"><div class="lab">Capturas del día (${hs.length})</div>${hs.map(hh=>{const t=CP[d.fecha][hh][0];return`<div class="row"><div class="n"><b>${hh}</b><small>líder del día: ${esc(t.piloto)}</small></div><div class="t">${T(t.tiempo)}</div></div>`}).join("")}<div class="sub" style="margin-top:6px">Cómo fue cambiando el mejor tiempo del día con cada captura.</div></div>`)};
+   showCap();document.querySelectorAll("#dias .chip").forEach(c=>c.addEventListener("click",()=>setTimeout(showCap,0)));
+  }
   // Yo: vueltas en directo
   const LK="vueltasHoy";const load=()=>{try{return JSON.parse(localStorage.getItem(LK)||"[]")}catch(e){return[]}};const save=v=>{try{localStorage.setItem(LK,JSON.stringify(v))}catch(e){}};
   const otros=D.clasificacion.filter(c=>!c.yo);

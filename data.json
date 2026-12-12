@@ -1,5 +1,5 @@
 {
- "actualizado": "12/12/2026 22:51",
+ "actualizado": "12/12/2026 22:55",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.9,
@@ -3260,7 +3260,176 @@
     "tendencia": -0.005,
     "malas": 3
    }
-  }
+  },
+  "seguimiento": [
+   {
+    "piloto": "pau senna",
+    "serie": [
+     {
+      "fecha": "2026-12-05",
+      "hora": "cierre",
+      "tiempo": 48.977
+     },
+     {
+      "fecha": "2026-12-10",
+      "hora": "cierre",
+      "tiempo": 48.913
+     },
+     {
+      "fecha": "2026-12-12",
+      "hora": "15:15",
+      "tiempo": 48.644
+     },
+     {
+      "fecha": "2026-12-12",
+      "hora": "16:56",
+      "tiempo": 48.469
+     },
+     {
+      "fecha": "2026-12-12",
+      "hora": "18:46",
+      "tiempo": 48.404
+     }
+    ],
+    "dias": 3,
+    "mejor": 48.404,
+    "gap": 0.18,
+    "mejora_total": 0.573,
+    "ajuste": {
+     "limite": 48.336,
+     "optimista": 48.125,
+     "siguiente": 48.371,
+     "ratio": 0.51,
+     "ultima_mejora": 0.065
+    }
+   },
+   {
+    "piloto": "El nano",
+    "serie": [
+     {
+      "fecha": "2026-12-05",
+      "hora": "cierre",
+      "tiempo": 50.01
+     },
+     {
+      "fecha": "2026-12-08",
+      "hora": "cierre",
+      "tiempo": 49.039
+     }
+    ],
+    "dias": 2,
+    "mejor": 49.039,
+    "gap": 0.815,
+    "mejora_total": 0.971,
+    "ajuste": null
+   },
+   {
+    "piloto": "Trujilleitor",
+    "serie": [
+     {
+      "fecha": "2026-12-05",
+      "hora": "cierre",
+      "tiempo": 49.333
+     },
+     {
+      "fecha": "2026-12-10",
+      "hora": "cierre",
+      "tiempo": 49.309
+     }
+    ],
+    "dias": 2,
+    "mejor": 49.309,
+    "gap": 1.085,
+    "mejora_total": 0.024,
+    "ajuste": null
+   },
+   {
+    "piloto": "nico",
+    "serie": [
+     {
+      "fecha": "2026-12-05",
+      "hora": "cierre",
+      "tiempo": 50.89
+     },
+     {
+      "fecha": "2026-12-08",
+      "hora": "cierre",
+      "tiempo": 49.531
+     }
+    ],
+    "dias": 2,
+    "mejor": 49.531,
+    "gap": 1.307,
+    "mejora_total": 1.359,
+    "ajuste": null
+   },
+   {
+    "piloto": "Ispro",
+    "serie": [
+     {
+      "fecha": "2026-12-12",
+      "hora": "18:46",
+      "tiempo": 50.421
+     },
+     {
+      "fecha": "2026-12-12",
+      "hora": "22:50",
+      "tiempo": 49.625
+     }
+    ],
+    "dias": 1,
+    "mejor": 49.625,
+    "gap": 1.401,
+    "mejora_total": 0.796,
+    "ajuste": null
+   },
+   {
+    "piloto": "Pequeñin",
+    "serie": [
+     {
+      "fecha": "2026-12-12",
+      "hora": "18:46",
+      "tiempo": 50.402
+     },
+     {
+      "fecha": "2026-12-12",
+      "hora": "22:50",
+      "tiempo": 50.393
+     }
+    ],
+    "dias": 1,
+    "mejor": 50.393,
+    "gap": 2.169,
+    "mejora_total": 0.009,
+    "ajuste": null
+   }
+  ],
+  "riesgo_hist": [
+   {
+    "fecha": "2026-12-08",
+    "riesgo": 0.0738,
+    "dias_quedan": 13,
+    "mi_mejor": 48.224
+   },
+   {
+    "fecha": "2026-12-10",
+    "riesgo": 0.0599,
+    "dias_quedan": 12,
+    "mi_mejor": 48.224
+   },
+   {
+    "fecha": "2026-12-11",
+    "riesgo": 0.0551,
+    "dias_quedan": 11,
+    "mi_mejor": 48.224
+   },
+   {
+    "fecha": "2026-12-12",
+    "riesgo": 0.2214,
+    "dias_quedan": 10,
+    "mi_mejor": 48.224
+   }
+  ]
  },
  "historico": [
   [
@@ -3345,5 +3514,257 @@
    "🎟️",
    "Carrera individual"
   ]
- ]
+ ],
+ "capturas": {
+  "2026-12-12": {
+   "15:15": [
+    {
+     "pos": 1,
+     "piloto": "pau senna",
+     "kart": "18",
+     "tiempo": 48.644
+    },
+    {
+     "pos": 2,
+     "piloto": "Felixvr",
+     "kart": "12",
+     "tiempo": 50.286
+    },
+    {
+     "pos": 3,
+     "piloto": "Pablo Alonso",
+     "kart": "18",
+     "tiempo": 50.739
+    },
+    {
+     "pos": 4,
+     "piloto": "RAUL🚙",
+     "kart": "18",
+     "tiempo": 50.799
+    },
+    {
+     "pos": 5,
+     "piloto": "Cadiz96",
+     "kart": "16",
+     "tiempo": 51.095
+    },
+    {
+     "pos": 6,
+     "piloto": "pecky jord",
+     "kart": "10",
+     "tiempo": 51.105
+    },
+    {
+     "pos": 7,
+     "piloto": "jaen",
+     "kart": "8",
+     "tiempo": 51.144
+    },
+    {
+     "pos": 8,
+     "piloto": "Albert",
+     "kart": "7",
+     "tiempo": 51.178
+    },
+    {
+     "pos": 9,
+     "piloto": "Ricardo#93",
+     "kart": "13",
+     "tiempo": 51.279
+    },
+    {
+     "pos": 10,
+     "piloto": "toreto",
+     "kart": "16",
+     "tiempo": 51.928
+    }
+   ],
+   "16:56": [
+    {
+     "pos": 1,
+     "piloto": "pau senna",
+     "kart": "18",
+     "tiempo": 48.469
+    },
+    {
+     "pos": 2,
+     "piloto": "Felixvr",
+     "kart": "12",
+     "tiempo": 50.286
+    },
+    {
+     "pos": 3,
+     "piloto": "Pablo Alonso",
+     "kart": "18",
+     "tiempo": 50.739
+    },
+    {
+     "pos": 4,
+     "piloto": "RAUL🚙",
+     "kart": "18",
+     "tiempo": 50.799
+    },
+    {
+     "pos": 5,
+     "piloto": "Cadiz96",
+     "kart": "16",
+     "tiempo": 51.095
+    },
+    {
+     "pos": 6,
+     "piloto": "pecky jord",
+     "kart": "10",
+     "tiempo": 51.105
+    },
+    {
+     "pos": 7,
+     "piloto": "jaen",
+     "kart": "8",
+     "tiempo": 51.144
+    },
+    {
+     "pos": 8,
+     "piloto": "Albert",
+     "kart": "7",
+     "tiempo": 51.178
+    },
+    {
+     "pos": 9,
+     "piloto": "Ricardo#93",
+     "kart": "13",
+     "tiempo": 51.279
+    },
+    {
+     "pos": 10,
+     "piloto": "toreto",
+     "kart": "16",
+     "tiempo": 51.928
+    }
+   ],
+   "18:46": [
+    {
+     "pos": 1,
+     "piloto": "pau senna",
+     "kart": "18",
+     "tiempo": 48.404
+    },
+    {
+     "pos": 2,
+     "piloto": "pau senna",
+     "kart": "18",
+     "tiempo": 48.469
+    },
+    {
+     "pos": 3,
+     "piloto": "Felixvr",
+     "kart": "12",
+     "tiempo": 50.286
+    },
+    {
+     "pos": 4,
+     "piloto": "Pequeñin",
+     "kart": "5",
+     "tiempo": 50.402
+    },
+    {
+     "pos": 5,
+     "piloto": "Ispro",
+     "kart": "17",
+     "tiempo": 50.421
+    },
+    {
+     "pos": 6,
+     "piloto": "Cairo",
+     "kart": "10",
+     "tiempo": 50.585
+    },
+    {
+     "pos": 7,
+     "piloto": "Oido_Cocina",
+     "kart": "16",
+     "tiempo": 50.692
+    },
+    {
+     "pos": 8,
+     "piloto": "Pablo Alonso",
+     "kart": "18",
+     "tiempo": 50.739
+    },
+    {
+     "pos": 9,
+     "piloto": "RAUL🚙",
+     "kart": "18",
+     "tiempo": 50.799
+    },
+    {
+     "pos": 10,
+     "piloto": "Emy",
+     "kart": "13",
+     "tiempo": 50.985
+    }
+   ],
+   "22:50": [
+    {
+     "pos": 1,
+     "piloto": "pau senna",
+     "kart": "18",
+     "tiempo": 48.404
+    },
+    {
+     "pos": 2,
+     "piloto": "pau senna",
+     "kart": "18",
+     "tiempo": 48.469
+    },
+    {
+     "pos": 3,
+     "piloto": "Ispro",
+     "kart": "18",
+     "tiempo": 49.625
+    },
+    {
+     "pos": 4,
+     "piloto": "Felixvr",
+     "kart": "12",
+     "tiempo": 50.286
+    },
+    {
+     "pos": 5,
+     "piloto": "Ferri",
+     "kart": "5",
+     "tiempo": 50.291
+    },
+    {
+     "pos": 6,
+     "piloto": "Pequeñin",
+     "kart": "18",
+     "tiempo": 50.393
+    },
+    {
+     "pos": 7,
+     "piloto": "cesar",
+     "kart": "7",
+     "tiempo": 50.408
+    },
+    {
+     "pos": 8,
+     "piloto": "Cairo",
+     "kart": "10",
+     "tiempo": 50.585
+    },
+    {
+     "pos": 9,
+     "piloto": "Oido_Cocina",
+     "kart": "16",
+     "tiempo": 50.692
+    },
+    {
+     "pos": 10,
+     "piloto": "Pablo Alonso",
+     "kart": "18",
+     "tiempo": 50.739
+    }
+   ]
+  }
+ }
 }
