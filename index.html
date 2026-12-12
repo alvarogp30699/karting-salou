@@ -48,7 +48,7 @@ h2{font-size:17px;margin:18px 4px 10px}
 svg{display:block;width:100%}
 .empty{color:var(--mut);text-align:center;padding:22px 8px;font-size:14px}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#111114ee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-nav button{flex:1;background:none;border:0;color:var(--mut);font:600 10px inherit;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button{flex:1;min-width:0;background:none;border:0;color:var(--mut);font:600 10px inherit;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav button svg{width:22px;height:22px}
 nav button.on{color:var(--txt)}nav button.on svg{color:var(--red)}
 .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:var(--card2);color:var(--mut)}
@@ -95,9 +95,10 @@ select{width:100%;padding:11px;border-radius:12px;background:var(--card2);color:
 <header><h1>Karting Salou · <b>Xmas Challenge</b></h1><div class="upd" id="upd"></div></header>
 <nav id="nav">
 <button data-s="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V4m0 0h13l-2 4 2 4H4"/></svg>Inicio</button>
-<button data-s="clas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Clasificación</button>
+<button data-s="clas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Ranking</button>
 <button data-s="dias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Días</button>
 <button data-s="karts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6M4 13l3-6h7l3 4h3"/></svg>Karts</button>
+<button data-s="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button>
 <button data-s="d17"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Día D</button>
 <button data-s="yo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Yo</button>
 </nav>
@@ -106,6 +107,7 @@ select{width:100%;padding:11px;border-radius:12px;background:var(--card2);color:
 <section id="clas"></section>
 <section id="dias"></section>
 <section id="karts"></section>
+<section id="stats"></section>
 <section id="d17"></section>
 <section id="yo"></section>
 </main>
@@ -160,7 +162,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{
   <h2>Avisos</h2><div class="card">${av.map(a=>`<div class="aviso"><span>${a[0]}</span><div>${a[1]}</div></div>`).join("")}</div>
   <h2>Podio del concurso</h2><div class="card">${D.clasificacion.slice(0,3).map(c=>`<div class="row ${c.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>kart ${K(c.kart)} · ${F(c.fecha)}</small></div><div class="t">${T(c.tiempo)}</div></div>`).join("")}</div>
   ${D.referencia?`<h2>Referencia del circuito</h2><div class="card"><div class="row"><div class="n"><b>${esc(D.referencia.piloto)} <span class="tag">trabajador</span></b><small>no participa · kart ${K(D.referencia.kart)} · ${F(D.referencia.fecha)}</small></div><div class="t">${T(D.referencia.tiempo)}</div></div><div class="sub" style="margin-top:6px">El líder del concurso está a ${T(D.referencia.gap_lider)} s.${D.mi_record?` Tu récord 2026 (${T(D.mi_record.tiempo)}) está a ${T(Math.round((D.mi_record.tiempo-D.referencia.tiempo)*1000)/1000)} s.`:""} Los «Adultos N» son trabajadores probando karts y tampoco cuentan.</div></div>`:""}
-  <h2>Evolución</h2><div class="card">${line([{c:"#e10600",ys:D.pordia.map(d=>d.mejor),xs:D.pordia.map(d=>F(d.fecha))},{c:"#8b8b96",ys:D.pordia.map(d=>d.corte)}],{ref:D.objetivo,refLab:"mi objetivo"})}
+  <h2>Evolución</h2><div class="card">${line([{c:"#e10600",ys:D.pordia.map(d=>((D.analisis||{}).lentos||[]).includes(d.fecha)?null:d.mejor),xs:D.pordia.map(d=>F(d.fecha))},{c:"#8b8b96",ys:D.pordia.map(d=>((D.analisis||{}).lentos||[]).includes(d.fecha)?null:d.corte)}],{ref:D.objetivo,refLab:"mi objetivo"})}
    <div class="sub" style="margin-top:8px"><span class="red">●</span> mejor del día &nbsp; <span style="color:#8b8b96">●</span> corte top 10</div></div>`;
   // CLASIFICACIÓN
   $("#clas").innerHTML=`<h2>Mejor vuelta de cada piloto</h2><div class="card">${D.clasificacion.map(c=>`<div class="row ${c.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>kart ${K(c.kart)} · ${F(c.fecha)} · ${c.dias} día${c.dias>1?"s":""}</small></div><div class="t">${T(c.tiempo)}<small>${c.pos==1?"líder":G(c.gap)}</small></div></div>`).join("")}</div>`;
@@ -219,6 +221,7 @@ function pilotSheet(D,name){
   openSheet(`<div class="lab">Piloto</div><h2 style="margin:4px 0 2px">${esc(name)}</h2><div class="sub">Puesto ${c?c.pos:"—"} · mejor ${T(c&&c.tiempo)} · ${dias.length} día${dias.length!=1?"s":""} en el top 10</div>
    <div class="card" style="margin-top:12px">${line([{c:"#e10600",ys:pts,xs:D.pordia.map(d=>F(d.fecha))}],{ref:D.record.tiempo,refLab:"récord"})}</div>
    <div class="card">${dias.map(x=>`<div class="row">${P(x.pos)}<div class="n"><b>${F(x.f)}</b><small>kart ${K(x.k)}</small></div><div class="t">${T(x.t)}</div></div>`).join("")}</div>
+   ${name!=D.yo&&D.mis.mejor!=null&&c?`<div class="card"><div class="lab">Cara a cara contigo</div><div class="grid" style="margin-top:8px"><div><div class="sub">${esc(name)}</div><div class="num">${T(c.tiempo)}</div></div><div><div class="sub">Tú</div><div class="num ${D.mis.mejor<c.tiempo?"green":"red"}">${T(D.mis.mejor)}</div></div></div><div class="sub" style="margin-top:6px">${D.mis.mejor<c.tiempo?"Le sacas "+T(c.tiempo-D.mis.mejor)+" s":"Te saca "+T(D.mis.mejor-c.tiempo)+" s"}${(()=>{const h=(D.historico||[]).find(x=>x[0].toLowerCase()==name.toLowerCase());return h?" · su récord histórico: "+T(h[1]):""})()}</div></div>`:""}
    <button class="btn sec" onclick="$('#modal').classList.remove('on')">Cerrar</button>`)}
 
 
@@ -347,6 +350,53 @@ function extra(D){
   // tandas comparadas
   if(M.tandas&&M.tandas.length>1){const bt=M.tandas.reduce((a,b)=>a.media<b.media?a:b);
     $("#yo").insertAdjacentHTML("beforeend",`<h2>Mis tandas comparadas</h2><div class="card">${M.tandas.map(t=>`<div class="row ${t===bt?"me":""}"><div class="n"><b>Tanda ${t.tanda} · ${F(t.fecha)}</b><small>mejor ${T(t.mejor)} · ±${t.desv!=null?t.desv.toFixed(2):"—"} s</small></div><div class="t">${T(t.media)}<small>${t===bt?"mejor media":G(t.media-bt.media)}</small></div></div>`).join("")}<div class="sub" style="margin-top:8px">La media dice más que la vuelta buena: es tu ritmo real.</div></div>`)}
+
+  /* ---------- ESTADÍSTICAS Y GRÁFICOS ---------- */
+  {const S=A.stats||{},H=A.hist,EV=A.evol||[],HM=A.heat,yo=D.yo;
+   const bars=(rows,{max=null,fmt=v=>T(v),hl=()=>false}={})=>{const mx=max??Math.max(...rows.map(r=>r.v),0.001);
+     return rows.map(r=>`<div style="display:flex;align-items:center;gap:8px;margin:5px 0"><div style="width:92px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" class="${hl(r)?"red":""}">${esc(r.l)}</div><div style="flex:1;height:14px;background:var(--card2);border-radius:7px;overflow:hidden"><i style="display:block;height:100%;width:${Math.max(2,r.v/mx*100)}%;background:${hl(r)?"var(--red)":"#5b5b66"};border-radius:7px"></i></div><div style="width:58px;text-align:right;font:600 12px ui-monospace,Menlo,monospace">${fmt(r.v)}</div></div>`).join("")};
+   const st=(l,v,s="")=>`<div class="card" style="margin:0"><div class="lab">${l}</div><div class="num" style="font-size:20px">${v}</div><div class="sub">${s}</div></div>`;
+   let html=`<h2>El concurso en números</h2><div class="grid">
+     ${st("Pilotos",S.pilotos,"distintos en el top 10")}${st("Vueltas",S.vueltas,"registradas")}
+     ${st("Días",S.dias,S.dias_lentos+" lento"+(S.dias_lentos!=1?"s":""))}${st("Bajo 49",S.pilotos_bajo_49,"pilotos")}
+     ${st("Tu percentil",S.percentil_yo!=null?S.percentil_yo+"%":"—","más rápido que el resto de vueltas")}${st("Media top 10",T(S.media_top10),"días normales")}
+     ${st("Kart más usado",S.kart_mas_usado?S.kart_mas_usado.kart:"—",(S.kart_mas_usado?S.kart_mas_usado.veces:0)+" veces")}${st("Más días",esc(S.repetidor?S.repetidor.piloto:"—"),(S.repetidor?S.repetidor.dias:0)+" días en top 10")}
+     ${st("Día más rápido",S.dia_mas_rapido?F(S.dia_mas_rapido.fecha):"—","mediana "+T(S.dia_mas_rapido&&S.dia_mas_rapido.mediana))}${st("Día más lento",S.dia_mas_lento?F(S.dia_mas_lento.fecha):"—","mediana "+T(S.dia_mas_lento&&S.dia_mas_lento.mediana))}
+     ${st("Mayor mejora",S.mayor_mejora?esc(S.mayor_mejora.piloto):"—",S.mayor_mejora?"−"+T(S.mayor_mejora.mejora)+" s":"")}${st("Ventaja",M.ventaja!=null?"+"+T(M.ventaja):"—","sobre el 2º")}</div>`;
+   // evolución del podio
+   const cols=["#f5c542","#c9ccd3","#d08a52"];
+   html+=`<h2>Evolución del podio</h2><div class="card">${line([0,1,2].map(i=>({c:cols[i],ys:EV.map(e=>e.top[i]?e.top[i].tiempo:null),xs:EV.map(e=>F(e.fecha))})).concat([{c:"#e10600",ys:EV.map(e=>e.yo)}]),{h:190})}
+     <div class="sub" style="margin-top:6px"><span style="color:#f5c542">●</span> 1º &nbsp;<span style="color:#c9ccd3">●</span> 2º &nbsp;<span style="color:#d08a52">●</span> 3º &nbsp;<span class="red">●</span> tú · tiempos acumulados del concurso al cierre de cada día</div></div>`;
+   // diferencias con el líder
+   html+=`<h2>Diferencia con el líder</h2><div class="card">${bars(D.clasificacion.slice(1,16).map(c=>({l:c.piloto,v:c.gap})),{fmt:v=>"+"+T(v)})}<div class="sub">Top 16 del concurso</div></div>`;
+   // histograma
+   if(H){const mxn=Math.max(...H.bins.map(b=>b.n));const bw=340/H.bins.length;
+     html+=`<h2>¿Cómo de rápido es tu tiempo?</h2><div class="card"><svg viewBox="0 0 340 170">${H.bins.map((b,i)=>{const hh=b.n/mxn*120,mine=H.mi!=null&&H.mi>=b.desde&&(b.hasta==null||H.mi<b.hasta);return`<rect x="${i*bw+1}" y="${130-hh}" width="${bw-2}" height="${hh}" rx="2" fill="${mine?"#e10600":"#5b5b66"}"/>`+(i%2==0?`<text x="${i*bw+bw/2}" y="146" text-anchor="middle" fill="#8b8b96" font-size="9">${b.desde.toFixed(1)}${b.hasta==null?"+":""}</text>`:"")}).join("")}<text x="0" y="166" fill="#8b8b96" font-size="10">${H.n} vueltas del top 10 (días normales)</text></svg>
+       <div class="sub">Tu barra en rojo. Eres más rápido que el ${S.percentil_yo}% de los tiempos que entran en el top 10.</div></div>`}
+   // mapa de calor kart × día
+   if(HM){const all=Object.values(HM.t).flatMap(o=>Object.values(o)).filter(v=>v!=null),mn=Math.min(...all),mx=Math.min(Math.max(...all),53);
+     const col=v=>{if(v==null)return"transparent";const t=Math.min(1,(v-mn)/(mx-mn));const r=Math.round(46+t*(225-46)),g=Math.round(204-t*(204-6)),b=Math.round(113-t*113);return`rgb(${r},${g},${b})`};
+     html+=`<h2>Karts día a día</h2><div class="card" style="overflow-x:auto"><table style="border-collapse:collapse;font-size:11px;width:100%"><tr><th></th>${HM.dias.map(d=>`<th style="color:var(--mut);font-weight:600;padding:3px">${F(d)}</th>`).join("")}</tr>${HM.karts.map(k=>`<tr><th style="text-align:left;padding:3px 6px 3px 0;white-space:nowrap">K${k}</th>${HM.dias.map(d=>{const v=HM.t[k][d];return`<td style="padding:2px"><div style="background:${col(v)};color:${v==null?"var(--mut)":"#000"};border-radius:5px;text-align:center;padding:4px 0;font:600 10px ui-monospace,Menlo,monospace">${v==null?"·":v.toFixed(1)}</div></td>`}).join("")}</tr>`).join("")}</table><div class="sub" style="margin-top:6px">Mejor tiempo de cada kart cada día (verde = rápido). Incluye trabajadores.</div></div>`}
+   // 2025 vs 2026
+   const p25=D.podio_2025||[],nov=D.noviembre||[],c26=D.clasificacion;
+   html+=`<h2>2025 vs 2026</h2><div class="card"><table style="width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed;word-break:break-word"><colgroup><col style="width:40px"><col><col><col></colgroup><tr style="color:var(--mut)"><th style="text-align:left">Pos.</th><th style="text-align:left">Xmas 2025</th><th style="text-align:left">Noviembre 2026</th><th style="text-align:left">Xmas 2026 (ahora)</th></tr>${[0,1,2].map(i=>`<tr><td style="padding:6px 0">${P(i+1)}</td><td>${p25[i]?esc(p25[i][0])+"<br><b>"+T(p25[i][1])+"</b>":"—"}</td><td>${nov[i+1]?esc(nov[i+1][0])+"<br><b>"+T(nov[i+1][1])+"</b>":"—"}</td><td>${c26[i]?esc(c26[i].piloto)+"<br><b>"+T(c26[i].tiempo)+"</b>":"—"}</td></tr>`).join("")}</table><div class="sub" style="margin-top:8px">Noviembre sin contar a Rumanet (trabajador). Este año el líder va ${T((p25[0]||[0,0])[1]-(c26[0]||{}).tiempo)} s más rápido que el ganador de 2025.</div></div>`;
+   // récords históricos
+   const HI=D.historico||[];
+   html+=`<h2>Récords de siempre del circuito</h2><div class="card">${HI.map((x,i)=>`<div class="row ${x[0]==yo?"me":""}">${P(i+1)}<div class="n"><b>${esc(x[0])} ${x[0]=="Rumanet"||/^adultos/i.test(x[0])?'<span class="tag">trabajador</span>':""}</b>${x[2]?`<small>kart ${x[2]} · ${F(x[3])}${x[3]&&x[3].slice(5,7)>="05"&&x[3].slice(5,7)<="09"?" (verano)":""}</small>`:""}</div><div class="t">${T(x[1])}</div></div>`).join("")}<div class="sub" style="margin-top:8px">Clasificación "de siempre" de la app. Ojo: varios se hicieron en verano (pista caliente, más agarre) y con el kart 2, que en diciembre apenas sale.</div></div>`;
+   $("#stats").innerHTML=html;
+   // potencial de rivales (Inicio)
+   const PO=A.potencial||[];
+   if(PO.length){const rvH2=[...document.querySelectorAll("#inicio h2")].find(x=>x.textContent=="Rivales en forma");
+     const card=`<h2>Potencial de los rivales</h2><div class="card">${PO.slice(0,10).map(r=>`<div class="row"><div class="n"><b>${esc(r.piloto)} ${r.gap_pot<=0.25?'<span class="tag bad">puede ganarte</span>':""}</b><small>dic: ${r.diciembre?T(r.diciembre):"no ha corrido"}${r.historico?" · histórico "+T(r.historico):""}</small></div><div class="t">${T(r.potencial)}<small>${r.gap_pot<=0?"":"+"}${T(r.gap_pot)}</small></div></div>`).join("")}<div class="sub" style="margin-top:8px">Mejor tiempo conocido de cada piloto (diciembre, noviembre o histórico). Varios han ido más rápido que tú alguna vez, aunque este mes no han aparecido.</div></div>`;
+     if(rvH2)rvH2.insertAdjacentHTML("beforebegin",card);else $("#inicio").insertAdjacentHTML("beforeend",card)}
+   // tandas superpuestas (Yo)
+   if(M.tandas&&M.tandas.length>1){const tc=["#8b8b96","#e10600","#f5c542","#2ecc71"];const mx=Math.max(...M.tandas.map(t=>t.vueltas.length));
+     const clean=v=>v.map(x=>x>60?null:x);
+     $("#yo").insertAdjacentHTML("beforeend",`<h2>Tandas superpuestas</h2><div class="card">${line(M.tandas.map((t,i)=>({c:tc[i%4],ys:clean(t.vueltas).concat(Array(mx-t.vueltas.length).fill(null)),xs:Array.from({length:mx},(_,j)=>"V"+(j+1))})),{h:180,ref:R.tiempo,refLab:"récord"})}<div class="sub" style="margin-top:6px">${M.tandas.map((t,i)=>`<span style="color:${tc[i%4]}">●</span> Tanda ${t.tanda} (${F(t.fecha)})`).join(" &nbsp;")}</div></div>`)}
+   // buscador en Clasificación
+   $("#clas").insertAdjacentHTML("afterbegin",`<input id="q" placeholder="🔎 Buscar piloto…" style="width:100%;padding:12px;border-radius:12px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font:500 15px inherit;margin-bottom:10px">`);
+   $("#q").oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#clas .row.tap").forEach(r=>r.style.display=r.dataset.p.toLowerCase().includes(q)?"":"none")};
+  }
   // Yo: vueltas en directo
   const LK="vueltasHoy";const load=()=>{try{return JSON.parse(localStorage.getItem(LK)||"[]")}catch(e){return[]}};const save=v=>{try{localStorage.setItem(LK,JSON.stringify(v))}catch(e){}};
   const otros=D.clasificacion.filter(c=>!c.yo);

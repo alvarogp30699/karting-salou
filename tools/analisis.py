@@ -88,3 +88,77 @@ def analizar(V, W, R, days, ME, hoy):
                       "fiable": len(rs) >= 3})
     karts.sort(key=lambda k: k["vs_dia"])
     return {"dias": dias, "lentos": sorted(lentos), "prob": prob, "rivales": rivales, "semanas": semanas, "karts": karts}
+
+
+def estadisticas(V, R, days, ME, lentos, historico, noviembre, podio_2025):
+    """Datos para gráficos y comparativas."""
+    # evolución del podio del concurso día a día (acumulado)
+    evol = []
+    for d in days:
+        b = {}
+        for r in V:
+            if r["captura"] <= d and (r["piloto"] not in b or r["tiempo"] < b[r["piloto"]]):
+                b[r["piloto"]] = r["tiempo"]
+        top = sorted(b.items(), key=lambda x: x[1])[:3]
+        evol.append({"fecha": d, "top": [{"piloto": p, "tiempo": t} for p, t in top],
+                     "yo": b.get(ME)})
+    # histograma de todos los tiempos del top 10 (días normales)
+    ts = [r["tiempo"] for r in V if r["captura"] not in lentos]
+    lo, hi, w = 48.0, 52.0, 0.25
+    bins = []
+    x = lo
+    while x < hi - 1e-9:
+        bins.append({"desde": round(x, 2), "hasta": round(x + w, 2), "n": sum(1 for t in ts if x <= t < x + w)})
+        x += w
+    bins.append({"desde": hi, "hasta": None, "n": sum(1 for t in ts if t >= hi)})
+    mi = min((r["tiempo"] for r in V if r["piloto"] == ME), default=None)
+    percentil = round(100 * sum(1 for t in ts if t > mi) / len(ts), 1) if mi and ts else None
+    # mapa de calor kart × día (mejor tiempo de cada kart cada día, todas las vueltas)
+    karts = sorted({r["kart"] for r in R if r["kart"] is not None})
+    heat = {str(k): {d: min((r["tiempo"] for r in R if r["kart"] == k and r["captura"] == d), default=None) for d in days} for k in karts}
+    # estadísticas generales
+    pil = {}
+    for r in V: pil.setdefault(r["piloto"], []).append(r)
+    rep = max(pil.items(), key=lambda kv: (len({r["captura"] for r in kv[1]}), -min(r["tiempo"] for r in kv[1])))
+    uso = {}
+    for r in R:
+        if r["kart"] is not None: uso[r["kart"]] = uso.get(r["kart"], 0) + 1
+    kmas = max(uso.items(), key=lambda kv: kv[1]) if uso else (None, 0)
+    dias_n = [d for d in days if d not in lentos]
+    medd = {d: st.median([r["tiempo"] for r in V if r["captura"] == d]) for d in days}
+    dia_rap = min(dias_n, key=lambda d: medd[d]) if dias_n else None
+    mejoras = []
+    for p, rs in pil.items():
+        ds = sorted({r["captura"] for r in rs})
+        if len(ds) > 1:
+            first = min(r["tiempo"] for r in rs if r["captura"] == ds[0])
+            mejoras.append((p, round(first - min(r["tiempo"] for r in rs), 3)))
+    mm = max(mejoras, key=lambda x: x[1]) if mejoras else None
+    stats = {"pilotos": len(pil), "vueltas": len(R), "dias": len(days), "dias_lentos": len(lentos),
+             "repetidor": {"piloto": rep[0], "dias": len({r["captura"] for r in rep[1]})},
+             "kart_mas_usado": {"kart": kmas[0], "veces": kmas[1]},
+             "dia_mas_rapido": {"fecha": dia_rap, "mediana": round(medd[dia_rap], 3)} if dia_rap else None,
+             "dia_mas_lento": {"fecha": max(days, key=lambda d: medd[d]), "mediana": round(max(medd.values()), 3)},
+             "mayor_mejora": {"piloto": mm[0], "mejora": mm[1]} if mm else None,
+             "media_top10": round(st.mean(ts), 3) if ts else None, "percentil_yo": percentil,
+             "pilotos_bajo_49": sum(1 for rs in pil.values() if min(r["tiempo"] for r in rs) < 49)}
+    # potencial de rivales: mejor de diciembre vs mejor histórico conocido
+    hist = {h[0].lower(): h[1] for h in (historico or [])}
+    nov = {n[0].lower(): n[1] for n in (noviembre or [])}
+    pot = []
+    for p, rs in pil.items():
+        if p == ME: continue
+        bd = min(r["tiempo"] for r in rs)
+        hb = hist.get(p.lower()); nb = nov.get(p.lower())
+        cand = [x for x in (bd, hb, nb) if x]
+        best_known = min(cand)
+        if mi and best_known - mi <= 1.0:
+            pot.append({"piloto": p, "diciembre": bd, "historico": hb, "noviembre": nb, "potencial": best_known,
+                        "gap_dic": round(bd - mi, 3), "gap_pot": round(best_known - mi, 3)})
+    for h in (historico or []):  # históricos rápidos que aún no han corrido en diciembre
+        if h[0] != ME and h[0].lower() not in {p.lower() for p in pil} and h[0].lower() not in ("rumanet",) and not h[0].lower().startswith("adultos") and mi and h[1] - mi <= 1.0:
+            pot.append({"piloto": h[0], "diciembre": None, "historico": h[1], "noviembre": nov.get(h[0].lower()), "potencial": h[1],
+                        "gap_dic": None, "gap_pot": round(h[1] - mi, 3)})
+    pot.sort(key=lambda x: x["potencial"])
+    return {"evol": evol, "hist": {"bins": bins, "mi": mi, "n": len(ts)}, "heat": {"karts": karts, "dias": days, "t": heat},
+            "stats": stats, "potencial": pot}
