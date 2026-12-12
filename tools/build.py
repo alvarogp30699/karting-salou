@@ -74,6 +74,11 @@ D.update({
     "mis": M,
 })
 D["prevision"] = {**(D.get("prevision") or {}), "dias": len(days)}
+import sys; sys.path.insert(0, os.path.join(ROOT, "tools"))
+from analisis import analizar
+D["analisis"] = analizar(V, W, R, days, ME, dt.datetime.now(ZoneInfo("Europe/Madrid")).date())
+# kart recomendado: el más rápido respecto a la mediana de su día, con muestra suficiente
+D["kart_recomendado"] = next((k["kart"] for k in D["analisis"]["karts"] if k["fiable"]), D.get("kart_recomendado"))
 json.dump(D, open(os.path.join(ROOT, "data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("data.json:", len(clasif), "pilotos que cuentan,", len(W), "vueltas de trabajadores,", len(days), "días")
 

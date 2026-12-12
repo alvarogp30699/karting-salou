@@ -167,12 +167,13 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{
   // DÍAS
   const renderDia=i=>{const d=D.pordia[i];
     document.querySelectorAll("#dias .chip").forEach((c,j)=>c.classList.toggle("on",j==i));
-    $("#diaBox").innerHTML=`<div class="grid" style="margin-bottom:12px">
+    const LEN=((D.analisis||{}).lentos||[]).includes(d.fecha);
+    $("#diaBox").innerHTML=(LEN?`<div class="card" style="border-color:#3b82f6;background:#3b82f615"><b>🌧️ Día lento</b><div class="sub">Nadie bajó de 50 o el top 10 fue mucho más lento de lo normal (lluvia o pista sucia). No cuenta para medias ni probabilidades.</div></div>`:"")+`<div class="grid" style="margin-bottom:12px">
      <div class="card"><div class="lab">Mejor</div><div class="num">${T(d.mejor)}</div><div class="sub">${esc(d.ganador)} · kart ${K(d.kart)}</div></div>
      <div class="card"><div class="lab">Corte top 10</div><div class="num">${T(d.corte)}</div><div class="sub">media ${T(d.media)}</div></div></div>
      ${d.pista?`<div class="card"><span class="tag ${d.pista=="Seco"?"ok":""}">${esc(d.pista)}</span> ${d.temp?esc(d.temp)+" °C":""}</div>`:""}
      <div class="card">${d.top.map(r=>`<div class="row ${r.piloto==D.yo?"me":""}">${P(r.pos)}<div class="n"><b>${esc(r.piloto)}</b><small>kart ${K(r.kart)}</small></div><div class="t">${T(r.tiempo)}</div></div>`).join("")}${(d.trabajadores||[]).filter(w=>!/ranking oficial/.test(w.motivo||"")).length?`<div class="sub" style="margin-top:6px;opacity:.75">Fuera del ranking oficial: ${d.trabajadores.filter(w=>!/ranking oficial/.test(w.motivo||"")).map(w=>`${esc(w.piloto)} ${T(w.tiempo)} (k${w.kart})`).join(" · ")}</div>`:""}</div>`};
-  $("#dias").innerHTML=`<h2>Top 10 de cada día</h2><div class="chips">${D.pordia.map((d,i)=>`<button class="chip" data-i="${i}">${F(d.fecha)}</button>`).join("")}</div><div id="diaBox"></div>`;
+  $("#dias").innerHTML=`<h2>Top 10 de cada día</h2><div class="chips">${D.pordia.map((d,i)=>`<button class="chip" data-i="${i}">${F(d.fecha)}${((D.analisis||{}).lentos||[]).includes(d.fecha)?" 🌧️":""}</button>`).join("")}</div><div id="diaBox"></div>`;
   document.querySelectorAll("#dias .chip").forEach(c=>c.onclick=()=>renderDia(+c.dataset.i));
   renderDia(D.pordia.length-1);
   // KARTS
@@ -318,6 +319,34 @@ function extra(D){
     <div class="tip"><span>🧠</span><div>Si empieza a botar a mitad de curva, abre un poco el volante. Irte un palmo hacia fuera cuesta menos que saltar.</div></div></div>
    <h2>Checklist</h2><div class="card">${items.map((t,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${ck[i]?"checked":""}>${t}</label>`).join("")}</div>`;
   document.querySelectorAll("#d17 input").forEach(b=>b.onchange=()=>{ck[b.dataset.i]=b.checked;try{localStorage.setItem("ck17",JSON.stringify(ck))}catch(e){}});
+
+  /* ---------- ANÁLISIS ---------- */
+  const A=D.analisis||{};
+  const pct=x=>x==null?"—":(x<0.01?"<1":Math.round(x*100))+"%";
+  if(A.prob){const pr=A.prob,col=pr.p_total<0.1?"green":pr.p_total<0.3?"":"red";
+    const firstH=document.querySelector("#inicio h2");
+    firstH.insertAdjacentHTML("beforebegin",`<h2>¿Me quitan el jamón?</h2><div class="card">
+     <div class="lab">Probabilidad de que un rival baje de ${T(pr.mi_mejor)} antes del 27</div><div class="big ${col}" style="font-size:40px">${pct(pr.p_total)}</div>
+     <div class="sub">${pr.dias_quedan} días abiertos por delante · un día normal el mejor rival hace ${T(pr.media_mejor_rival)} ± ${pr.desv.toFixed(2)} s</div>
+     <div style="margin-top:10px">${pr.umbrales.map(u=>`<div class="row" style="padding:7px 4px"><div class="n"><small>Si mejoras hasta</small><b>${T(u.tiempo)}</b></div><div class="t">${pct(u.prob)}</div></div>`).join("")}</div>
+     <div class="sub" style="margin-top:6px">Estimación con ${pr.dias_base} días normales (sin días lentos). Orientativa: un piloto muy rápido que aparezca de golpe no sale en los números.</div></div>`)}
+  // rivales en forma (sustituye a la lista fija)
+  const rvH=[...document.querySelectorAll("#inicio h2")].find(x=>x.textContent=="Rivales a vigilar");
+  if(rvH&&A.rivales){rvH.textContent="Rivales en forma";rvH.nextElementSibling.innerHTML=A.rivales.length?A.rivales.map(r=>`<div class="row tap" data-p="${esc(r.piloto)}"><div class="n"><b>${esc(r.piloto)} <span class="tag ${r.nivel=="alto"?"bad":""}">${r.nivel=="alto"?"peligro":r.nivel}</span></b><small>${r.dias} día${r.dias>1?"s":""} · último ${F(r.ultimo)}${r.mejora?` · ha mejorado ${T(r.mejora)} s`:""} · kart ${K(r.kart)}</small></div><div class="t">${T(r.mejor)}<small>+${T(r.gap)}</small></div></div>`).join("")+`<div class="sub" style="margin-top:8px">Pilotos a menos de 0,7 s de ti, o a menos de 1,2 s y mejorando. Toca uno para ver su evolución.</div>`:`<div class="empty">Nadie a menos de 0,7 s</div>`;
+    rvH.nextElementSibling.querySelectorAll("[data-p]").forEach(r=>r.onclick=()=>pilotSheet(D,r.dataset.p))}
+  // ranking semanal en Clasificación
+  if(A.semanas&&A.semanas.length){
+    $("#clas").insertAdjacentHTML("beforeend",`<h2>Ranking semanal</h2><div class="card"><div class="chips" id="semChips">${A.semanas.map((s,i)=>`<button class="chip" data-i="${i}">${F(s.ini)}–${F(s.fin)}</button>`).join("")}</div><div id="semBox"></div><div class="sub" style="margin-top:6px">Mismo criterio que el ranking que publica el karting.</div></div>`);
+    const rs=i=>{document.querySelectorAll("#semChips .chip").forEach((c,j)=>c.classList.toggle("on",j==i));
+      $("#semBox").innerHTML=A.semanas[i].top.map(r=>`<div class="row ${r.piloto==D.yo?"me":""}">${P(r.pos)}<div class="n"><b>${esc(r.piloto)}</b><small>kart ${K(r.kart)}</small></div><div class="t">${T(r.tiempo)}</div></div>`).join("")};
+    document.querySelectorAll("#semChips .chip").forEach(c=>c.onclick=()=>rs(+c.dataset.i));rs(A.semanas.length-1)}
+  // karts sin trampa
+  if(A.karts&&A.karts.length){
+    $("#karts").insertAdjacentHTML("beforeend",`<h2>¿El kart o el piloto?</h2><div class="card">${A.karts.map((k,i)=>`<div class="row">${P(i+1)}<div class="n"><b>Kart ${k.kart} ${k.fiable?"":'<span class="tag">poca muestra</span>'}</b><small>${k.n} ${k.n>1?"veces":"vez"} en top 10 · ${k.top3} en el podio del día${k.vs_mismo_piloto!=null?` · mismo piloto en otro kart: ${G(k.vs_mismo_piloto)}`:""}</small></div><div class="t">${G(k.vs_dia)}<small>vs mediana del día</small></div></div>`).join("")}
+     <div class="sub" style="margin-top:8px">Cada vuelta comparada con la mediana del top 10 de su día (sin días lentos). Negativo = más rápido de lo normal. Ojo: el 18 lo piden los más rápidos, así que parte de su ventaja es del piloto. "Mismo piloto en otro kart" compara a quien ha llevado varios karts.</div></div>`)}
+  // tandas comparadas
+  if(M.tandas&&M.tandas.length>1){const bt=M.tandas.reduce((a,b)=>a.media<b.media?a:b);
+    $("#yo").insertAdjacentHTML("beforeend",`<h2>Mis tandas comparadas</h2><div class="card">${M.tandas.map(t=>`<div class="row ${t===bt?"me":""}"><div class="n"><b>Tanda ${t.tanda} · ${F(t.fecha)}</b><small>mejor ${T(t.mejor)} · ±${t.desv!=null?t.desv.toFixed(2):"—"} s</small></div><div class="t">${T(t.media)}<small>${t===bt?"mejor media":G(t.media-bt.media)}</small></div></div>`).join("")}<div class="sub" style="margin-top:8px">La media dice más que la vuelta buena: es tu ritmo real.</div></div>`)}
   // Yo: vueltas en directo
   const LK="vueltasHoy";const load=()=>{try{return JSON.parse(localStorage.getItem(LK)||"[]")}catch(e){return[]}};const save=v=>{try{localStorage.setItem(LK,JSON.stringify(v))}catch(e){}};
   const otros=D.clasificacion.filter(c=>!c.yo);

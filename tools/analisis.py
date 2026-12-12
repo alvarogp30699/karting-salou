@@ -1,0 +1,90 @@
+"""Análisis avanzado del concurso: días lentos, probabilidad, rivales en forma, ranking semanal y karts."""
+import statistics as st, datetime as dt, math
+
+# Horario de diciembre (kartingsalou.com/contacto): días abiertos
+ABIERTOS = {3,4,5,6,7,8,10,11,12,13,17,18,19,20,21,22,23,26,27,28,29,30}
+FIN = dt.date(2026, 12, 27)
+
+def phi(z): return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+def analizar(V, W, R, days, ME, hoy):
+    # --- días lentos: mediana del top 10 muy por encima de lo normal o nadie por debajo de 50
+    med = {d: st.median([r["tiempo"] for r in V if r["captura"] == d]) for d in days}
+    base = st.median(med.values())
+    best = {d: min(r["tiempo"] for r in V if r["captura"] == d) for d in days}
+    lentos = {d for d in days if med[d] > base + 1.5 or best[d] > 50.5}
+    normales = [d for d in days if d not in lentos]
+    dias = [{"fecha": d, "mediana": round(med[d], 3), "mejor": best[d], "lento": d in lentos} for d in days]
+
+    # --- probabilidad de que un rival baje de mi mejor tiempo antes del cierre
+    mi = min((r["tiempo"] for r in V if r["piloto"] == ME), default=None)
+    rb = [min((r["tiempo"] for r in V if r["captura"] == d and r["piloto"] != ME), default=None) for d in normales]
+    rb = [x for x in rb if x is not None]
+    quedan = sorted(d for d in ABIERTOS if dt.date(2026, 12, d) >= hoy and dt.date(2026, 12, d) <= FIN)
+    prob = None
+    if mi and len(rb) >= 4:
+        mu, sd = st.mean(rb), st.stdev(rb)
+        p_dia = phi((mi - mu) / sd)
+        p_tot = 1 - (1 - p_dia) ** len(quedan)
+        umbrales = []
+        for u in (48.4, 48.3, 48.2, 48.1):
+            pu = 1 - (1 - phi((u - mu) / sd)) ** len(quedan)
+            umbrales.append({"tiempo": u, "prob": round(pu, 4)})
+        prob = {"mi_mejor": mi, "dias_base": len(rb), "media_mejor_rival": round(mu, 3), "desv": round(sd, 3),
+                "p_dia": round(p_dia, 5), "dias_quedan": len(quedan), "quedan": quedan, "p_total": round(p_tot, 4),
+                "umbrales": umbrales}
+
+    # --- rivales en forma (a menos de 0,7 s de mi mejor, o mejorando)
+    rivales = []
+    pil = {}
+    for r in V:
+        if r["piloto"] == ME: continue
+        pil.setdefault(r["piloto"], []).append(r)
+    for p, rs in pil.items():
+        rs = sorted(rs, key=lambda r: r["captura"])
+        b = min(x["tiempo"] for x in rs)
+        gap = round(b - mi, 3) if mi else None
+        dias_p = sorted({x["captura"] for x in rs})
+        mejora = round(rs[0]["tiempo"] - b, 3) if len(dias_p) > 1 else None
+        if gap is not None and (gap <= 0.7 or (mejora and mejora > 0 and gap <= 1.2)):
+            ult = rs[-1]
+            rivales.append({"piloto": p, "mejor": b, "gap": gap, "dias": len(dias_p), "ultimo": ult["captura"],
+                            "mejora": mejora, "kart": min(rs, key=lambda x: x["tiempo"])["kart"],
+                            "nivel": "alto" if gap <= 0.4 else "medio" if gap <= 0.7 else "vigilar"})
+    rivales.sort(key=lambda x: x["gap"])
+
+    # --- ranking semanal (semanas de lunes a domingo, como el karting: 01–06, 07–13…)
+    def semana(d):
+        f = dt.date.fromisoformat(d); ini = f - dt.timedelta(days=f.weekday()); fin = ini + dt.timedelta(days=6)
+        return max(ini, dt.date(2026, 12, 1)), min(fin, FIN)
+    sem = {}
+    for r in V:
+        sem.setdefault(semana(r["captura"]), []).append(r)
+    semanas = []
+    for (ini, fin), rs in sorted(sem.items()):
+        b = {}
+        for r in rs:
+            if r["piloto"] not in b or r["tiempo"] < b[r["piloto"]]["tiempo"]: b[r["piloto"]] = r
+        top = sorted(b.values(), key=lambda r: r["tiempo"])[:10]
+        semanas.append({"ini": ini.isoformat(), "fin": fin.isoformat(),
+                        "top": [{"pos": i + 1, "piloto": r["piloto"], "tiempo": r["tiempo"], "kart": r["kart"]} for i, r in enumerate(top)]})
+
+    # --- karts "sin trampa": cada vuelta comparada con la mediana de su día (solo días normales),
+    #     y con el nivel del piloto (su mejor en otros karts, si lo hay)
+    kt = {}
+    for r in R:
+        if r["kart"] is None or r["captura"] in lentos: continue
+        kt.setdefault(r["kart"], []).append(r)
+    karts = []
+    for k, rs in kt.items():
+        res = [r["tiempo"] - med[r["captura"]] for r in rs]
+        otros = []
+        for r in rs:
+            o = [x["tiempo"] for x in R if x["piloto"] == r["piloto"] and x["kart"] not in (None, k)]
+            if o: otros.append(r["tiempo"] - min(o))
+        karts.append({"kart": k, "n": len(rs), "vs_dia": round(st.mean(res), 3),
+                      "top3": sum(1 for r in rs if r["pos"] <= 3),
+                      "vs_mismo_piloto": round(st.mean(otros), 3) if otros else None, "n_cruce": len(otros),
+                      "fiable": len(rs) >= 3})
+    karts.sort(key=lambda k: k["vs_dia"])
+    return {"dias": dias, "lentos": sorted(lentos), "prob": prob, "rivales": rivales, "semanas": semanas, "karts": karts}
