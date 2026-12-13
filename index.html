@@ -367,7 +367,7 @@ function extra(D){
 
   /* ---------- ANÁLISIS ---------- */
   const A=D.analisis||{};
-  const pct=x=>x==null?"—":(x<0.01?"<1":Math.round(x*100))+"%";
+  const pct=x=>x==null?"—":(x<0.001?"<0,1":(x*100).toFixed(1).replace(".",","))+"%";
   if(A.prob){const pr=A.prob,col=pr.p_total<0.1?"green":pr.p_total<0.3?"":"red";
     const firstH=document.querySelector("#inicio h2");
     firstH.insertAdjacentHTML("beforebegin",`<h2>¿Me quitan el jamón?</h2><div class="card">
@@ -490,7 +490,7 @@ function extra(D){
    if(RH.length>1&&ph&&ph.textContent.startsWith("¿Me quitan")){
      const W=340,H=140,mx=Math.max(.3,...RH.map(r=>r.riesgo)),x=i=>30+i*(W-40)/(RH.length-1),y=v=>H-24-(v/mx)*(H-44);
      const pts=RH.map((r,i)=>[x(i),y(r.riesgo)]);
-     let svg=`<svg viewBox="0 0 ${W} ${H}">${[0,.5,1].map(f=>`<line x1="30" x2="${W}" y1="${y(mx*f)}" y2="${y(mx*f)}" stroke="#2a2a31"/><text x="0" y="${y(mx*f)+4}" fill="#8b8b96" font-size="10">${Math.round(mx*f*100)}%</text>`).join("")}<polyline fill="none" stroke="#e10600" stroke-width="2.5" points="${pts.map(p=>p.join(",")).join(" ")}"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#e10600"/><text x="${p[0]}" y="${p[1]-8}" text-anchor="middle" fill="#f2f2f4" font-size="10">${Math.round(RH[i].riesgo*100)}%</text><text x="${p[0]}" y="${H-6}" text-anchor="middle" fill="#8b8b96" font-size="10">${F(RH[i].fecha)}</text>`).join("")}</svg>`;
+     let svg=`<svg viewBox="0 0 ${W} ${H}">${[0,.5,1].map(f=>`<line x1="30" x2="${W}" y1="${y(mx*f)}" y2="${y(mx*f)}" stroke="#2a2a31"/><text x="0" y="${y(mx*f)+4}" fill="#8b8b96" font-size="10">${Math.round(mx*f*100)}%</text>`).join("")}<polyline fill="none" stroke="#e10600" stroke-width="2.5" points="${pts.map(p=>p.join(",")).join(" ")}"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#e10600"/><text x="${p[0]}" y="${p[1]-8}" text-anchor="middle" fill="#f2f2f4" font-size="10">${(RH[i].riesgo*100).toFixed(1).replace(".",",")}%</text><text x="${p[0]}" y="${H-6}" text-anchor="middle" fill="#8b8b96" font-size="10">${F(RH[i].fecha)}</text>`).join("")}</svg>`;
      ph.nextElementSibling.insertAdjacentHTML("beforeend",`<div class="lab" style="margin-top:14px">Cómo ha cambiado el riesgo</div>${svg}<div class="sub">Recalculado al cierre de cada día con los datos de ese momento.</div>`)}
    // seguimiento de rivales
    if(SG.length){const top=SG[0],aj=top.ajuste;
