@@ -152,7 +152,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{
   if(prev&&last.record<prev.record)av.push(["🏁",`¡Récord batido! ${esc(last.lider)} hace ${T(last.record)}`]);
   else av.push(["⏱️",`El récord sigue siendo de ${esc(R.piloto)} (${T(R.tiempo)})`]);
   if(last.nuevos)av.push(["🆕",`${last.nuevos} piloto${last.nuevos>1?"s":""} nuevo${last.nuevos>1?"s":""} en el top 10 el ${F(last.fecha)}`]);
-  if(prev)av.push(["✂️",`Corte del top 10: ${T(last.corte)} (${G(last.corte-prev.corte)} vs. el ${F(prev.fecha)}${_len.includes(last.fecha)?" · hoy día lento":""})`]);
+  if(prev)av.push(["✂️",`Corte del top 10: ${T(last.corte)} (${G(last.corte-prev.corte)} vs. el ${F(prev.fecha)}${_len.includes(last.fecha)?" · día lento":""})`]);
   if(prev&&last.lider!==prev.lider)av.push(["👑",`Cambio de líder: ahora manda ${esc(last.lider)}`]);
   $("#inicio").innerHTML=`
   <div class="card hero"><div class="lab">${R.piloto==D.yo?"🏆 Vas 1º del concurso":"Récord a batir"}</div><div class="big ${R.piloto==D.yo?"green":""}">${T(R.tiempo)}</div>
@@ -184,18 +184,19 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{
   renderDia(D.pordia.length-1);
   // KARTS
   $("#karts").innerHTML=`<h2>Karts por mejor tiempo</h2><div class="card">${D.karts.map((k,i)=>`<div class="row">${P(i+1)}<div class="n"><b>Kart ${k.kart} ${k.kart==D.kart_recomendado?'<span class="tag ok">recomendado</span>':""}</b><small>${esc(k.piloto)} · ${k.veces} ${k.veces>1?"veces":"vez"} en top 10 · media ${T(k.media)}${k.desv!=null?" · ±"+k.desv.toFixed(2):""}</small></div><div class="t">${T(k.mejor)}</div></div>`).join("")}</div>
-  <div class="sub" style="padding:0 6px">El recomendado necesita que el kart haya salido al menos 3 veces en el top 10.</div>`;
+  <div class="sub" style="padding:0 6px">Incluye las vueltas de los trabajadores: sirven para saber qué kart corre más. El recomendado sale del análisis «¿El kart o el piloto?».</div>`;
   // YO
   const prog=M.mejor==null||M.vueltas.length<2?null:Math.max(0,Math.min(1,(M.vueltas[0].tiempo-M.mejor)/(M.vueltas[0].tiempo-D.objetivo)));
   $("#yo").innerHTML=`<div class="card hero"><div class="lab">${esc(D.yo)}</div><div class="big">${T(M.mejor)}</div>
-   <div class="sub">${M.mejor==null?"Aún sin vueltas: el día 17 a por ello 💪":`Puesto ${M.puesto} del concurso · al récord ${G(M.falta_record)} s`}</div>
-   ${prog!=null?`<div class="bar"><i style="width:${prog*100}%"></i></div><div class="sub" style="margin-top:6px">${Math.round(prog*100)}% hacia mi objetivo (${T(D.objetivo)})</div>`:""}</div>
+   <div class="sub">${M.mejor==null?"Aún sin vueltas":M.puesto==1?`1º del concurso · ${T(M.ventaja)} s por delante de ${esc(M.segundo)}`:`Puesto ${M.puesto} · a ${T(M.falta_record)} s del 1º`}</div>
+   ${(()=>{const o=(((D.analisis||{}).plan||{}).objetivos||[]).find(o=>/salvo/.test(o.nombre));return o&&M.mejor!=null?`<div class="sub" style="margin-top:6px">Para estar a salvo: <b>${T(o.tiempo)}</b> (${M.mejor<=o.tiempo?"¡conseguido!":"te faltan "+T(M.mejor-o.tiempo)+" s"})</div>`:""})()}</div>
   <div class="grid"><div class="card"><div class="lab">Tandas pagadas</div><div class="num">${M.tandas_pagadas}</div></div>
-   <div class="card"><div class="lab">Gastado</div><div class="num">${M.gasto.toFixed(0)} €</div><div class="sub">premio ≈ ${D.jamon} €</div></div></div>
+   <div class="card"><div class="lab">Gastado</div><div class="num">${M.gasto.toFixed(0)} €</div><div class="sub">balance ${D.jamon-M.gasto>=0?"+":""}${D.jamon-M.gasto} € si ganas</div></div></div>
   <h2>Mis tandas</h2>${M.tandas.length?M.tandas.map(t=>`<div class="card"><div class="row" style="padding-top:0"><div class="n"><b>Tanda ${t.tanda} · kart ${K(t.kart)}</b><small>${F(t.fecha)} · ${t.vueltas.length} vueltas · media ${T(t.media)}${t.desv!=null?" · ±"+t.desv.toFixed(2):""}</small></div><div class="t">${T(t.mejor)}</div></div>
    ${line([{c:"#e10600",ys:t.vueltas,xs:t.vueltas.map((_,i)=>"V"+(i+1))}],{h:140,ref:R.tiempo,refLab:"récord"})}</div>`).join(""):`<div class="card empty">Cuando corras, mándame las vueltas de cada tanda y aparecerán aquí.</div>`}`;
   extra(D);
   reorganizar(D);
+  ordenFinal();
   blocks();
 }).catch(e=>{console.error(e);$("main").innerHTML=`<div class="card empty">No se pudieron cargar los datos.</div>`});
 
@@ -230,6 +231,20 @@ function moveSec(from,title,to,where="beforeend"){const s=$(from);if(!s)return;c
   const dst=$(to);if(where.startsWith("before:")){const t=[...dst.querySelectorAll(":scope > h2")].find(x=>x.textContent.trim()==where.slice(7));if(t){grp.forEach(e=>dst.insertBefore(e,t));return}}
   if(where==="afterbegin")grp.reverse().forEach(e=>dst.prepend(e));else grp.forEach(e=>dst.appendChild(e))}
 function dropSec(from,title){const s=$(from);const h2=[...s.querySelectorAll(":scope > h2")].find(x=>x.textContent.trim()==title);if(!h2)return;let n=h2.nextElementSibling;while(n&&n.tagName!=="H2"){const x=n;n=n.nextElementSibling;x.remove()}h2.remove()}
+
+function ordenar(sec,orden,quitar=[]){const s=$(sec);if(!s)return;const kids=[...s.children],grupos={},lead=[],resto=[];let cur=null;
+  kids.forEach(e=>{if(e.tagName==="H2"){cur=e.textContent.trim();grupos[cur]=[e];resto.push(cur)}else if(cur)grupos[cur].push(e);else lead.push(e)});
+  quitar.forEach(t=>(grupos[t]||[]).forEach(e=>e.remove()));
+  [...orden.filter(t=>grupos[t]),...resto.filter(t=>!orden.includes(t)&&!quitar.includes(t))].forEach(t=>grupos[t].forEach(e=>s.appendChild(e)))}
+function ordenFinal(){
+  ordenar("#inicio",["¿Me quitan el jamón?","Amenaza principal","Top 5 y premios","Avisos"]);
+  moveSec("#rivales","Referencia del circuito","#stats");
+  ordenar("#rivales",["Seguimiento de rivales","Rivales en forma","Duelo","Potencial de los rivales"],["Fastest lap noviembre (oficial)"]);
+  ordenar("#stats",["El concurso en números","Historial del récord","Evolución del podio","Diferencia con el líder","¿Cómo de apretado está el top 10?","¿Quién repite?","¿Cómo de rápido es tu tiempo?","¿Qué tiempo hace falta para cada puesto?","Karts","¿El kart o el piloto?","Karts día a día","Reparto de karts","2025 vs 2026","Récords de siempre del circuito","Referencia del circuito"],["Por día de la semana","Distancia entre puestos"]);
+  ordenar("#d17",["Plan de tandas","Tiempo ese día","Tiempo en Salou","Días que abre el karting","Mis curvas críticas (donde bota)","Pilotaje","Checklist","Modo directo (vista previa)"]);
+  {const h=$("#yo .card.hero"),g=h&&h.nextElementSibling;if(h){const y=$("#yo");if(g&&g.classList.contains("grid"))y.prepend(g);y.prepend(h)}}
+  ordenar("#yo",["Mis vueltas de hoy (en directo)","Mis tandas","Tandas superpuestas","Análisis de mis vueltas","Resumen del concurso (provisional)"],["Mis tandas comparadas"]);
+}
 function reorganizar(D){
   // Rivales: todo lo de rivales en una pestaña
   ["Seguimiento de rivales","Rivales en forma","Potencial de los rivales","Referencia del circuito","Fastest lap noviembre (oficial)"].forEach(t=>moveSec("#inicio",t,"#rivales"));
@@ -304,14 +319,15 @@ async function shareImg(D){
 
 /* ---------- DIRECTO (último día) ---------- */
 function ultimaCaptura(D){const c=D.capturas||{},f=Object.keys(c).sort().pop();if(!f)return null;const h=Object.keys(c[f]).sort().pop();return{f,h}}
+function liveActivo(D){const hoy=new Date().toISOString().slice(0,10);return hoy>=D.dia_carrera||hoy=="2026-12-26"}
 function liveHTML(D){
   const race=D.dia_carrera,hoy=new Date().toISOString().slice(0,10),fin=new Date(D.fin+"T"+(D.cierre||"20:00")+":00");
   const C=D.clasificacion,yo=C.find(c=>c.yo),uc=ultimaCaptura(D),acabado=new Date()>=fin;
   const enDirecto=hoy>=race||hoy=="2026-12-26";
   const top=C.slice(0,6).map(c=>{const g=yo?c.tiempo-yo.tiempo:c.gap;return`<div class="row ${c.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>${(D.premios||[])[c.pos-1]?D.premios[c.pos-1].join(" "):"fuera de premios"}</small></div><div class="t">${T(c.tiempo)}<small>${c.yo?"tú":G(g)}</small></div></div>`}).join("");
   const sg=((D.analisis||{}).seguimiento||[])[0];
-  return`<div class="card hero" id="live" style="border-color:var(--red)">
-   <div class="lab">${acabado?"🏁 Concurso cerrado":enDirecto?"🔴 Modo directo · último día":"Vista previa del modo directo (se activa el 26/12)"}</div>
+  return`${enDirecto||acabado?"":"<h2>Modo directo (vista previa)</h2>"}<div class="card hero" id="live" style="border-color:var(--red)">
+   <div class="lab">${acabado?"🏁 Concurso cerrado":enDirecto?"🔴 Modo directo · último día":"Se activa solo el 26/12 y sale también en Inicio"}</div>
    <div class="big" id="liveCd">${acabado?"FIN":"—"}</div>
    <div class="sub">hasta el cierre del ${F(D.fin)} a las ${D.cierre||"20:00"}</div>
    <div class="grid" style="margin-top:12px">
@@ -320,7 +336,7 @@ function liveHTML(D){
    <div class="sub" style="margin-top:10px">📸 Última captura: <b>${uc?F(uc.f)+" a las "+uc.h:"—"}</b> · web actualizada ${esc(D.actualizado)}</div>
    ${sg&&yo&&yo.pos==1?`<div class="sub">⚠️ Si <b>${esc(sg.piloto)}</b> baja de ${T(yo.tiempo)}, te quita el jamón. Lo que se estima que puede llegar a hacer: ${sg.ajuste?T(sg.ajuste.limite)+" (optimista "+T(sg.ajuste.optimista)+")":"—"}.</div>`:""}
    <div id="liveNew"></div></div>
-  <div class="card"><div class="lab">Top del concurso ahora</div>${top}</div>`}
+  ${enDirecto?`<div class="card"><div class="lab">Top del concurso ahora</div>${top}</div>`:""}`}
 function liveTick(D){const fin=new Date(D.fin+"T"+(D.cierre||"20:00")+":00");
   const f=()=>{const el=$("#liveCd");if(!el)return;const ms=fin-new Date();if(ms<=0){el.textContent="FIN";return}
     const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sg=Math.floor(ms%6e4/1e3);
@@ -335,7 +351,7 @@ function planHTML(D){const PL=(D.analisis||{}).plan;if(!PL)return`<h2>Plan de ta
   const t1=PL.tandas[0],t2=PL.tandas[PL.tandas.length-1],mv=Math.max(...PL.por_vuelta.map(v=>v.media)),mn=Math.min(...PL.por_vuelta.map(v=>v.media));
   const salvo=PL.objetivos.find(o=>/salvo/.test(o.nombre));
   return`<h2>Plan de tandas</h2><div class="card">
-   <div class="grid"><div class="card" style="background:var(--card2)"><div class="lab">Tu ritmo limpio</div><div class="num">${T(PL.ritmo)}</div><div class="sub">±${PL.desv.toFixed(2)} s · ${PL.limpias} de ${PL.vueltas} vueltas sin tráfico</div></div>
+   <div class="grid"><div class="card" style="background:var(--card2)"><div class="lab">Tu ritmo limpio</div><div class="num">${T(PL.ritmo)}</div><div class="sub">±${PL.desv.toFixed(2)} s · ${PL.limpias} de ${PL.vueltas} vueltas sin tráfico (a menos de 0,6 s de tu mejor)</div></div>
    <div class="card" style="background:var(--card2)"><div class="lab">Vueltas por tanda</div><div class="num">${PL.vueltas_por_tanda}</div><div class="sub">${PL.precio_tanda?PL.precio_tanda.toFixed(0)+" € la tanda":""}</div></div></div>
    <div class="lab" style="margin-top:14px">Probabilidad de bajar de…</div>
    ${PL.objetivos.map(o=>`<div class="row"><div class="n"><b>${T(o.tiempo)}</b><small>${esc(o.nombre)} · ${pc(o.p_tanda)} por tanda · ${pc(o.p_3)} con 3 tandas</small></div><div class="t">${o.tandas_50??"—"}<small>tandas (50%)${o.coste_50?" · "+o.coste_50+" €":""}</small></div></div>`).join("")}
@@ -367,9 +383,9 @@ function resumenHTML(D){const S=D.resumen;if(!S)return"";
    <div class="card"><div class="lab">Visitas · tandas</div><div class="num">${S.visitas} · ${S.tandas??"—"}</div><div class="sub">${S.vueltas} vueltas</div></div>
    <div class="card"><div class="lab">Gastado</div><div class="num">${S.gasto} €</div><div class="sub">${S.valor_premio?"premio de +"+S.valor_premio+" €":"—"}</div></div>
    <div class="card"><div class="lab">Balance</div><div class="num ${S.balance>=0?"green":"red"}">${S.balance>=0?"+":""}${S.balance} €</div><div class="sub">premio − gasto</div></div></div>
-  <div class="card"><div class="lab">Top 5</div>${S.podio.map(c=>`<div class="row ${c.piloto==D.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>kart ${K(c.kart)} · ${(D.premios||[])[c.pos-1]?D.premios[c.pos-1].join(" "):""}</small></div><div class="t">${T(c.tiempo)}</div></div>`).join("")}
-   <div class="sub" style="margin-top:8px">${S.pilotos} pilotos · ${S.vueltas_registradas} tiempos registrados · kart ${S.kart_mas_ganador} ganó ${S.kart_veces} de ${S.dias_datos} días${S.vs_2025!=null?` · ${G(S.vs_2025)} s respecto a tu tiempo ganador de 2025`:""}.</div></div>
-  <button class="btn" id="shareRes">📤 Compartir resultado</button>`}
+  <div class="card"${S.final?"":' style="display:none"'}><div class="lab">Top 5</div>${S.podio.map(c=>`<div class="row ${c.piloto==D.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>kart ${K(c.kart)} · ${(D.premios||[])[c.pos-1]?D.premios[c.pos-1].join(" "):""}</small></div><div class="t">${T(c.tiempo)}</div></div>`).join("")}
+   <div class="sub" style="margin-top:8px">${S.pilotos} pilotos · ${S.vueltas_registradas} tiempos de concursantes · kart ${S.kart_mas_ganador} ganó ${S.kart_veces} de ${S.dias_datos} días${S.vs_2025!=null?` · ${G(S.vs_2025)} s respecto a tu tiempo ganador de 2025`:""}.</div></div>
+  ${S.final?"":`<div class="sub" style="padding:0 6px">${S.pilotos} pilotos · kart ${S.kart_mas_ganador} ganó ${S.kart_veces} de ${S.dias_datos} días${S.vs_2025!=null?` · ${G(S.vs_2025)} s respecto a tu tiempo de 2025`:""}.</div>`}<button class="btn" id="shareRes">📤 Compartir resultado</button>`}
 function resumenShare(D){const S=D.resumen;const b=$("#shareRes");if(!b)return;
   b.onclick=()=>shareList(S.final?"Resultado final":"Clasificación provisional",S.podio.map(c=>({label:c.piloto,sub:"kart "+K(c.kart)+((D.premios||[])[c.pos-1]?" · "+D.premios[c.pos-1][1]:""),value:T(c.tiempo),hl:c.piloto==D.yo})),"resultado-karting.png")}
 function extra(D){
@@ -411,11 +427,10 @@ function extra(D){
   const _sg=((D.analisis||{}).seguimiento||[])[0],_aj=_sg&&_sg.ajuste;const yoL=D.mis.mejor!=null&&D.mis.mejor<=R.tiempo;
   const meta=yoL?(_aj?Math.min(_aj.optimista,D.mis.mejor):D.mis.mejor-0.1):R.tiempo-0.05;
   const ck=JSON.parse((()=>{try{return localStorage.getItem("ck17")}catch(e){return null}})()||"{}");
-  const items=["Mirar el tiempo la noche antes","Ropa cómoda y zapatillas cerradas","Pedir el kart recomendado","Comprar 2–3 tandas seguidas","Captura de mis vueltas al acabar cada tanda","Captura del top 10 del día"];
-  $("#d17").innerHTML=`${liveHTML(D)}<div class="card hero"><div class="lab">Día D · ${["domingo","lunes","martes","miércoles","jueves","viernes","sábado"][new Date(race+"T12:00").getDay()]} ${F(race)}</div><div class="big">${dd>0?dd+" días":dd==0?"¡HOY!":"Hecho"}</div><div class="sub">${yoL?`Vas 1º con <b>${T(D.mis.mejor)}</b> · a defender`:`Tiempo a batir: <b>${T(R.tiempo)}</b>`} · alternativas si hace falta adelantarse: lunes 21 o martes 22</div></div>
+  const items=["Mirar el tiempo la noche antes (pestaña Día D)","Ropa cómoda y zapatillas cerradas","Pedir el kart 18 (si no, el 7)","Comprar 2 tandas seguidas","Atacar desde la 1ª vuelta y buscar pista libre","Apuntar mis vueltas en «Yo» al bajar","Mandar a Claude el top 10 del día (varias veces)"];
+  $("#d17").innerHTML=`${liveActivo(D)?liveHTML(D):""}<div class="card hero"><div class="lab">Día D · ${["domingo","lunes","martes","miércoles","jueves","viernes","sábado"][new Date(race+"T12:00").getDay()]} ${F(race)}</div><div class="big">${dd>0?dd+" días":dd==0?"¡HOY!":"Hecho"}</div><div class="sub">${yoL?`Vas 1º con <b>${T(D.mis.mejor)}</b> · a defender`:`Tiempo a batir: <b>${T(R.tiempo)}</b>`} · alternativas si hace falta adelantarse: lunes 21 o martes 22</div></div>
    <div class="grid"><div class="card"><div class="lab">Tiempo para estar a salvo</div><div class="num">${T(meta)}</div><div class="sub">${yoL&&_aj?"por debajo del límite optimista de "+esc(_sg.piloto):yoL?"mejorar tu marca":"récord − 0,05 s"}</div></div>
-   <div class="card"><div class="lab">Kart</div><div class="num">${D.kart_recomendado??D.karts[0].kart}</div><div class="sub">${D.kart_recomendado?"recomendado":"el más rápido por ahora"}</div></div></div>
-   ${D.mi_record?`<div class="card"><div class="lab">Mi referencia</div><div class="sub" style="margin-top:6px">Mi récord del año: <b>${T(D.mi_record.tiempo)}</b> con el kart ${K(D.mi_record.kart)} (${F(D.mi_record.fecha)}). En 2025 gané con ${T(D.record_2025)}, solo 0,077 s por delante del 2º. Si te dan el kart ${K(D.mi_record.kart)}, ¡cógelo!</div></div>`:""}
+   <div class="card"><div class="lab">Kart</div><div class="num">${D.kart_recomendado??D.karts[0].kart}</div><div class="sub">${D.kart_recomendado?"recomendado":"el más rápido por ahora"}${D.mi_record&&D.mi_record.kart==(D.kart_recomendado??0)?" · tu récord es con él":""} · 2ª opción: el 7</div></div></div>
    <h2>Días que abre el karting</h2><div class="card"><div class="chips" style="flex-wrap:wrap">${abiertosQuedan().map(d=>`<span class="chip ${d==race?"on":""}" style="cursor:default">${["dom","lun","mar","mié","jue","vie","sáb"][new Date(d+"T12:00").getDay()]} ${F(d)} · ${HORARIO[d]}</span>`).join("")}</div><div class="sub">Cerrado: 14, 15, 16, 24 y 25. Horario de kartingsalou.com.</div></div>
    <h2>Tiempo ese día</h2><div class="card" id="wxRace"><div class="empty">Cargando…</div></div>
    ${planHTML(D)}
@@ -430,7 +445,7 @@ function extra(D){
     <div class="tip"><span>🔄</span><div><b>Horquilla del centro.</b> Entra muy abierto y frena en recto antes de girar. Gira una sola vez, fuerte y corto, con el vértice tardío (en V), y endereza pronto para salir recto. Cuanto menos tiempo tengas el volante a tope, menos bota.</div></div>
     <div class="tip"><span>↩️</span><div><b>Curva de abajo a la izquierda (antes de la recta de la carretera).</b> Es la que más tiempo da: sacrifica la entrada para ganar la salida. Vértice tardío, abre el volante pronto y gas a fondo con el kart ya recto. Aquí no hace falta un volantazo, sino una curva redonda.</div></div>
     <div class="tip"><span>🧠</span><div>Si empieza a botar a mitad de curva, abre un poco el volante. Irte un palmo hacia fuera cuesta menos que saltar.</div></div></div>
-   <h2>Checklist</h2><div class="card">${items.map((t,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${ck[i]?"checked":""}>${t}</label>`).join("")}</div>`;
+   <h2>Checklist</h2><div class="card">${items.map((t,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${ck[i]?"checked":""}>${t}</label>`).join("")}</div>${liveActivo(D)?"":liveHTML(D)}`;
   document.querySelectorAll("#d17 input").forEach(b=>b.onchange=()=>{ck[b.dataset.i]=b.checked;try{localStorage.setItem("ck17",JSON.stringify(ck))}catch(e){}});
 
   /* ---------- ANÁLISIS ---------- */
@@ -559,7 +574,7 @@ function extra(D){
    if(RH.length>1&&ph&&ph.textContent.startsWith("¿Me quitan")){
      const W=340,H=140,mx=Math.max(.3,...RH.map(r=>r.riesgo)),x=i=>30+i*(W-40)/(RH.length-1),y=v=>H-24-(v/mx)*(H-44);
      const pts=RH.map((r,i)=>[x(i),y(r.riesgo)]);
-     let svg=`<svg viewBox="0 0 ${W} ${H}">${[0,.5,1].map(f=>`<line x1="30" x2="${W}" y1="${y(mx*f)}" y2="${y(mx*f)}" stroke="#2a2a31"/><text x="0" y="${y(mx*f)+4}" fill="#8b8b96" font-size="10">${Math.round(mx*f*100)}%</text>`).join("")}<polyline fill="none" stroke="#e10600" stroke-width="2.5" points="${pts.map(p=>p.join(",")).join(" ")}"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#e10600"/><text x="${p[0]}" y="${p[1]-8}" text-anchor="middle" fill="#f2f2f4" font-size="10">${(RH[i].riesgo*100).toFixed(1).replace(".",",")}%</text><text x="${p[0]}" y="${H-6}" text-anchor="middle" fill="#8b8b96" font-size="10">${F(RH[i].fecha)}</text>`).join("")}</svg>`;
+     let svg=`<svg viewBox="0 0 ${W} ${H}">${[0,.5,1].map(f=>`<line x1="30" x2="${W}" y1="${y(mx*f)}" y2="${y(mx*f)}" stroke="#2a2a31"/><text x="0" y="${y(mx*f)+4}" fill="#8b8b96" font-size="10">${Math.round(mx*f*100)}%</text>`).join("")}<polyline fill="none" stroke="#e10600" stroke-width="2.5" points="${pts.map(p=>p.join(",")).join(" ")}"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#e10600"/><text x="${p[0]}" y="${p[1]-8}" text-anchor="${i==pts.length-1?"end":i==0?"start":"middle"}" fill="#f2f2f4" font-size="10">${(RH[i].riesgo*100).toFixed(1).replace(".",",")}%</text><text x="${p[0]}" y="${H-6}" text-anchor="${i==pts.length-1?"end":"middle"}" fill="#8b8b96" font-size="10">${F(RH[i].fecha)}</text>`).join("")}</svg>`;
      ph.nextElementSibling.insertAdjacentHTML("beforeend",`<div class="lab" style="margin-top:14px">Cómo ha cambiado el riesgo</div>${svg}<div class="sub">Recalculado al cierre de cada día con los datos de ese momento.</div>`)}
    // seguimiento de rivales
    if(SG.length){const top=SG[0],aj=top.ajuste;

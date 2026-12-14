@@ -1,5 +1,5 @@
 {
- "actualizado": "14/12/2026 01:16",
+ "actualizado": "14/12/2026 01:24",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.9,
@@ -2948,7 +2948,7 @@
   },
   "stats": {
    "pilotos": 86,
-   "vueltas": 100,
+   "vueltas": 93,
    "dias": 10,
    "dias_lentos": 2,
    "repetidor": {
@@ -3125,57 +3125,57 @@
    "por_pos": [
     {
      "pos": 1,
-     "mediana": 49.032,
-     "mejor": 48.224,
+     "mediana": 49.254,
+     "mejor": 48.404,
      "peor": 49.506
     },
     {
      "pos": 2,
-     "mediana": 49.269,
+     "mediana": 49.443,
      "mejor": 48.469,
      "peor": 50.016
     },
     {
      "pos": 3,
      "mediana": 49.773,
-     "mejor": 48.895,
-     "peor": 50.415
+     "mejor": 49.625,
+     "peor": 50.039
     },
     {
      "pos": 4,
-     "mediana": 50.072,
-     "mejor": 49.039,
-     "peor": 50.453
+     "mediana": 50.079,
+     "mejor": 49.703,
+     "peor": 50.286
     },
     {
      "pos": 5,
      "mediana": 50.286,
-     "mejor": 49.501,
-     "peor": 51.085
+     "mejor": 50.224,
+     "peor": 50.416
     },
     {
      "pos": 6,
-     "mediana": 50.456,
-     "mejor": 49.531,
-     "peor": 53.666
+     "mediana": 50.407,
+     "mejor": 50.282,
+     "peor": 50.492
     },
     {
      "pos": 7,
-     "mediana": 50.85,
-     "mejor": 49.695,
-     "peor": 54.099
+     "mediana": 50.596,
+     "mejor": 50.408,
+     "peor": 50.936
     },
     {
      "pos": 8,
-     "mediana": 51.239,
-     "mejor": 50.245,
-     "peor": 54.652
+     "mediana": 50.968,
+     "mejor": 50.585,
+     "peor": 51.814
     },
     {
      "pos": 9,
-     "mediana": 51.53,
+     "mediana": 51.155,
      "mejor": 50.692,
-     "peor": 54.927
+     "peor": 54.083
     },
     {
      "pos": 10,
@@ -3188,42 +3188,42 @@
     {
      "de": 1,
      "a": 2,
-     "media": 0.315
+     "media": 0.238
     },
     {
      "de": 2,
      "a": 3,
-     "media": 0.424
+     "media": 0.46
     },
     {
      "de": 3,
      "a": 4,
-     "media": 0.197
+     "media": 0.234
     },
     {
      "de": 4,
      "a": 5,
-     "media": 0.386
+     "media": 0.266
     },
     {
      "de": 5,
      "a": 6,
-     "media": 0.481
+     "media": 0.094
     },
     {
      "de": 6,
      "a": 7,
-     "media": 0.236
+     "media": 0.237
     },
     {
      "de": 7,
      "a": 8,
-     "media": 0.492
+     "media": 0.45
     },
     {
      "de": 8,
      "a": 9,
-     "media": 0.534
+     "media": 0.688
     },
     {
      "de": 9,

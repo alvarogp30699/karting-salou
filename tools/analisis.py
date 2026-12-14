@@ -134,7 +134,7 @@ def estadisticas(V, R, days, ME, lentos, historico, noviembre, podio_2025):
             first = min(r["tiempo"] for r in rs if r["captura"] == ds[0])
             mejoras.append((p, round(first - min(r["tiempo"] for r in rs), 3)))
     mm = max(mejoras, key=lambda x: x[1]) if mejoras else None
-    stats = {"pilotos": len(pil), "vueltas": len(R), "dias": len(days), "dias_lentos": len(lentos),
+    stats = {"pilotos": len(pil), "vueltas": len(V), "dias": len(days), "dias_lentos": len(lentos),
              "repetidor": {"piloto": rep[0], "dias": len({r["captura"] for r in rep[1]})},
              "kart_mas_usado": {"kart": kmas[0], "veces": kmas[1]},
              "dia_mas_rapido": {"fecha": dia_rap, "mediana": round(medd[dia_rap], 3)} if dia_rap else None,
@@ -177,12 +177,12 @@ def mas_analisis(V, R, days, ME, lentos, mis):
     # tiempo típico de cada posición del top 10 diario
     por_pos = []
     for p in range(1, 11):
-        ts = [por_dia[d][p - 1]["tiempo"] for d in norm if len(por_dia[d]) >= p]
+        ts = [por_dia[d][p - 1]["tiempo"] for d in norm if len(por_dia[d]) >= 10]   # solo días con top 10 completo
         if ts: por_pos.append({"pos": p, "mediana": round(st.median(ts), 3), "mejor": min(ts), "peor": max(ts)})
     # huecos entre posiciones consecutivas
     huecos = []
     for p in range(1, 10):
-        g = [por_dia[d][p]["tiempo"] - por_dia[d][p - 1]["tiempo"] for d in norm if len(por_dia[d]) > p]
+        g = [por_dia[d][p]["tiempo"] - por_dia[d][p - 1]["tiempo"] for d in norm if len(por_dia[d]) >= 10]
         if g: huecos.append({"de": p, "a": p + 1, "media": round(st.mean(g), 3)})
     # día de la semana y fin de semana
     sem = []
