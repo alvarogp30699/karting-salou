@@ -261,7 +261,7 @@ function reorganizar(D){
   // Inicio: tarjeta corta con la amenaza principal
   const SG=((D.analisis||{}).seguimiento||[])[0];
   if(SG){const aj=SG.ajuste;const t=[...$("#inicio").querySelectorAll(":scope > h2")].find(x=>x.textContent=="Top 5 y premios");
-    const card=`<h2>Amenaza principal</h2><div class="card tap" id="amenaza" style="cursor:pointer"><div class="row" style="padding-top:0"><div class="n"><b>${esc(SG.piloto)}</b><small>${SG.serie.slice(-3).map(x=>T(x.tiempo)).join(" → ")}${aj?` · límite estimado ${T(aj.limite)} (optimista ${T(aj.optimista)})`:""}</small></div><div class="t">${T(SG.mejor)}<small>+${T(SG.gap)}</small></div></div><div class="sub">Toca para ver todos los rivales →</div></div>`;
+    const card=`<h2>Amenaza principal</h2><div class="card tap" id="amenaza" style="cursor:pointer"><div class="row" style="padding-top:0"><div class="n"><b>${esc(SG.piloto)}</b><small>${SG.serie.slice(-3).map(x=>T(x.tiempo)).join(" → ")}${aj?` · límite estimado ${T(aj.limite)} (optimista ${T(aj.optimista)})`:""}</small></div><div class="t">${T(SG.mejor)}<small>+${T(SG.gap)}</small></div></div>${SG.proyeccion?`<div class="sub">${SG.proyeccion.visitas} visitas · ${SG.proyeccion.tandas_visita.join("–")} tandas cada vez · ${SG.proyeccion.tandas_para_pasarte?"solo te pasaría en el caso optimista, tras unas "+SG.proyeccion.tandas_para_pasarte+" tandas":"no te alcanza ni en el caso optimista"}</div>`:""}<div class="sub">Toca para ver todos los rivales →</div></div>`;
     if(t)t.insertAdjacentHTML("beforebegin",card);
     $("#amenaza").onclick=()=>document.querySelector('nav button[data-s="rivales"]').click()}
   // Rivales: título de cabecera
@@ -388,6 +388,12 @@ function resumenHTML(D){const S=D.resumen;if(!S)return"";
   ${S.final?"":`<div class="sub" style="padding:0 6px">${S.pilotos} pilotos · kart ${S.kart_mas_ganador} ganó ${S.kart_veces} de ${S.dias_datos} días${S.vs_2025!=null?` · ${G(S.vs_2025)} s respecto a tu tiempo de 2025`:""}.</div>`}<button class="btn" id="shareRes">📤 Compartir resultado</button>`}
 function resumenShare(D){const S=D.resumen;const b=$("#shareRes");if(!b)return;
   b.onclick=()=>shareList(S.final?"Resultado final":"Clasificación provisional",S.podio.map(c=>({label:c.piloto,sub:"kart "+K(c.kart)+((D.premios||[])[c.pos-1]?" · "+D.premios[c.pos-1][1]:""),value:T(c.tiempo),hl:c.piloto==D.yo})),"resultado-karting.png")}
+
+function projHTML(sg,D){const P_=sg.proyeccion;if(!P_)return"";const mi=D.mis.mejor;
+  return`<div class="lab" style="margin-top:14px">Si sigue viniendo (${P_.visitas} visitas · ${P_.tandas_visita.join("–")} tandas cada vez)</div>
+   <div class="sub">Lleva unas ${P_.tandas_hechas[0]}–${P_.tandas_hechas[1]} tandas (≈${P_.tandas_hechas[0]*18}–${P_.tandas_hechas[1]*18} €). A su ritmo de visitas, le quedan unas ${String(P_.visitas_esperadas).replace(".",",")} hasta el 27.</div>
+   ${P_.filas.map(f=>`<div class="row"><div class="n"><b>+${f.visitas} visita${f.visitas>1?"s":""}</b><small>${f.tandas} tandas más</small></div><div class="t"><span class="${f.realista<mi?"red":""}">${T(f.realista)}</span> · <span class="${f.optimista<mi?"red":"green"}">${T(f.optimista)}</span><small>realista · optimista</small></div></div>`).join("")}
+   <div class="sub" style="margin-top:6px">${P_.tandas_para_pasarte?`Solo en el caso optimista te pasaría, tras unas <b>${P_.tandas_para_pasarte} tandas</b> (${P_.visitas_para_pasarte} visitas). En el realista se queda en ${T(P_.filas[2].realista)}: no te alcanza.`:"Ni en el caso optimista te alcanza."} Aviso si en una captura baja de 48.300.</div>`}
 function extra(D){
   window.__D=D;
   $("#karts").insertAdjacentHTML("afterbegin",`<button class="btn" id="shareK">📤 Compartir karts</button>`);
@@ -582,6 +588,7 @@ function extra(D){
        ${line([{c:"#8b8b96",ys:top.serie.map(s=>s.tiempo),xs:top.serie.map(s=>F(s.fecha)+(s.hora!="cierre"?" "+s.hora:""))}],{h:170,ref:D.mis.mejor,refLab:"tú"})}
        ${aj?`<div class="grid" style="margin-top:10px"><div class="card" style="margin:0;background:var(--card2)"><div class="lab">Límite estimado</div><div class="num" style="font-size:20px">${T(aj.limite)}</div><div class="sub">si sigue recortando como ahora</div></div><div class="card" style="margin:0;background:var(--card2)"><div class="lab">Optimista para él</div><div class="num" style="font-size:20px">${T(aj.optimista)}</div><div class="sub">si encuentra más ritmo</div></div></div>
        <div class="sub" style="margin-top:8px">Cada mejora suya es ~${Math.round(aj.ratio*100)}% de la anterior (la última: ${T(aj.ultima_mejora)} s). ${D.mis.mejor<aj.limite?`Con tu ${T(D.mis.mejor)} ya estás por debajo de su límite realista`:`Su límite realista te supera`}${D.mis.mejor<aj.optimista?" e incluso del optimista.":`; para estar a salvo incluso en el caso optimista necesitas bajar de ${T(aj.optimista)}.`} Estimación orientativa con pocos datos.</div>`:`<div class="sub">Aún pocos datos para estimar su límite.</div>`}
+       ${projHTML(top,D)}
        ${SG.slice(1).map(s=>`<div class="row tap" data-p="${esc(s.piloto)}"><div class="n"><b>${esc(s.piloto)}</b><small>${s.serie.map(x=>T(x.tiempo)).join(" → ")}</small></div><div class="t">${T(s.mejor)}<small>+${T(s.gap)}</small></div></div>`).join("")}</div>`;
      const pot=[...document.querySelectorAll("#inicio h2")].find(x=>x.textContent=="Potencial de los rivales");
      if(pot)pot.insertAdjacentHTML("beforebegin",card);else $("#inicio").insertAdjacentHTML("beforeend",card);

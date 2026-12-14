@@ -94,6 +94,15 @@ for c in CAP:
 _mi = min((r["tiempo"] for r in V if r["piloto"] == ME), default=None)
 D["analisis"]["seguimiento"] = seguimiento(V, CAP, ME, _mi)
 D["analisis"]["riesgo_hist"] = riesgo_historico(V, days, ME, set(D["analisis"]["lentos"]), ABIERTOS, FIN)
+# proyección por tandas de los rivales de los que sabemos cuántas veces van
+from analisis import proyeccion
+_ab_q = len([x for x in ABIERTOS if _hoy.day <= x and x <= FIN.day and _hoy.month == 12])
+_ab_p = len([x for x in ABIERTOS if x < _hoy.day])
+for _s in D["analisis"]["seguimiento"]:
+    _inf = (D.get("info_rivales") or {}).get(_s["piloto"])
+    if _inf:
+        _p1 = min(r["captura"] for r in V if r["piloto"] == _s["piloto"])
+        _s["proyeccion"] = proyeccion(_s, _inf, _mi, _ab_q, len([x for x in ABIERTOS if int(_p1[8:10]) <= x < _hoy.day]))
 # plan de tandas para el último día (con mis vueltas)
 from analisis import plan_tandas, comparar_oficial
 _sg = (D["analisis"]["seguimiento"] or [{}])[0]; _aj = _sg.get("ajuste") or {}

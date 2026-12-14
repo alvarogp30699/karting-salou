@@ -372,3 +372,29 @@ def comparar_oficial(oficial, semanas):
         ok = sum(1 for f in filas if f["estado"] == "ok")
         out.append({"ini": ini, "fin": fin, "filas": filas, "sobran": sobran, "coinciden": ok, "total": len(filas)})
     return out
+
+
+def proyeccion(sg, info, mi, abiertos_quedan, abiertos_pasados):
+    """Proyección del rival por tandas: cada tanda recorta una fracción de la mejora anterior.
+    info = {"visitas": n, "tandas_visita": [min, max]} (lo que se sabe de él)."""
+    aj = sg.get("ajuste")
+    if not aj: return None
+    tv = max(info.get("tandas_visita") or [3])
+    vis = info.get("visitas") or sg["dias"]
+    ritmo = vis / max(1, abiertos_pasados)                     # visitas por día abierto
+    quedan_v = round(ritmo * abiertos_quedan, 1)
+    def tras(n, q):
+        return round(sg["mejor"] - aj["ultima_mejora"] * q * (1 - q ** n) / (1 - q), 3)
+    qo = min(0.9, aj["ratio"] + 0.3)
+    filas = []
+    for v in (1, 2, 3):
+        n = v * tv
+        filas.append({"visitas": v, "tandas": n, "realista": tras(n, aj["ratio"]), "optimista": tras(n, qo)})
+    # ¿cuántas tandas necesitaría para bajar de mi tiempo en el caso optimista?
+    nec = None
+    if mi:
+        for n in range(1, 80):
+            if tras(n, qo) < mi: nec = n; break
+    return {"visitas": vis, "tandas_visita": info.get("tandas_visita"), "tandas_hechas": [vis * min(info.get("tandas_visita") or [3]), vis * tv],
+            "visitas_esperadas": quedan_v, "filas": filas, "tandas_para_pasarte": nec,
+            "visitas_para_pasarte": (-(-nec // tv)) if nec else None}

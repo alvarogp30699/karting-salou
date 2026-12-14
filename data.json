@@ -1,5 +1,5 @@
 {
- "actualizado": "14/12/2026 01:24",
+ "actualizado": "14/12/2026 01:32",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.9,
@@ -3545,6 +3545,40 @@
      "siguiente": 48.371,
      "ratio": 0.51,
      "ultima_mejora": 0.065
+    },
+    "proyeccion": {
+     "visitas": 3,
+     "tandas_visita": [
+      3,
+      4
+     ],
+     "tandas_hechas": [
+      9,
+      12
+     ],
+     "visitas_esperadas": 3.4,
+     "filas": [
+      {
+       "visitas": 1,
+       "tandas": 4,
+       "realista": 48.341,
+       "optimista": 48.246
+      },
+      {
+       "visitas": 2,
+       "tandas": 8,
+       "realista": 48.337,
+       "optimista": 48.178
+      },
+      {
+       "visitas": 3,
+       "tandas": 12,
+       "realista": 48.336,
+       "optimista": 48.149
+      }
+     ],
+     "tandas_para_pasarte": 6,
+     "visitas_para_pasarte": 2
     }
    },
    {
@@ -4328,5 +4362,15 @@
    }
   ],
   "vs_2025": -0.685
+ },
+ "info_rivales": {
+  "pau senna": {
+   "visitas": 3,
+   "tandas_visita": [
+    3,
+    4
+   ],
+   "nota": "Dato de Álvaro (14/12): ha ido 3 veces y hace 3–4 tandas cada vez"
+  }
  }
 }
