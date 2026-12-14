@@ -94,6 +94,40 @@ for c in CAP:
 _mi = min((r["tiempo"] for r in V if r["piloto"] == ME), default=None)
 D["analisis"]["seguimiento"] = seguimiento(V, CAP, ME, _mi)
 D["analisis"]["riesgo_hist"] = riesgo_historico(V, days, ME, set(D["analisis"]["lentos"]), ABIERTOS, FIN)
+# plan de tandas para el último día (con mis vueltas)
+from analisis import plan_tandas, comparar_oficial
+_sg = (D["analisis"]["seguimiento"] or [{}])[0]; _aj = _sg.get("ajuste") or {}
+_um = [("Tu récord", _mi), ("Límite estimado de " + _sg["piloto"], _aj.get("limite")) if _sg else ("", None),
+       ("A salvo (optimista de " + _sg["piloto"] + ")", min(_aj["optimista"], _mi) if _aj.get("optimista") and _mi else None) if _sg else ("", None),
+       ("48.000", 48.0)]
+D["analisis"]["plan"] = plan_tandas(D.get("mis") or {}, _um, (D.get("mis") or {}).get("gasto"), (D.get("mis") or {}).get("tandas_pagadas"))
+# ranking semanal oficial del karting (tools/oficial.csv) comparado con nuestras capturas
+_op = os.path.join(ROOT, "tools", "oficial.csv")
+OF = [dict(o, pos=int(o["pos"]), tiempo=float(o["tiempo"])) for o in csv.DictReader(open(_op, encoding="utf-8"))] if os.path.exists(_op) else []
+OF = [o for o in OF if not trabajador(o["piloto"])]
+D["analisis"]["oficial"] = comparar_oficial(OF, D["analisis"]["semanas"])
+# resumen del concurso (provisional hasta el cierre del 27/12, final después)
+_fin = dt.datetime.combine(FIN, dt.time(20, 0), ZoneInfo("Europe/Madrid"))
+_yo = next((c for c in clasif if c["yo"]), None)
+_lid = [p["fecha"] for p in pordia if p["lider"] == ME]
+_kw = {}
+for p in pordia: _kw[p["kart"]] = _kw.get(p["kart"], 0) + 1
+_gasto = (D.get("mis") or {}).get("gasto") or 0
+_premio = D["premios"][_yo["pos"] - 1] if _yo and _yo["pos"] <= len(D.get("premios") or []) else None
+D["resumen"] = {
+    "final": _now >= _fin, "puesto": _yo["pos"] if _yo else None, "tiempo": _yo["tiempo"] if _yo else None,
+    "premio": _premio, "valor_premio": D.get("jamon") if _yo and _yo["pos"] == 1 else None,
+    "segundo": clasif[1]["piloto"] if _yo and _yo["pos"] == 1 and len(clasif) > 1 else clasif[0]["piloto"],
+    "margen": round(clasif[1]["tiempo"] - _yo["tiempo"], 3) if _yo and _yo["pos"] == 1 and len(clasif) > 1 else (round(_yo["tiempo"] - clasif[0]["tiempo"], 3) if _yo else None),
+    "lider_desde": _lid[0] if _lid else None, "dias_lider": len(_lid), "dias_datos": len(days),
+    "visitas": len({v["fecha"] for v in (D.get("mis") or {}).get("vueltas", [])}), "tandas": (D.get("mis") or {}).get("tandas_pagadas"),
+    "vueltas": len((D.get("mis") or {}).get("vueltas", [])), "gasto": _gasto,
+    "balance": (D.get("jamon") or 0) - _gasto if _yo and _yo["pos"] == 1 else -_gasto,
+    "pilotos": len(clasif), "vueltas_registradas": len(V),
+    "kart_mas_ganador": max(_kw, key=_kw.get) if _kw else None, "kart_veces": max(_kw.values()) if _kw else 0,
+    "podio": [{"pos": c["pos"], "piloto": c["piloto"], "tiempo": c["tiempo"], "kart": c["kart"]} for c in clasif[:5]],
+    "vs_2025": round(_yo["tiempo"] - D["record_2025"], 3) if _yo and D.get("record_2025") else None,
+}
 # kart recomendado: el más rápido respecto a la mediana de su día, con muestra suficiente
 D["kart_recomendado"] = next((k["kart"] for k in D["analisis"]["karts"] if k["fiable"]), D.get("kart_recomendado"))
 json.dump(D, open(os.path.join(ROOT, "data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

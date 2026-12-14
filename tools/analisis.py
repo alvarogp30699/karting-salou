@@ -305,3 +305,70 @@ def riesgo_historico(V, days, ME, lentos, abiertos, fin):
         p = 1 - (1 - phi((mi - mu) / sd)) ** len(q)
         out.append({"fecha": d, "riesgo": round(p, 4), "dias_quedan": len(q), "mi_mejor": mi})
     return out
+
+
+# ---------------------------------------------------------------- plan de tandas
+def plan_tandas(mis, umbrales, gasto=None, tandas_pagadas=None):
+    """Plan para el último día a partir de mis vueltas: ritmo limpio, vueltas con tráfico,
+    probabilidad de bajar de cada tiempo por vuelta / por tanda y tandas necesarias."""
+    T = [t for t in (mis.get("tandas") or []) if t.get("vueltas")]
+    todas = [v for t in T for v in t["vueltas"]]
+    if len(todas) < 6: return None
+    pb = min(todas)
+    limpias = [v for v in todas if v <= pb + 0.6]           # más de 0,6 s = tráfico o fallo
+    mu, sd = st.mean(limpias), max(st.stdev(limpias), 0.05)
+    p_limpia = len(limpias) / len(todas)
+    vpt = round(st.mean(len(t["vueltas"]) for t in T))       # vueltas por tanda
+    precio = round(gasto / tandas_pagadas, 2) if gasto and tandas_pagadas else None
+    tandas = []
+    for t in T:
+        v = t["vueltas"]; b = v.index(min(v))
+        lim = [x for x in v if x <= pb + 0.6]
+        tandas.append({"tanda": t["tanda"], "fecha": t["fecha"], "kart": t.get("kart"), "n": len(v), "mejor": min(v),
+                       "vuelta_mejor": b + 1, "media": round(st.mean(v), 3), "media_limpia": round(st.mean(lim), 3) if lim else None,
+                       "desv": round(st.stdev(v), 3) if len(v) > 1 else None, "trafico": len(v) - len(lim),
+                       "buenas": sum(1 for x in v if x <= pb + 0.15)})
+    # ¿en qué vuelta sale lo bueno? media de cada posición de vuelta
+    por_vuelta = []
+    for i in range(max(len(t["vueltas"]) for t in T)):
+        xs = [t["vueltas"][i] for t in T if i < len(t["vueltas"])]
+        por_vuelta.append({"vuelta": i + 1, "media": round(st.mean(xs), 3), "n": len(xs)})
+    objetivos = []
+    for nombre, t in umbrales:
+        if t is None: continue
+        p = p_limpia * phi((t - mu) / sd)
+        pt = 1 - (1 - p) ** vpt
+        def n_para(obj):
+            if pt <= 0: return None
+            if pt >= 1: return 1
+            return math.ceil(math.log(1 - obj) / math.log(1 - pt))
+        n50, n80 = n_para(0.5), n_para(0.8)
+        objetivos.append({"nombre": nombre, "tiempo": round(t, 3), "p_vuelta": round(p, 4), "p_tanda": round(pt, 4),
+                          "p_3": round(1 - (1 - pt) ** 3, 4), "tandas_50": n50, "tandas_80": n80,
+                          "coste_50": round(n50 * precio) if n50 and precio else None})
+    mejora = None
+    if len(T) >= 2: mejora = round(T[-1]["media"] - T[0]["media"], 3) if "media" in T[0] else None
+    return {"vueltas": len(todas), "limpias": len(limpias), "p_limpia": round(p_limpia, 3), "ritmo": round(mu, 3), "desv": round(sd, 3),
+            "pb": pb, "vueltas_por_tanda": vpt, "precio_tanda": precio, "tandas": tandas, "por_vuelta": por_vuelta,
+            "mejora_2a": mejora, "objetivos": objetivos}
+
+
+# ---------------------------------------------------------------- ranking oficial vs capturas
+def comparar_oficial(oficial, semanas):
+    """oficial: filas {ini, fin, pos, piloto, tiempo}. Compara con nuestro ranking semanal."""
+    out = []
+    for (ini, fin) in sorted({(o["ini"], o["fin"]) for o in oficial}):
+        of = sorted([o for o in oficial if o["ini"] == ini and o["fin"] == fin], key=lambda o: o["pos"])
+        nu = next((s for s in semanas if s["ini"] == ini), None)
+        nuestros = {r["piloto"].lower(): r for r in (nu["top"] if nu else [])}
+        filas = []
+        for o in of:
+            r = nuestros.pop(o["piloto"].lower(), None)
+            if r is None: est = "falta"
+            elif abs(r["tiempo"] - o["tiempo"]) < 0.0005: est = "ok"
+            else: est = "distinto"
+            filas.append({"pos": o["pos"], "piloto": o["piloto"], "oficial": o["tiempo"], "nuestro": r["tiempo"] if r else None, "estado": est})
+        sobran = [{"piloto": r["piloto"], "nuestro": r["tiempo"]} for r in nuestros.values() if r["tiempo"] <= max(o["tiempo"] for o in of)]
+        ok = sum(1 for f in filas if f["estado"] == "ok")
+        out.append({"ini": ini, "fin": fin, "filas": filas, "sobran": sobran, "coinciden": ok, "total": len(filas)})
+    return out

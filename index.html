@@ -301,6 +301,77 @@ async function shareImg(D){
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"Clasificación karting Salou"})}catch(e){}}
   else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;a.click()}}
 
+
+/* ---------- DIRECTO (último día) ---------- */
+function ultimaCaptura(D){const c=D.capturas||{},f=Object.keys(c).sort().pop();if(!f)return null;const h=Object.keys(c[f]).sort().pop();return{f,h}}
+function liveHTML(D){
+  const race=D.dia_carrera,hoy=new Date().toISOString().slice(0,10),fin=new Date(D.fin+"T"+(D.cierre||"20:00")+":00");
+  const C=D.clasificacion,yo=C.find(c=>c.yo),uc=ultimaCaptura(D),acabado=new Date()>=fin;
+  const enDirecto=hoy>=race||hoy=="2026-12-26";
+  const top=C.slice(0,6).map(c=>{const g=yo?c.tiempo-yo.tiempo:c.gap;return`<div class="row ${c.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>${(D.premios||[])[c.pos-1]?D.premios[c.pos-1].join(" "):"fuera de premios"}</small></div><div class="t">${T(c.tiempo)}<small>${c.yo?"tú":G(g)}</small></div></div>`}).join("");
+  const sg=((D.analisis||{}).seguimiento||[])[0];
+  return`<div class="card hero" id="live" style="border-color:var(--red)">
+   <div class="lab">${acabado?"🏁 Concurso cerrado":enDirecto?"🔴 Modo directo · último día":"Vista previa del modo directo (se activa el 26/12)"}</div>
+   <div class="big" id="liveCd">${acabado?"FIN":"—"}</div>
+   <div class="sub">hasta el cierre del ${F(D.fin)} a las ${D.cierre||"20:00"}</div>
+   <div class="grid" style="margin-top:12px">
+    <div class="card" style="background:var(--card2)"><div class="lab">${yo&&yo.pos==1?"Tu tiempo":"A batir"}</div><div class="num ${yo&&yo.pos==1?"green":""}">${T(yo&&yo.pos==1?yo.tiempo:C[0].tiempo)}</div><div class="sub">${yo?"vas "+yo.pos+"º":"—"}</div></div>
+    <div class="card" style="background:var(--card2)"><div class="lab">${yo&&yo.pos==1?"Margen sobre el 2º":"Te falta"}</div><div class="num">${yo&&yo.pos==1?T(C[1].tiempo-yo.tiempo):yo?T(yo.gap):"—"}</div><div class="sub">${yo&&yo.pos==1?esc(C[1].piloto):esc(C[0].piloto)}</div></div></div>
+   <div class="sub" style="margin-top:10px">📸 Última captura: <b>${uc?F(uc.f)+" a las "+uc.h:"—"}</b> · web actualizada ${esc(D.actualizado)}</div>
+   ${sg&&yo&&yo.pos==1?`<div class="sub">⚠️ Si <b>${esc(sg.piloto)}</b> baja de ${T(yo.tiempo)}, te quita el jamón. Lo que se estima que puede llegar a hacer: ${sg.ajuste?T(sg.ajuste.limite)+" (optimista "+T(sg.ajuste.optimista)+")":"—"}.</div>`:""}
+   <div id="liveNew"></div></div>
+  <div class="card"><div class="lab">Top del concurso ahora</div>${top}</div>`}
+function liveTick(D){const fin=new Date(D.fin+"T"+(D.cierre||"20:00")+":00");
+  const f=()=>{const el=$("#liveCd");if(!el)return;const ms=fin-new Date();if(ms<=0){el.textContent="FIN";return}
+    const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sg=Math.floor(ms%6e4/1e3);
+    el.textContent=(d?d+"d ":"")+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(sg).padStart(2,"0")};f();setInterval(f,1000);
+  const hoy=new Date().toISOString().slice(0,10);
+  if(hoy>="2026-12-26"&&hoy<="2026-12-27")setInterval(()=>fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(N=>{
+    if(N.actualizado!==D.actualizado)document.querySelectorAll("#liveNew").forEach(e=>e.innerHTML=`<button class="btn" onclick="location.reload()">🔄 Hay datos nuevos (${esc(N.actualizado)}) · recargar</button>`)}).catch(()=>{}),120000)}
+
+/* ---------- PLAN DE TANDAS (con mis vueltas) ---------- */
+function planHTML(D){const PL=(D.analisis||{}).plan;if(!PL)return`<h2>Plan de tandas</h2><div class="card"><div class="empty">Faltan tus vueltas.</div></div>`;
+  const pc=x=>x>0.995?">99%":(x*100).toFixed(x<0.1?1:0).replace(".",",")+"%";
+  const t1=PL.tandas[0],t2=PL.tandas[PL.tandas.length-1],mv=Math.max(...PL.por_vuelta.map(v=>v.media)),mn=Math.min(...PL.por_vuelta.map(v=>v.media));
+  const salvo=PL.objetivos.find(o=>/salvo/.test(o.nombre));
+  return`<h2>Plan de tandas</h2><div class="card">
+   <div class="grid"><div class="card" style="background:var(--card2)"><div class="lab">Tu ritmo limpio</div><div class="num">${T(PL.ritmo)}</div><div class="sub">±${PL.desv.toFixed(2)} s · ${PL.limpias} de ${PL.vueltas} vueltas sin tráfico</div></div>
+   <div class="card" style="background:var(--card2)"><div class="lab">Vueltas por tanda</div><div class="num">${PL.vueltas_por_tanda}</div><div class="sub">${PL.precio_tanda?PL.precio_tanda.toFixed(0)+" € la tanda":""}</div></div></div>
+   <div class="lab" style="margin-top:14px">Probabilidad de bajar de…</div>
+   ${PL.objetivos.map(o=>`<div class="row"><div class="n"><b>${T(o.tiempo)}</b><small>${esc(o.nombre)} · ${pc(o.p_tanda)} por tanda · ${pc(o.p_3)} con 3 tandas</small></div><div class="t">${o.tandas_50??"—"}<small>tandas (50%)${o.coste_50?" · "+o.coste_50+" €":""}</small></div></div>`).join("")}
+   <div class="lab" style="margin-top:14px">Tus vueltas, de la 1 a la ${PL.por_vuelta.length}</div>
+   <div style="display:flex;gap:4px;align-items:flex-end;height:90px;margin-top:8px">${PL.por_vuelta.map(v=>{const h=12+(mv-v.media)/(mv-mn||1)*70;return`<div style="flex:1;text-align:center"><div style="height:${h}px;background:${v.media-mn<0.15?"var(--green)":v.media-mn>0.6?"#ff5a52":"var(--card2)"};border-radius:6px 6px 2px 2px"></div><small style="color:var(--mut);font-size:10px">${v.vuelta}</small></div>`}).join("")}</div>
+   <div class="sub">Verde = tus vueltas buenas · rojo = vueltas perdidas (tráfico o fallo). Barra más alta = más rápida.</div>
+   <div class="tip" style="margin-top:10px"><span>1️⃣</span><div><b>Ataca desde la 1ª vuelta.</b> Tu mejor tiempo (${T(t1.mejor)}) salió en la vuelta ${t1.vuelta_mejor} de la 1ª tanda: no hace falta "calentar".</div></div>
+   <div class="tip"><span>🚦</span><div><b>Busca pista libre.</b> En la 1ª tanda perdiste ${t1.trafico} de ${t1.n} vueltas (más de 0,6 s). Si tienes a alguien delante, levanta media vuelta y déjate hueco.</div></div>
+   <div class="tip"><span>2️⃣</span><div><b>La 2ª tanda es tu mejor ritmo.</b> Media ${T(t2.media)} frente a ${T(t1.media)} (${G(PL.mejora_2a)} s) y solo ±${(t2.desv||0).toFixed(2)} s: haz 2 tandas seguidas como mínimo.</div></div>
+   ${salvo?`<div class="tip"><span>🎯</span><div><b>Para estar a salvo (${T(salvo.tiempo)})</b> necesitas unas ${salvo.tandas_50} tandas para tener un 50% de opciones${salvo.coste_50?" (≈"+salvo.coste_50+" €)":""}. Con 3 tandas: ${pc(salvo.p_3)}. Solo merece la pena si alguien se te acerca.</div></div>`:""}
+   <div class="sub" style="margin-top:8px">Calculado con tus ${PL.vueltas} vueltas del ${PL.tandas.map(t=>F(t.fecha)).filter((v,i,a)=>a.indexOf(v)==i).join(", ")}: es orientativo y mejorará si me pasas más vueltas.</div></div>`}
+
+/* ---------- RANKING OFICIAL ---------- */
+function oficialHTML(OF){if(!OF)return`<div class="sub" style="margin-top:8px">Aún no hay ranking oficial de esta semana para comparar. Cuando el karting lo publique, mándamelo.</div>`;
+  const ic={ok:"✅",distinto:"⚠️",falta:"❗"};const mal=OF.filas.filter(f=>f.estado!="ok");
+  return`<div class="lab" style="margin-top:14px">Comparado con el ranking oficial</div>
+   <div class="sub">${OF.coinciden} de ${OF.total} tiempos coinciden con nuestras capturas.</div>
+   ${mal.map(f=>`<div class="row"><div class="n"><b>${ic[f.estado]} ${esc(f.piloto)}</b><small>${f.estado=="falta"?"no lo teníamos: se nos escapó en las capturas":"nosotros teníamos "+T(f.nuestro)}</small></div><div class="t">${T(f.oficial)}<small>oficial ${f.pos}º</small></div></div>`).join("")}
+   ${OF.sobran.map(r=>`<div class="row"><div class="n"><b>➖ ${esc(r.piloto)}</b><small>en nuestras capturas pero no en el oficial</small></div><div class="t">${T(r.nuestro)}</div></div>`).join("")}`}
+
+/* ---------- RESUMEN ---------- */
+function resumenHTML(D){const S=D.resumen;if(!S)return"";
+  const pr=S.premio?S.premio.join(" "):"sin premio";
+  return`<h2>${S.final?"🏁 Resumen final":"Resumen del concurso (provisional)"}</h2>
+  <div class="card hero"><div class="lab">${S.final?"Resultado final":"Si acabara hoy"}</div><div class="big ${S.puesto==1?"green":""}">${S.puesto?S.puesto+"º":"—"}</div>
+   <div class="sub">${T(S.tiempo)} · ${pr}${S.puesto==1?` · ${T(S.margen)} s sobre ${esc(S.segundo)}`:S.margen!=null?` · a ${T(S.margen)} s de ${esc(S.segundo)}`:""}</div></div>
+  <div class="grid">
+   <div class="card"><div class="lab">Días de líder</div><div class="num">${S.dias_lider}</div><div class="sub">${S.lider_desde?"desde el "+F(S.lider_desde):"—"} · de ${S.dias_datos} con datos</div></div>
+   <div class="card"><div class="lab">Visitas · tandas</div><div class="num">${S.visitas} · ${S.tandas??"—"}</div><div class="sub">${S.vueltas} vueltas</div></div>
+   <div class="card"><div class="lab">Gastado</div><div class="num">${S.gasto} €</div><div class="sub">${S.valor_premio?"premio de +"+S.valor_premio+" €":"—"}</div></div>
+   <div class="card"><div class="lab">Balance</div><div class="num ${S.balance>=0?"green":"red"}">${S.balance>=0?"+":""}${S.balance} €</div><div class="sub">premio − gasto</div></div></div>
+  <div class="card"><div class="lab">Top 5</div>${S.podio.map(c=>`<div class="row ${c.piloto==D.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>kart ${K(c.kart)} · ${(D.premios||[])[c.pos-1]?D.premios[c.pos-1].join(" "):""}</small></div><div class="t">${T(c.tiempo)}</div></div>`).join("")}
+   <div class="sub" style="margin-top:8px">${S.pilotos} pilotos · ${S.vueltas_registradas} tiempos registrados · kart ${S.kart_mas_ganador} ganó ${S.kart_veces} de ${S.dias_datos} días${S.vs_2025!=null?` · ${G(S.vs_2025)} s respecto a tu tiempo ganador de 2025`:""}.</div></div>
+  <button class="btn" id="shareRes">📤 Compartir resultado</button>`}
+function resumenShare(D){const S=D.resumen;const b=$("#shareRes");if(!b)return;
+  b.onclick=()=>shareList(S.final?"Resultado final":"Clasificación provisional",S.podio.map(c=>({label:c.piloto,sub:"kart "+K(c.kart)+((D.premios||[])[c.pos-1]?" · "+D.premios[c.pos-1][1]:""),value:T(c.tiempo),hl:c.piloto==D.yo})),"resultado-karting.png")}
 function extra(D){
   window.__D=D;
   $("#karts").insertAdjacentHTML("afterbegin",`<button class="btn" id="shareK">📤 Compartir karts</button>`);
@@ -341,16 +412,13 @@ function extra(D){
   const meta=yoL?(_aj?Math.min(_aj.optimista,D.mis.mejor):D.mis.mejor-0.1):R.tiempo-0.05;
   const ck=JSON.parse((()=>{try{return localStorage.getItem("ck17")}catch(e){return null}})()||"{}");
   const items=["Mirar el tiempo la noche antes","Ropa cómoda y zapatillas cerradas","Pedir el kart recomendado","Comprar 2–3 tandas seguidas","Captura de mis vueltas al acabar cada tanda","Captura del top 10 del día"];
-  $("#d17").innerHTML=`<div class="card hero"><div class="lab">Día D · ${["domingo","lunes","martes","miércoles","jueves","viernes","sábado"][new Date(race+"T12:00").getDay()]} ${F(race)}</div><div class="big">${dd>0?dd+" días":dd==0?"¡HOY!":"Hecho"}</div><div class="sub">${yoL?`Vas 1º con <b>${T(D.mis.mejor)}</b> · a defender`:`Tiempo a batir: <b>${T(R.tiempo)}</b>`} · alternativas si hace falta adelantarse: lunes 21 o martes 22</div></div>
+  $("#d17").innerHTML=`${liveHTML(D)}<div class="card hero"><div class="lab">Día D · ${["domingo","lunes","martes","miércoles","jueves","viernes","sábado"][new Date(race+"T12:00").getDay()]} ${F(race)}</div><div class="big">${dd>0?dd+" días":dd==0?"¡HOY!":"Hecho"}</div><div class="sub">${yoL?`Vas 1º con <b>${T(D.mis.mejor)}</b> · a defender`:`Tiempo a batir: <b>${T(R.tiempo)}</b>`} · alternativas si hace falta adelantarse: lunes 21 o martes 22</div></div>
    <div class="grid"><div class="card"><div class="lab">Tiempo para estar a salvo</div><div class="num">${T(meta)}</div><div class="sub">${yoL&&_aj?"por debajo del límite optimista de "+esc(_sg.piloto):yoL?"mejorar tu marca":"récord − 0,05 s"}</div></div>
    <div class="card"><div class="lab">Kart</div><div class="num">${D.kart_recomendado??D.karts[0].kart}</div><div class="sub">${D.kart_recomendado?"recomendado":"el más rápido por ahora"}</div></div></div>
    ${D.mi_record?`<div class="card"><div class="lab">Mi referencia</div><div class="sub" style="margin-top:6px">Mi récord del año: <b>${T(D.mi_record.tiempo)}</b> con el kart ${K(D.mi_record.kart)} (${F(D.mi_record.fecha)}). En 2025 gané con ${T(D.record_2025)}, solo 0,077 s por delante del 2º. Si te dan el kart ${K(D.mi_record.kart)}, ¡cógelo!</div></div>`:""}
    <h2>Días que abre el karting</h2><div class="card"><div class="chips" style="flex-wrap:wrap">${abiertosQuedan().map(d=>`<span class="chip ${d==race?"on":""}" style="cursor:default">${["dom","lun","mar","mié","jue","vie","sáb"][new Date(d+"T12:00").getDay()]} ${F(d)} · ${HORARIO[d]}</span>`).join("")}</div><div class="sub">Cerrado: 14, 15, 16, 24 y 25. Horario de kartingsalou.com.</div></div>
    <h2>Tiempo ese día</h2><div class="card" id="wxRace"><div class="empty">Cargando…</div></div>
-   <h2>Plan de tandas</h2><div class="card">
-    <div class="tip"><span>1️⃣</span><div><b>Tanda 1 · referencias.</b> Aprende frenadas y trazadas; no busques el tiempo aún.</div></div>
-    <div class="tip"><span>2️⃣</span><div><b>Tanda 2 · a por el tiempo.</b> Neumáticos calientes, ataca desde la 2ª vuelta.</div></div>
-    <div class="tip"><span>3️⃣</span><div><b>Tanda 3 · remate.</b> Solo si te quedas a menos de 0,3 s de la meta.</div></div></div>
+   ${planHTML(D)}
    <h2>Pilotaje</h2><div class="card">
     <div class="tip"><span>🛑</span><div>Frena en recto y fuerte; suelta el freno antes de girar.</div></div>
     <div class="tip"><span>↪️</span><div>Entra por fuera, toca el vértice, sal abierto.</div></div>
@@ -383,7 +451,8 @@ function extra(D){
   if(A.semanas&&A.semanas.length){
     $("#clas").insertAdjacentHTML("beforeend",`<h2>Ranking semanal</h2><div class="card"><div class="chips" id="semChips">${A.semanas.map((s,i)=>`<button class="chip" data-i="${i}">${F(s.ini)}–${F(s.fin)}</button>`).join("")}</div><div id="semBox"></div><div class="sub" style="margin-top:6px">Mismo criterio que el ranking que publica el karting.</div></div>`);
     const rs=i=>{document.querySelectorAll("#semChips .chip").forEach((c,j)=>c.classList.toggle("on",j==i));
-      $("#semBox").innerHTML=A.semanas[i].top.map(r=>`<div class="row ${r.piloto==D.yo?"me":""}">${P(r.pos)}<div class="n"><b>${esc(r.piloto)}</b><small>kart ${K(r.kart)}</small></div><div class="t">${T(r.tiempo)}</div></div>`).join("")};
+      const OF=(A.oficial||[]).find(o=>o.ini==A.semanas[i].ini);
+      $("#semBox").innerHTML=A.semanas[i].top.map(r=>`<div class="row ${r.piloto==D.yo?"me":""}">${P(r.pos)}<div class="n"><b>${esc(r.piloto)}</b><small>kart ${K(r.kart)}</small></div><div class="t">${T(r.tiempo)}</div></div>`).join("")+oficialHTML(OF)};
     document.querySelectorAll("#semChips .chip").forEach(c=>c.onclick=()=>rs(+c.dataset.i));rs(A.semanas.length-1)}
   // karts sin trampa
   if(A.karts&&A.karts.length){
@@ -541,6 +610,13 @@ function extra(D){
      ${line([{c:"#8b8b96",ys:rows.map(x=>x.r),xs:rows.map(x=>F(x.f))},{c:"#e10600",ys:rows.map(x=>x.m)}],{h:150})}
      <div class="sub"><span style="color:#8b8b96">●</span> ${esc(name)} &nbsp; <span class="red">●</span> yo</div>`};
   if(rivals.length){$("#rival").onchange=renderDuelo;renderDuelo()}
+  // directo, resumen
+  {const hoy=new Date().toISOString().slice(0,10);
+   if(D.resumen&&D.resumen.final)$("#inicio").insertAdjacentHTML("afterbegin",resumenHTML(D));
+   else{$("#yo").insertAdjacentHTML("beforeend",resumenHTML(D));
+     if(hoy>="2026-12-26"&&hoy<=D.dia_carrera){$("#inicio").insertAdjacentHTML("afterbegin",liveHTML(D).replace('id="live"','id="live2"').replace('id="liveCd"','id="liveCd2"'))}}
+   resumenShare(D);liveTick(D);
+   const c2=$("#liveCd2");if(c2)setInterval(()=>{const a=$("#liveCd");if(a)c2.textContent=a.textContent},1000)}
   // tiempo
   getWx().then(w=>{
     if(!w){$("#wxHome").innerHTML=$("#wxRace").innerHTML=`<div class="empty">No se pudo cargar el tiempo.</div>`;return}

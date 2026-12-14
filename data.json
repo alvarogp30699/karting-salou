@@ -1,5 +1,5 @@
 {
- "actualizado": "13/12/2026 20:03",
+ "actualizado": "14/12/2026 01:16",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.9,
@@ -3679,7 +3679,136 @@
     "dias_quedan": 9,
     "mi_mejor": 48.224
    }
-  ]
+  ],
+  "plan": {
+   "vueltas": 16,
+   "limpias": 12,
+   "p_limpia": 0.75,
+   "ritmo": 48.396,
+   "desv": 0.152,
+   "pb": 48.224,
+   "vueltas_por_tanda": 8,
+   "precio_tanda": 18.0,
+   "tandas": [
+    {
+     "tanda": 1,
+     "fecha": "2026-12-08",
+     "kart": 18,
+     "n": 9,
+     "mejor": 48.224,
+     "vuelta_mejor": 1,
+     "media": 48.939,
+     "media_limpia": 48.466,
+     "desv": 0.653,
+     "trafico": 4,
+     "buenas": 2
+    },
+    {
+     "tanda": 2,
+     "fecha": "2026-12-08",
+     "kart": 18,
+     "n": 7,
+     "mejor": 48.237,
+     "vuelta_mejor": 6,
+     "media": 48.347,
+     "media_limpia": 48.347,
+     "desv": 0.114,
+     "trafico": 0,
+     "buenas": 5
+    }
+   ],
+   "por_vuelta": [
+    {
+     "vuelta": 1,
+     "media": 48.278,
+     "n": 2
+    },
+    {
+     "vuelta": 2,
+     "media": 48.957,
+     "n": 2
+    },
+    {
+     "vuelta": 3,
+     "media": 49.065,
+     "n": 2
+    },
+    {
+     "vuelta": 4,
+     "media": 48.51,
+     "n": 2
+    },
+    {
+     "vuelta": 5,
+     "media": 48.387,
+     "n": 2
+    },
+    {
+     "vuelta": 6,
+     "media": 48.407,
+     "n": 2
+    },
+    {
+     "vuelta": 7,
+     "media": 49.246,
+     "n": 2
+    },
+    {
+     "vuelta": 8,
+     "media": 48.337,
+     "n": 1
+    },
+    {
+     "vuelta": 9,
+     "media": 48.838,
+     "n": 1
+    }
+   ],
+   "mejora_2a": -0.592,
+   "objetivos": [
+    {
+     "nombre": "Tu récord",
+     "tiempo": 48.224,
+     "p_vuelta": 0.0966,
+     "p_tanda": 0.5564,
+     "p_3": 0.9127,
+     "tandas_50": 1,
+     "tandas_80": 2,
+     "coste_50": 18
+    },
+    {
+     "nombre": "Límite estimado de pau senna",
+     "tiempo": 48.336,
+     "p_vuelta": 0.2595,
+     "p_tanda": 0.9095,
+     "p_3": 0.9993,
+     "tandas_50": 1,
+     "tandas_80": 1,
+     "coste_50": 18
+    },
+    {
+     "nombre": "A salvo (optimista de pau senna)",
+     "tiempo": 48.125,
+     "p_vuelta": 0.028,
+     "p_tanda": 0.2033,
+     "p_3": 0.4943,
+     "tandas_50": 4,
+     "tandas_80": 8,
+     "coste_50": 72
+    },
+    {
+     "nombre": "48.000",
+     "tiempo": 48.0,
+     "p_vuelta": 0.0035,
+     "p_tanda": 0.0274,
+     "p_3": 0.0798,
+     "tandas_50": 25,
+     "tandas_80": 59,
+     "coste_50": 450
+    }
+   ]
+  },
+  "oficial": []
  },
  "historico": [
   [
@@ -4142,5 +4271,62 @@
     }
    ]
   }
+ },
+ "resumen": {
+  "final": false,
+  "puesto": 1,
+  "tiempo": 48.224,
+  "premio": [
+   "🥇",
+   "Jamón 5J (+200 €)"
+  ],
+  "valor_premio": 200,
+  "segundo": "pau senna",
+  "margen": 0.18,
+  "lider_desde": "2026-12-08",
+  "dias_lider": 5,
+  "dias_datos": 10,
+  "visitas": 1,
+  "tandas": 2,
+  "vueltas": 16,
+  "gasto": 36,
+  "balance": 164,
+  "pilotos": 86,
+  "vueltas_registradas": 93,
+  "kart_mas_ganador": 18,
+  "kart_veces": 7,
+  "podio": [
+   {
+    "pos": 1,
+    "piloto": "AlvaroGP99",
+    "tiempo": 48.224,
+    "kart": 18
+   },
+   {
+    "pos": 2,
+    "piloto": "pau senna",
+    "tiempo": 48.404,
+    "kart": 18
+   },
+   {
+    "pos": 3,
+    "piloto": "Muñoz",
+    "tiempo": 48.529,
+    "kart": 18
+   },
+   {
+    "pos": 4,
+    "piloto": "velasco",
+    "tiempo": 48.895,
+    "kart": 18
+   },
+   {
+    "pos": 5,
+    "piloto": "El nano",
+    "tiempo": 49.039,
+    "kart": 18
+   }
+  ],
+  "vs_2025": -0.685
  }
 }
