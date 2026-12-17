@@ -149,6 +149,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{
   const yoLider=M.mejor!=null&&M.mejor<=R.tiempo;
   // INICIO
   let av=[];
+  {const ST=D.sin_tiempos||{},k=Object.keys(ST).sort().filter(f=>f>last.fecha);if(k.length)av.push(["🌧️",`${k.map(F).join(", ")}: sin tiempos (${esc(ST[k[k.length-1]])}). Un día abierto menos: el riesgo baja.`])}
   if(prev&&last.record<prev.record)av.push(["🏁",`¡Récord batido! ${esc(last.lider)} hace ${T(last.record)}`]);
   else av.push(["⏱️",`El récord sigue siendo de ${esc(R.piloto)} (${T(R.tiempo)})`]);
   if(last.nuevos)av.push(["🆕",`${last.nuevos} piloto${last.nuevos>1?"s":""} nuevo${last.nuevos>1?"s":""} en el top 10 el ${F(last.fecha)}`]);
@@ -182,6 +183,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{
   $("#dias").innerHTML=`<h2>Top 10 de cada día</h2><div class="chips">${D.pordia.map((d,i)=>`<button class="chip" data-i="${i}">${F(d.fecha)}${((D.analisis||{}).lentos||[]).includes(d.fecha)?" 🌧️":""}</button>`).join("")}</div><div id="diaBox"></div>`;
   document.querySelectorAll("#dias .chip").forEach(c=>c.onclick=()=>renderDia(+c.dataset.i));
   renderDia(D.pordia.length-1);
+  {const ST=D.sin_tiempos||{};const k=Object.keys(ST).sort();if(k.length){const c=$("#dias .chips");c&&c.insertAdjacentHTML("afterend",`<div class="card">${k.map(f=>`<div class="row"><div class="n"><b>🌧️ ${F(f)}</b><small>${esc(ST[f])}</small></div><div class="t">—<small>sin tiempos</small></div></div>`).join("")}</div>`)}}
   // KARTS
   $("#karts").innerHTML=`<h2>Karts por mejor tiempo</h2><div class="card">${D.karts.map((k,i)=>`<div class="row">${P(i+1)}<div class="n"><b>Kart ${k.kart} ${k.kart==D.kart_recomendado?'<span class="tag ok">recomendado</span>':""}</b><small>${esc(k.piloto)} · ${k.veces} ${k.veces>1?"veces":"vez"} en top 10 · media ${T(k.media)}${k.desv!=null?" · ±"+k.desv.toFixed(2):""}</small></div><div class="t">${T(k.mejor)}</div></div>`).join("")}</div>
   <div class="sub" style="padding:0 6px">Incluye las vueltas de los trabajadores: sirven para saber qué kart corre más. El recomendado sale del análisis «¿El kart o el piloto?».</div>`;

@@ -1,5 +1,5 @@
 {
- "actualizado": "17/12/2026 15:05",
+ "actualizado": "18/12/2026 00:46",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
@@ -2096,9 +2096,8 @@
    "media_mejor_rival": 49.029,
    "desv": 0.41,
    "p_dia": 0.02472,
-   "dias_quedan": 9,
+   "dias_quedan": 8,
    "quedan": [
-    17,
     18,
     19,
     20,
@@ -2108,19 +2107,19 @@
     26,
     27
    ],
-   "p_total": 0.2017,
+   "p_total": 0.1814,
    "umbrales": [
     {
      "tiempo": 48.2,
-     "prob": 0.1778
+     "prob": 0.1597
     },
     {
      "tiempo": 48.1,
-     "prob": 0.1004
+     "prob": 0.0897
     },
     {
      "tiempo": 48.0,
-     "prob": 0.0528
+     "prob": 0.0471
     }
    ]
   },
@@ -3556,7 +3555,7 @@
       9,
       12
      ],
-     "visitas_esperadas": 3.4,
+     "visitas_esperadas": 2.7,
      "filas": [
       {
        "visitas": 1,
@@ -3712,6 +3711,13 @@
     "riesgo": 0.2017,
     "dias_quedan": 9,
     "mi_mejor": 48.224
+   },
+   {
+    "fecha": "2026-12-17",
+    "riesgo": 0.1814,
+    "dias_quedan": 8,
+    "mi_mejor": 48.224,
+    "sin_tiempos": "Lluvia todo el día: no rodó nadie"
    }
   ],
   "plan": {
@@ -4452,5 +4458,8 @@
    ],
    "nota": "Dato de Álvaro (14/12): ha ido 3 veces y hace 3–4 tandas cada vez"
   }
+ },
+ "sin_tiempos": {
+  "2026-12-17": "Lluvia todo el día: no rodó nadie"
  }
 }

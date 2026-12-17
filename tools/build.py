@@ -111,6 +111,14 @@ for r in R:
     if (h is None or t < h[1]) and (len(_H) < 10 or t < max(x[1] for x in _H.values())):
         _H[r["piloto"]] = [r["piloto"], t, int(r["kart"]) if r["kart"] else None, r["captura"]]
 D["historico"] = sorted(_H.values(), key=lambda h: h[1])[:10]
+# días abiertos sin tiempos (lluvia…): el riesgo baja porque queda un día menos
+_pd = (D["analisis"].get("prob") or {}).get("p_dia")
+for _f, _m in sorted((D.get("sin_tiempos") or {}).items()):
+    if _pd is None or any(x["fecha"] == _f for x in D["analisis"]["riesgo_hist"]): continue
+    _q = [x for x in ABIERTOS if dt.date(2026, 12, x) > dt.date.fromisoformat(_f) and dt.date(2026, 12, x) <= FIN]
+    D["analisis"]["riesgo_hist"].append({"fecha": _f, "riesgo": D["analisis"]["prob"]["p_total"] if len(_q) == D["analisis"]["prob"].get("dias_quedan") else round(1 - (1 - _pd) ** len(_q), 4), "dias_quedan": len(_q),
+                                          "mi_mejor": _mi, "sin_tiempos": _m})
+D["analisis"]["riesgo_hist"].sort(key=lambda x: x["fecha"])
 # plan de tandas para el último día (con mis vueltas)
 from analisis import plan_tandas, comparar_oficial
 _sg = (D["analisis"]["seguimiento"] or [{}])[0]; _aj = _sg.get("ajuste") or {}
