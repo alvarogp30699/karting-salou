@@ -1,8 +1,8 @@
 {
- "actualizado": "14/12/2026 01:32",
+ "actualizado": "17/12/2026 10:55",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
- "objetivo": 48.9,
+ "objetivo": 48.125,
  "mi_record": {
   "tiempo": 48.224,
   "kart": 18,
@@ -2979,9 +2979,9 @@
    {
     "piloto": "pau senna",
     "diciembre": 48.404,
-    "historico": 48.432,
-    "fecha_hist": "2026-05-21",
-    "verano": true,
+    "historico": 48.404,
+    "fecha_hist": null,
+    "verano": false,
     "noviembre": null,
     "potencial": 48.404,
     "gap_dic": 0.18,
@@ -3883,9 +3883,9 @@
   ],
   [
    "pau senna",
-   48.432,
-   2,
-   "2026-05-21"
+   48.404,
+   18,
+   "2026-12-12"
   ],
   [
    "zotak",

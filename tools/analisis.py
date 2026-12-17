@@ -154,6 +154,7 @@ def estadisticas(V, R, days, ME, lentos, historico, noviembre, podio_2025):
         if p.lower() == "rumanet" or p.lower().startswith("adultos"): continue
         h = hist.get(p.lower()); hb = h[1] if h else None; hf = h[3] if h and len(h) > 3 else None
         nb = nov.get(p.lower())
+        if bd is not None and hb is not None and bd < hb: hb, hf = bd, None   # en diciembre ya ha mejorado su histórico
         ref = bd if bd is not None else min(x for x in (hb, nb) if x) if (hb or nb) else None
         if ref is None or not mi or ref - mi > 1.0: continue
         gap_dic = round(bd - mi, 3) if bd is not None else None

@@ -103,6 +103,14 @@ for _s in D["analisis"]["seguimiento"]:
     if _inf:
         _p1 = min(r["captura"] for r in V if r["piloto"] == _s["piloto"])
         _s["proyeccion"] = proyeccion(_s, _inf, _mi, _ab_q, len([x for x in ABIERTOS if int(_p1[8:10]) <= x < _hoy.day]))
+# récords de siempre: se actualizan con los tiempos de diciembre (la lista base es la captura del karting)
+_H = {h[0]: list(h) for h in D.get("historico") or []}
+for r in R:
+    if r["piloto"].lower() == "grinch": continue
+    t = float(r["tiempo"]); h = _H.get(r["piloto"])
+    if (h is None or t < h[1]) and (len(_H) < 10 or t < max(x[1] for x in _H.values())):
+        _H[r["piloto"]] = [r["piloto"], t, int(r["kart"]) if r["kart"] else None, r["captura"]]
+D["historico"] = sorted(_H.values(), key=lambda h: h[1])[:10]
 # plan de tandas para el último día (con mis vueltas)
 from analisis import plan_tandas, comparar_oficial
 _sg = (D["analisis"]["seguimiento"] or [{}])[0]; _aj = _sg.get("ajuste") or {}
@@ -137,6 +145,9 @@ D["resumen"] = {
     "podio": [{"pos": c["pos"], "piloto": c["piloto"], "tiempo": c["tiempo"], "kart": c["kart"]} for c in clasif[:5]],
     "vs_2025": round(_yo["tiempo"] - D["record_2025"], 3) if _yo and D.get("record_2025") else None,
 }
+# objetivo vigente: el tiempo para estar a salvo (sustituye al 48.900 de principios de mes)
+_sv = next((o["tiempo"] for o in ((D["analisis"].get("plan") or {}).get("objetivos") or []) if "salvo" in o["nombre"]), None)
+if _sv: D["objetivo"] = _sv
 # kart recomendado: el más rápido respecto a la mediana de su día, con muestra suficiente
 D["kart_recomendado"] = next((k["kart"] for k in D["analisis"]["karts"] if k["fiable"]), D.get("kart_recomendado"))
 json.dump(D, open(os.path.join(ROOT, "data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
