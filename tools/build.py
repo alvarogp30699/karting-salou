@@ -122,7 +122,16 @@ D["analisis"]["plan"] = plan_tandas(D.get("mis") or {}, _um, (D.get("mis") or {}
 _op = os.path.join(ROOT, "tools", "oficial.csv")
 OF = [dict(o, pos=int(o["pos"]), tiempo=float(o["tiempo"])) for o in csv.DictReader(open(_op, encoding="utf-8"))] if os.path.exists(_op) else []
 OF = [o for o in OF if not trabajador(o["piloto"])]
-D["analisis"]["oficial"] = comparar_oficial(OF, D["analisis"]["semanas"])
+# rangos que no son una semana (p. ej. acumulado 01–13): se comparan con la clasificación hasta esa fecha
+_sem = list(D["analisis"]["semanas"])
+for (_i, _f) in sorted({(o["ini"], o["fin"]) for o in OF}):
+    if not any(x["ini"] == _i and x["fin"] == _f for x in _sem):
+        _b = {}
+        for r in V:
+            if _i <= r["captura"] <= _f and (r["piloto"] not in _b or r["tiempo"] < _b[r["piloto"]]["tiempo"]): _b[r["piloto"]] = r
+        _top = sorted(_b.values(), key=lambda r: r["tiempo"])[:10]
+        _sem = [x for x in _sem if x["ini"] != _i] + [{"ini": _i, "fin": _f, "top": [{"pos": k + 1, "piloto": r["piloto"], "tiempo": r["tiempo"], "kart": r["kart"]} for k, r in enumerate(_top)]}]
+D["analisis"]["oficial"] = comparar_oficial(OF, _sem)
 # resumen del concurso (provisional hasta el cierre del 27/12, final después)
 _fin = dt.datetime.combine(FIN, dt.time(20, 0), ZoneInfo("Europe/Madrid"))
 _yo = next((c for c in clasif if c["yo"]), None)

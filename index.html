@@ -195,7 +195,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{
    ${line([{c:"#e10600",ys:t.vueltas,xs:t.vueltas.map((_,i)=>"V"+(i+1))}],{h:140,ref:R.tiempo,refLab:"récord"})}</div>`).join(""):`<div class="card empty">Cuando corras, mándame las vueltas de cada tanda y aparecerán aquí.</div>`}`;
   extra(D);
   reorganizar(D);
-  ordenFinal();
+  ordenFinal(D);
   blocks();
 }).catch(e=>{console.error(e);$("main").innerHTML=`<div class="card empty">No se pudieron cargar los datos.</div>`});
 
@@ -235,7 +235,11 @@ function ordenar(sec,orden,quitar=[]){const s=$(sec);if(!s)return;const kids=[..
   kids.forEach(e=>{if(e.tagName==="H2"){cur=e.textContent.trim();grupos[cur]=[e];resto.push(cur)}else if(cur)grupos[cur].push(e);else lead.push(e)});
   quitar.forEach(t=>(grupos[t]||[]).forEach(e=>e.remove()));
   [...orden.filter(t=>grupos[t]),...resto.filter(t=>!orden.includes(t)&&!quitar.includes(t))].forEach(t=>grupos[t].forEach(e=>s.appendChild(e)))}
-function ordenFinal(){
+function ordenFinal(D){
+  {const A=D.analisis||{},S=A.semanas||[];(A.oficial||[]).filter(o=>!S.some(w=>w.ini==o.ini&&w.fin==o.fin)).forEach(o=>{
+     const h=[...$("#clas").querySelectorAll("h2")].find(x=>x.textContent.trim()=="Ranking semanal");
+     const html=`<h2>Ranking oficial del karting (${F(o.ini)}–${F(o.fin)})</h2><div class="card">${oficialHTML(o)}</div>`;
+     h?h.insertAdjacentHTML("beforebegin",html):$("#clas").insertAdjacentHTML("beforeend",html)})}
   ordenar("#inicio",["¿Me quitan el jamón?","Amenaza principal","Top 5 y premios","Avisos"]);
   moveSec("#rivales","Referencia del circuito","#stats");
   ordenar("#rivales",["Seguimiento de rivales","Rivales en forma","Duelo","Potencial de los rivales"],["Fastest lap noviembre (oficial)"]);
@@ -471,7 +475,7 @@ function extra(D){
   if(A.semanas&&A.semanas.length){
     $("#clas").insertAdjacentHTML("beforeend",`<h2>Ranking semanal</h2><div class="card"><div class="chips" id="semChips">${A.semanas.map((s,i)=>`<button class="chip" data-i="${i}">${F(s.ini)}–${F(s.fin)}</button>`).join("")}</div><div id="semBox"></div><div class="sub" style="margin-top:6px">Mismo criterio que el ranking que publica el karting.</div></div>`);
     const rs=i=>{document.querySelectorAll("#semChips .chip").forEach((c,j)=>c.classList.toggle("on",j==i));
-      const OF=(A.oficial||[]).find(o=>o.ini==A.semanas[i].ini);
+      const OF=(A.oficial||[]).find(o=>o.ini==A.semanas[i].ini&&o.fin==A.semanas[i].fin);
       $("#semBox").innerHTML=A.semanas[i].top.map(r=>`<div class="row ${r.piloto==D.yo?"me":""}">${P(r.pos)}<div class="n"><b>${esc(r.piloto)}</b><small>kart ${K(r.kart)}</small></div><div class="t">${T(r.tiempo)}</div></div>`).join("")+oficialHTML(OF)};
     document.querySelectorAll("#semChips .chip").forEach(c=>c.onclick=()=>rs(+c.dataset.i));rs(A.semanas.length-1)}
   // karts sin trampa

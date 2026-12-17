@@ -360,7 +360,7 @@ def comparar_oficial(oficial, semanas):
     out = []
     for (ini, fin) in sorted({(o["ini"], o["fin"]) for o in oficial}):
         of = sorted([o for o in oficial if o["ini"] == ini and o["fin"] == fin], key=lambda o: o["pos"])
-        nu = next((s for s in semanas if s["ini"] == ini), None)
+        nu = next((s for s in semanas if s["ini"] == ini and s.get("fin", fin) == fin), None) or next((s for s in semanas if s["ini"] == ini), None)
         nuestros = {r["piloto"].lower(): r for r in (nu["top"] if nu else [])}
         filas = []
         for o in of:

@@ -1,5 +1,5 @@
 {
- "actualizado": "17/12/2026 10:55",
+ "actualizado": "17/12/2026 15:05",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
@@ -2980,7 +2980,7 @@
     "piloto": "pau senna",
     "diciembre": 48.404,
     "historico": 48.404,
-    "fecha_hist": null,
+    "fecha_hist": "2026-12-12",
     "verano": false,
     "noviembre": null,
     "potencial": 48.404,
@@ -3842,7 +3842,87 @@
     }
    ]
   },
-  "oficial": []
+  "oficial": [
+   {
+    "ini": "2026-12-01",
+    "fin": "2026-12-13",
+    "filas": [
+     {
+      "pos": 1,
+      "piloto": "AlvaroGP99",
+      "oficial": 48.224,
+      "nuestro": 48.224,
+      "estado": "ok"
+     },
+     {
+      "pos": 2,
+      "piloto": "pau senna",
+      "oficial": 48.404,
+      "nuestro": 48.404,
+      "estado": "ok"
+     },
+     {
+      "pos": 3,
+      "piloto": "Muñoz",
+      "oficial": 48.529,
+      "nuestro": 48.529,
+      "estado": "ok"
+     },
+     {
+      "pos": 4,
+      "piloto": "velasco",
+      "oficial": 48.895,
+      "nuestro": 48.895,
+      "estado": "ok"
+     },
+     {
+      "pos": 5,
+      "piloto": "El nano",
+      "oficial": 49.039,
+      "nuestro": 49.039,
+      "estado": "ok"
+     },
+     {
+      "pos": 6,
+      "piloto": "Donald Trump",
+      "oficial": 49.088,
+      "nuestro": 49.088,
+      "estado": "ok"
+     },
+     {
+      "pos": 7,
+      "piloto": "luismi790",
+      "oficial": 49.121,
+      "nuestro": 49.121,
+      "estado": "ok"
+     },
+     {
+      "pos": 8,
+      "piloto": "Tonite",
+      "oficial": 49.204,
+      "nuestro": 49.204,
+      "estado": "ok"
+     },
+     {
+      "pos": 9,
+      "piloto": "Trujilleitor",
+      "oficial": 49.309,
+      "nuestro": 49.309,
+      "estado": "ok"
+     },
+     {
+      "pos": 10,
+      "piloto": "Alvaro",
+      "oficial": 49.396,
+      "nuestro": 49.396,
+      "estado": "ok"
+     }
+    ],
+    "sobran": [],
+    "coinciden": 10,
+    "total": 10
+   }
+  ]
  },
  "historico": [
   [
