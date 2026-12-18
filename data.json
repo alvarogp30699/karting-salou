@@ -1,5 +1,5 @@
 {
- "actualizado": "18/12/2026 18:34",
+ "actualizado": "18/12/2026 21:04",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
@@ -3723,7 +3723,7 @@
     "riesgo": 0.1607,
     "dias_quedan": 7,
     "mi_mejor": 48.224,
-    "sin_tiempos": "Lluvia y pista mojada: sin tiempos (mirado a las 18:34)"
+    "sin_tiempos": "Lluvia y pista mojada: nadie hizo tiempos en todo el día"
    }
   ],
   "plan": {
@@ -4467,6 +4467,6 @@
  },
  "sin_tiempos": {
   "2026-12-17": "Lluvia todo el día: no rodó nadie",
-  "2026-12-18": "Lluvia y pista mojada: sin tiempos (mirado a las 18:34)"
+  "2026-12-18": "Lluvia y pista mojada: nadie hizo tiempos en todo el día"
  }
 }
