@@ -78,6 +78,7 @@ import sys; sys.path.insert(0, os.path.join(ROOT, "tools"))
 from analisis import analizar, estadisticas, mas_analisis, seguimiento, riesgo_historico, ABIERTOS, FIN
 _now = dt.datetime.now(ZoneInfo("Europe/Madrid"))
 _hoy = _now.date() + dt.timedelta(days=1) if _now.hour >= 21 or (_now.hour >= 20 and _now.date().day in (3,6,7,8,10,13,17,20,21,22,27)) else _now.date()  # tras el cierre, cuenta desde mañana
+while _hoy.isoformat() in (D.get("sin_tiempos") or {}): _hoy += dt.timedelta(days=1)   # día sin tiempos = ya no cuenta
 D["analisis"] = analizar(V, W, R, days, ME, _hoy)
 D["analisis"].update(estadisticas(V, R, days, ME, set(D["analisis"]["lentos"]), D.get("historico"), D.get("noviembre"), D.get("podio_2025")))
 D["analisis"]["mas"] = mas_analisis(V, R, days, ME, set(D["analisis"]["lentos"]), D.get("mis") or {})

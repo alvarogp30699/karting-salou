@@ -1,5 +1,5 @@
 {
- "actualizado": "18/12/2026 00:46",
+ "actualizado": "18/12/2026 18:34",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
@@ -2096,9 +2096,8 @@
    "media_mejor_rival": 49.029,
    "desv": 0.41,
    "p_dia": 0.02472,
-   "dias_quedan": 8,
+   "dias_quedan": 7,
    "quedan": [
-    18,
     19,
     20,
     21,
@@ -2107,19 +2106,19 @@
     26,
     27
    ],
-   "p_total": 0.1814,
+   "p_total": 0.1607,
    "umbrales": [
     {
      "tiempo": 48.2,
-     "prob": 0.1597
+     "prob": 0.1412
     },
     {
      "tiempo": 48.1,
-     "prob": 0.0897
+     "prob": 0.079
     },
     {
      "tiempo": 48.0,
-     "prob": 0.0471
+     "prob": 0.0413
     }
    ]
   },
@@ -3555,7 +3554,7 @@
       9,
       12
      ],
-     "visitas_esperadas": 2.7,
+     "visitas_esperadas": 2.1,
      "filas": [
       {
        "visitas": 1,
@@ -3714,10 +3713,17 @@
    },
    {
     "fecha": "2026-12-17",
-    "riesgo": 0.1814,
+    "riesgo": 0.1815,
     "dias_quedan": 8,
     "mi_mejor": 48.224,
     "sin_tiempos": "Lluvia todo el día: no rodó nadie"
+   },
+   {
+    "fecha": "2026-12-18",
+    "riesgo": 0.1607,
+    "dias_quedan": 7,
+    "mi_mejor": 48.224,
+    "sin_tiempos": "Lluvia y pista mojada: sin tiempos (mirado a las 18:34)"
    }
   ],
   "plan": {
@@ -4460,6 +4466,7 @@
   }
  },
  "sin_tiempos": {
-  "2026-12-17": "Lluvia todo el día: no rodó nadie"
+  "2026-12-17": "Lluvia todo el día: no rodó nadie",
+  "2026-12-18": "Lluvia y pista mojada: sin tiempos (mirado a las 18:34)"
  }
 }
