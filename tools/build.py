@@ -120,6 +120,10 @@ for _f, _m in sorted((D.get("sin_tiempos") or {}).items()):
     D["analisis"]["riesgo_hist"].append({"fecha": _f, "riesgo": D["analisis"]["prob"]["p_total"] if len(_q) == D["analisis"]["prob"].get("dias_quedan") else round(1 - (1 - _pd) ** len(_q), 4), "dias_quedan": len(_q),
                                           "mi_mejor": _mi, "sin_tiempos": _m})
 D["analisis"]["riesgo_hist"].sort(key=lambda x: x["fecha"])
+# el día de hoy aún no ha cerrado: su punto del historial = riesgo actual
+_rh = D["analisis"]["riesgo_hist"]
+if _rh and _rh[-1]["fecha"] == _now.date().isoformat() and _hoy == _now.date():
+    _rh[-1]["riesgo"] = D["analisis"]["prob"]["p_total"]; _rh[-1]["dias_quedan"] = D["analisis"]["prob"]["dias_quedan"]; _rh[-1]["provisional"] = True
 # plan de tandas para el último día (con mis vueltas)
 from analisis import plan_tandas, comparar_oficial
 _sg = (D["analisis"]["seguimiento"] or [{}])[0]; _aj = _sg.get("ajuste") or {}

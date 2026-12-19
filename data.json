@@ -1,5 +1,5 @@
 {
- "actualizado": "18/12/2026 21:04",
+ "actualizado": "19/12/2026 14:13",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
@@ -869,6 +869,26 @@
   },
   {
    "pos": 84,
+   "piloto": "Joan F.",
+   "tiempo": 56.637,
+   "kart": null,
+   "fecha": "2026-12-19",
+   "gap": 8.413,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 85,
+   "piloto": "jaen",
+   "tiempo": 56.701,
+   "kart": null,
+   "fecha": "2026-12-19",
+   "gap": 8.477,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 86,
    "piloto": "makinillas",
    "tiempo": 57.793,
    "kart": 18,
@@ -878,7 +898,7 @@
    "yo": false
   },
   {
-   "pos": 85,
+   "pos": 87,
    "piloto": "sag",
    "tiempo": 58.405,
    "kart": 5,
@@ -888,12 +908,62 @@
    "yo": false
   },
   {
-   "pos": 86,
+   "pos": 88,
    "piloto": "jota",
    "tiempo": 58.749,
    "kart": 2,
    "fecha": "2026-12-11",
    "gap": 10.525,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 89,
+   "piloto": "jimix",
+   "tiempo": 58.829,
+   "kart": null,
+   "fecha": "2026-12-19",
+   "gap": 10.605,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 90,
+   "piloto": "Saltamontes",
+   "tiempo": 60.777,
+   "kart": null,
+   "fecha": "2026-12-19",
+   "gap": 12.553,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 91,
+   "piloto": "Lunatyck",
+   "tiempo": 61.6,
+   "kart": null,
+   "fecha": "2026-12-19",
+   "gap": 13.376,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 92,
+   "piloto": "cupra300",
+   "tiempo": 62.217,
+   "kart": null,
+   "fecha": "2026-12-19",
+   "gap": 13.993,
+   "dias": 1,
+   "yo": false
+  },
+  {
+   "pos": 93,
+   "piloto": "Laureta",
+   "tiempo": 73.516,
+   "kart": null,
+   "fecha": "2026-12-19",
+   "gap": 25.292,
    "dias": 1,
    "yo": false
   }
@@ -1672,6 +1742,65 @@
     }
    ],
    "trabajadores": []
+  },
+  {
+   "fecha": "2026-12-19",
+   "mejor": 56.637,
+   "ganador": "Joan F.",
+   "kart": null,
+   "corte": 73.516,
+   "media": 61.468,
+   "lider": "AlvaroGP99",
+   "record": 48.224,
+   "nuevos": 7,
+   "pista": "Húmeda (tras dos días de lluvia)",
+   "temp": "",
+   "validos": 7,
+   "top": [
+    {
+     "pos": 1,
+     "piloto": "Joan F.",
+     "kart": null,
+     "tiempo": 56.637
+    },
+    {
+     "pos": 2,
+     "piloto": "jaen",
+     "kart": null,
+     "tiempo": 56.701
+    },
+    {
+     "pos": 3,
+     "piloto": "jimix",
+     "kart": null,
+     "tiempo": 58.829
+    },
+    {
+     "pos": 4,
+     "piloto": "Saltamontes",
+     "kart": null,
+     "tiempo": 60.777
+    },
+    {
+     "pos": 5,
+     "piloto": "Lunatyck",
+     "kart": null,
+     "tiempo": 61.6
+    },
+    {
+     "pos": 6,
+     "piloto": "cupra300",
+     "kart": null,
+     "tiempo": 62.217
+    },
+    {
+     "pos": 7,
+     "piloto": "Laureta",
+     "kart": null,
+     "tiempo": 73.516
+    }
+   ],
+   "trabajadores": []
   }
  ],
  "karts": [
@@ -1971,7 +2100,7 @@
   "segundo": "pau senna"
  },
  "prevision": {
-  "dias": 10
+  "dias": 11
  },
  "dia_carrera": "2026-12-27",
  "referencia": {
@@ -2084,11 +2213,18 @@
     "mediana": 51.441,
     "mejor": 50.63,
     "lento": true
+   },
+   {
+    "fecha": "2026-12-19",
+    "mediana": 60.777,
+    "mejor": 56.637,
+    "lento": true
    }
   ],
   "lentos": [
    "2026-12-11",
-   "2026-12-13"
+   "2026-12-13",
+   "2026-12-19"
   ],
   "prob": {
    "mi_mejor": 48.224,
@@ -2304,6 +2440,54 @@
       "piloto": "nico",
       "tiempo": 49.531,
       "kart": 7
+     }
+    ]
+   },
+   {
+    "ini": "2026-12-14",
+    "fin": "2026-12-20",
+    "top": [
+     {
+      "pos": 1,
+      "piloto": "Joan F.",
+      "tiempo": 56.637,
+      "kart": null
+     },
+     {
+      "pos": 2,
+      "piloto": "jaen",
+      "tiempo": 56.701,
+      "kart": null
+     },
+     {
+      "pos": 3,
+      "piloto": "jimix",
+      "tiempo": 58.829,
+      "kart": null
+     },
+     {
+      "pos": 4,
+      "piloto": "Saltamontes",
+      "tiempo": 60.777,
+      "kart": null
+     },
+     {
+      "pos": 5,
+      "piloto": "Lunatyck",
+      "tiempo": 61.6,
+      "kart": null
+     },
+     {
+      "pos": 6,
+      "piloto": "cupra300",
+      "tiempo": 62.217,
+      "kart": null
+     },
+     {
+      "pos": 7,
+      "piloto": "Laureta",
+      "tiempo": 73.516,
+      "kart": null
      }
     ]
    }
@@ -2625,6 +2809,24 @@
      }
     ],
     "yo": 48.224
+   },
+   {
+    "fecha": "2026-12-19",
+    "top": [
+     {
+      "piloto": "AlvaroGP99",
+      "tiempo": 48.224
+     },
+     {
+      "piloto": "pau senna",
+      "tiempo": 48.404
+     },
+     {
+      "piloto": "Muñoz",
+      "tiempo": 48.529
+     }
+    ],
+    "yo": 48.224
    }
   ],
   "hist": {
@@ -2747,7 +2949,8 @@
     "2026-12-10",
     "2026-12-11",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-19"
    ],
    "t": {
     "1": {
@@ -2760,7 +2963,8 @@
      "2026-12-10": 54.652,
      "2026-12-11": null,
      "2026-12-12": null,
-     "2026-12-13": 51.614
+     "2026-12-13": 51.614,
+     "2026-12-19": null
     },
     "2": {
      "2026-12-03": 50.039,
@@ -2772,7 +2976,8 @@
      "2026-12-10": null,
      "2026-12-11": 52.932,
      "2026-12-12": null,
-     "2026-12-13": 51.876
+     "2026-12-13": 51.876,
+     "2026-12-19": null
     },
     "5": {
      "2026-12-03": 50.416,
@@ -2784,7 +2989,8 @@
      "2026-12-10": 51.085,
      "2026-12-11": 58.405,
      "2026-12-12": 50.291,
-     "2026-12-13": 52.296
+     "2026-12-13": 52.296,
+     "2026-12-19": null
     },
     "7": {
      "2026-12-03": 49.506,
@@ -2796,7 +3002,8 @@
      "2026-12-10": 49.55,
      "2026-12-11": 50.999,
      "2026-12-12": 50.408,
-     "2026-12-13": 50.63
+     "2026-12-13": 50.63,
+     "2026-12-19": null
     },
     "8": {
      "2026-12-03": 50.936,
@@ -2808,7 +3015,8 @@
      "2026-12-10": null,
      "2026-12-11": null,
      "2026-12-12": null,
-     "2026-12-13": null
+     "2026-12-13": null,
+     "2026-12-19": null
     },
     "9": {
      "2026-12-03": null,
@@ -2820,7 +3028,8 @@
      "2026-12-10": null,
      "2026-12-11": null,
      "2026-12-12": null,
-     "2026-12-13": 51.18
+     "2026-12-13": 51.18,
+     "2026-12-19": null
     },
     "10": {
      "2026-12-03": 50.492,
@@ -2832,7 +3041,8 @@
      "2026-12-10": null,
      "2026-12-11": null,
      "2026-12-12": 50.585,
-     "2026-12-13": 51.269
+     "2026-12-13": 51.269,
+     "2026-12-19": null
     },
     "11": {
      "2026-12-03": null,
@@ -2844,7 +3054,8 @@
      "2026-12-10": null,
      "2026-12-11": null,
      "2026-12-12": null,
-     "2026-12-13": 51.024
+     "2026-12-13": 51.024,
+     "2026-12-19": null
     },
     "12": {
      "2026-12-03": 50.245,
@@ -2856,7 +3067,8 @@
      "2026-12-10": null,
      "2026-12-11": null,
      "2026-12-12": 50.286,
-     "2026-12-13": null
+     "2026-12-13": null,
+     "2026-12-19": null
     },
     "13": {
      "2026-12-03": null,
@@ -2868,7 +3080,8 @@
      "2026-12-10": null,
      "2026-12-11": 53.908,
      "2026-12-12": null,
-     "2026-12-13": null
+     "2026-12-13": null,
+     "2026-12-19": null
     },
     "15": {
      "2026-12-03": null,
@@ -2880,7 +3093,8 @@
      "2026-12-10": 53.666,
      "2026-12-11": null,
      "2026-12-12": null,
-     "2026-12-13": null
+     "2026-12-13": null,
+     "2026-12-19": null
     },
     "16": {
      "2026-12-03": 51.814,
@@ -2892,7 +3106,8 @@
      "2026-12-10": null,
      "2026-12-11": null,
      "2026-12-12": 50.692,
-     "2026-12-13": 52.309
+     "2026-12-13": 52.309,
+     "2026-12-19": null
     },
     "17": {
      "2026-12-03": null,
@@ -2904,7 +3119,8 @@
      "2026-12-10": 54.927,
      "2026-12-11": 51.218,
      "2026-12-12": null,
-     "2026-12-13": null
+     "2026-12-13": null,
+     "2026-12-19": null
     },
     "18": {
      "2026-12-03": null,
@@ -2916,7 +3132,8 @@
      "2026-12-10": 48.913,
      "2026-12-11": 53.211,
      "2026-12-12": 48.404,
-     "2026-12-13": null
+     "2026-12-13": null,
+     "2026-12-19": null
     },
     "19": {
      "2026-12-03": 50.016,
@@ -2928,7 +3145,8 @@
      "2026-12-10": null,
      "2026-12-11": null,
      "2026-12-12": null,
-     "2026-12-13": null
+     "2026-12-13": null,
+     "2026-12-19": null
     },
     "20": {
      "2026-12-03": null,
@@ -2940,15 +3158,16 @@
      "2026-12-10": null,
      "2026-12-11": null,
      "2026-12-12": null,
-     "2026-12-13": 51.994
+     "2026-12-13": 51.994,
+     "2026-12-19": null
     }
    }
   },
   "stats": {
-   "pilotos": 86,
-   "vueltas": 93,
-   "dias": 10,
-   "dias_lentos": 2,
+   "pilotos": 93,
+   "vueltas": 100,
+   "dias": 11,
+   "dias_lentos": 3,
    "repetidor": {
     "piloto": "pau senna",
     "dias": 3
@@ -2962,8 +3181,8 @@
     "mediana": 49.27
    },
    "dia_mas_lento": {
-    "fecha": "2026-12-11",
-    "mediana": 54.713
+    "fecha": "2026-12-19",
+    "mediana": 60.777
    },
    "mayor_mejora": {
     "piloto": "nico",
@@ -3323,6 +3542,11 @@
      "fecha": "2026-12-13",
      "rango": 1.679,
      "lento": true
+    },
+    {
+     "fecha": "2026-12-19",
+     "rango": 16.879,
+     "lento": true
     }
    ],
    "cuota": [
@@ -3463,9 +3687,9 @@
     }
    ],
    "repetidores": {
-    "total": 86,
+    "total": 93,
     "repiten": 5,
-    "pct": 5.8,
+    "pct": 5.4,
     "lista": [
      {
       "piloto": "pau senna",
@@ -3724,6 +3948,13 @@
     "dias_quedan": 7,
     "mi_mejor": 48.224,
     "sin_tiempos": "Lluvia y pista mojada: nadie hizo tiempos en todo el día"
+   },
+   {
+    "fecha": "2026-12-19",
+    "riesgo": 0.1607,
+    "dias_quedan": 7,
+    "mi_mejor": 48.224,
+    "provisional": true
    }
   ],
   "plan": {
@@ -4396,6 +4627,52 @@
      "tiempo": 52.309
     }
    ]
+  },
+  "2026-12-19": {
+   "14:12": [
+    {
+     "pos": 1,
+     "piloto": "Joan F.",
+     "kart": "",
+     "tiempo": 56.637
+    },
+    {
+     "pos": 2,
+     "piloto": "jaen",
+     "kart": "",
+     "tiempo": 56.701
+    },
+    {
+     "pos": 3,
+     "piloto": "jimix",
+     "kart": "",
+     "tiempo": 58.829
+    },
+    {
+     "pos": 4,
+     "piloto": "Saltamontes",
+     "kart": "",
+     "tiempo": 60.777
+    },
+    {
+     "pos": 5,
+     "piloto": "Lunatyck",
+     "kart": "",
+     "tiempo": 61.6
+    },
+    {
+     "pos": 6,
+     "piloto": "cupra300",
+     "kart": "",
+     "tiempo": 62.217
+    },
+    {
+     "pos": 7,
+     "piloto": "Laureta",
+     "kart": "",
+     "tiempo": 73.516
+    }
+   ]
   }
  },
  "resumen": {
@@ -4410,15 +4687,15 @@
   "segundo": "pau senna",
   "margen": 0.18,
   "lider_desde": "2026-12-08",
-  "dias_lider": 5,
-  "dias_datos": 10,
+  "dias_lider": 6,
+  "dias_datos": 11,
   "visitas": 1,
   "tandas": 2,
   "vueltas": 16,
   "gasto": 36,
   "balance": 164,
-  "pilotos": 86,
-  "vueltas_registradas": 93,
+  "pilotos": 93,
+  "vueltas_registradas": 100,
   "kart_mas_ganador": 18,
   "kart_veces": 7,
   "podio": [
