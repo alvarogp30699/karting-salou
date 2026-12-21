@@ -1,5 +1,5 @@
 {
- "actualizado": "20/12/2026 20:25",
+ "actualizado": "21/12/2026 14:36",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
@@ -45,7 +45,8 @@
    "fecha": "2026-12-08",
    "gap": 0.0,
    "dias": 1,
-   "yo": true
+   "yo": true,
+   "oficial": null
   },
   {
    "pos": 2,
@@ -55,7 +56,8 @@
    "fecha": "2026-12-12",
    "gap": 0.18,
    "dias": 3,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 3,
@@ -65,67 +67,74 @@
    "fecha": "2026-12-08",
    "gap": 0.305,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 4,
+   "piloto": "Tonite",
+   "tiempo": 48.659,
+   "kart": null,
+   "fecha": null,
+   "gap": 0.435,
+   "dias": 1,
+   "yo": false,
+   "oficial": "2026-12-01|2026-12-20"
+  },
+  {
+   "pos": 5,
    "piloto": "velasco",
    "tiempo": 48.895,
    "kart": 18,
    "fecha": "2026-12-08",
    "gap": 0.671,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
-   "pos": 5,
+   "pos": 6,
+   "piloto": "Trujilleitor",
+   "tiempo": 48.979,
+   "kart": null,
+   "fecha": null,
+   "gap": 0.755,
+   "dias": 2,
+   "yo": false,
+   "oficial": "2026-12-01|2026-12-20"
+  },
+  {
+   "pos": 7,
    "piloto": "El nano",
    "tiempo": 49.039,
    "kart": 18,
    "fecha": "2026-12-08",
    "gap": 0.815,
    "dias": 2,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
-   "pos": 6,
+   "pos": 8,
    "piloto": "Donald Trump",
    "tiempo": 49.088,
    "kart": 18,
    "fecha": "2026-12-06",
    "gap": 0.864,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
-   "pos": 7,
+   "pos": 9,
    "piloto": "luismi790",
    "tiempo": 49.121,
    "kart": 18,
    "fecha": "2026-12-06",
    "gap": 0.897,
    "dias": 1,
-   "yo": false
-  },
-  {
-   "pos": 8,
-   "piloto": "Tonite",
-   "tiempo": 49.204,
-   "kart": 18,
-   "fecha": "2026-12-10",
-   "gap": 0.98,
-   "dias": 1,
-   "yo": false
-  },
-  {
-   "pos": 9,
-   "piloto": "Trujilleitor",
-   "tiempo": 49.309,
-   "kart": 18,
-   "fecha": "2026-12-10",
-   "gap": 1.085,
-   "dias": 2,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 10,
@@ -135,7 +144,8 @@
    "fecha": "2026-12-04",
    "gap": 1.172,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 11,
@@ -145,7 +155,8 @@
    "fecha": "2026-12-07",
    "gap": 1.196,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 12,
@@ -155,7 +166,8 @@
    "fecha": "2026-12-08",
    "gap": 1.277,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 13,
@@ -165,7 +177,8 @@
    "fecha": "2026-12-03",
    "gap": 1.282,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 14,
@@ -175,7 +188,8 @@
    "fecha": "2026-12-08",
    "gap": 1.307,
    "dias": 2,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 15,
@@ -185,7 +199,8 @@
    "fecha": "2026-12-10",
    "gap": 1.326,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 16,
@@ -195,7 +210,8 @@
    "fecha": "2026-12-12",
    "gap": 1.401,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 17,
@@ -205,7 +221,8 @@
    "fecha": "2026-12-06",
    "gap": 1.442,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 18,
@@ -215,7 +232,8 @@
    "fecha": "2026-12-08",
    "gap": 1.471,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 19,
@@ -225,7 +243,8 @@
    "fecha": "2026-12-06",
    "gap": 1.479,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 20,
@@ -235,7 +254,8 @@
    "fecha": "2026-12-07",
    "gap": 1.54,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 21,
@@ -245,7 +265,8 @@
    "fecha": "2026-12-07",
    "gap": 1.657,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 22,
@@ -255,7 +276,8 @@
    "fecha": "2026-12-07",
    "gap": 1.689,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 23,
@@ -265,7 +287,8 @@
    "fecha": "2026-12-04",
    "gap": 1.79,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 24,
@@ -275,7 +298,8 @@
    "fecha": "2026-12-03",
    "gap": 1.792,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 25,
@@ -285,7 +309,8 @@
    "fecha": "2026-12-03",
    "gap": 1.815,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 26,
@@ -295,7 +320,8 @@
    "fecha": "2026-12-06",
    "gap": 2.0,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 27,
@@ -305,7 +331,8 @@
    "fecha": "2026-12-05",
    "gap": 2.006,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 28,
@@ -315,7 +342,8 @@
    "fecha": "2026-12-03",
    "gap": 2.021,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 29,
@@ -325,7 +353,8 @@
    "fecha": "2026-12-08",
    "gap": 2.021,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 30,
@@ -335,7 +364,8 @@
    "fecha": "2026-12-05",
    "gap": 2.029,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 31,
@@ -345,7 +375,8 @@
    "fecha": "2026-12-07",
    "gap": 2.057,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 32,
@@ -355,7 +386,8 @@
    "fecha": "2026-12-06",
    "gap": 2.058,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 33,
@@ -365,7 +397,8 @@
    "fecha": "2026-12-12",
    "gap": 2.062,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 34,
@@ -375,7 +408,8 @@
    "fecha": "2026-12-12",
    "gap": 2.067,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 35,
@@ -385,7 +419,8 @@
    "fecha": "2026-12-12",
    "gap": 2.169,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 36,
@@ -395,7 +430,8 @@
    "fecha": "2026-12-12",
    "gap": 2.184,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 37,
@@ -405,7 +441,8 @@
    "fecha": "2026-12-04",
    "gap": 2.191,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 38,
@@ -415,7 +452,8 @@
    "fecha": "2026-12-06",
    "gap": 2.191,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 39,
@@ -425,7 +463,8 @@
    "fecha": "2026-12-03",
    "gap": 2.192,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 40,
@@ -435,7 +474,8 @@
    "fecha": "2026-12-07",
    "gap": 2.196,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 41,
@@ -445,7 +485,8 @@
    "fecha": "2026-12-04",
    "gap": 2.229,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 42,
@@ -455,7 +496,8 @@
    "fecha": "2026-12-04",
    "gap": 2.232,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 43,
@@ -465,7 +507,8 @@
    "fecha": "2026-12-03",
    "gap": 2.268,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 44,
@@ -475,7 +518,8 @@
    "fecha": "2026-12-12",
    "gap": 2.361,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 45,
@@ -485,7 +529,8 @@
    "fecha": "2026-12-13",
    "gap": 2.406,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 46,
@@ -495,7 +540,8 @@
    "fecha": "2026-12-04",
    "gap": 2.46,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 47,
@@ -505,7 +551,8 @@
    "fecha": "2026-12-12",
    "gap": 2.468,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 48,
@@ -515,7 +562,8 @@
    "fecha": "2026-12-06",
    "gap": 2.473,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 49,
@@ -525,7 +573,8 @@
    "fecha": "2026-12-12",
    "gap": 2.515,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 50,
@@ -535,7 +584,8 @@
    "fecha": "2026-12-07",
    "gap": 2.553,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 51,
@@ -545,7 +595,8 @@
    "fecha": "2026-12-20",
    "gap": 2.686,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 52,
@@ -555,7 +606,8 @@
    "fecha": "2026-12-04",
    "gap": 2.7,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 53,
@@ -565,7 +617,8 @@
    "fecha": "2026-12-03",
    "gap": 2.712,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 54,
@@ -575,7 +628,8 @@
    "fecha": "2026-12-06",
    "gap": 2.744,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 55,
@@ -585,7 +639,8 @@
    "fecha": "2026-12-05",
    "gap": 2.769,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 56,
@@ -595,7 +650,8 @@
    "fecha": "2026-12-06",
    "gap": 2.773,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 57,
@@ -605,7 +661,8 @@
    "fecha": "2026-12-11",
    "gap": 2.775,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 58,
@@ -615,7 +672,8 @@
    "fecha": "2026-12-13",
    "gap": 2.8,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 59,
@@ -625,7 +683,8 @@
    "fecha": "2026-12-20",
    "gap": 2.825,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 60,
@@ -635,7 +694,8 @@
    "fecha": "2026-12-10",
    "gap": 2.861,
    "dias": 2,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 61,
@@ -645,7 +705,8 @@
    "fecha": "2026-12-20",
    "gap": 2.893,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 62,
@@ -655,7 +716,8 @@
    "fecha": "2026-12-13",
    "gap": 2.956,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 63,
@@ -665,7 +727,8 @@
    "fecha": "2026-12-11",
    "gap": 2.994,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 64,
@@ -675,7 +738,8 @@
    "fecha": "2026-12-07",
    "gap": 3.015,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 65,
@@ -685,7 +749,8 @@
    "fecha": "2026-12-13",
    "gap": 3.032,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 66,
@@ -695,7 +760,8 @@
    "fecha": "2026-12-13",
    "gap": 3.045,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 67,
@@ -705,7 +771,8 @@
    "fecha": "2026-12-20",
    "gap": 3.051,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 68,
@@ -715,7 +782,8 @@
    "fecha": "2026-12-20",
    "gap": 3.084,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 69,
@@ -725,7 +793,8 @@
    "fecha": "2026-12-20",
    "gap": 3.089,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 70,
@@ -735,7 +804,8 @@
    "fecha": "2026-12-20",
    "gap": 3.095,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 71,
@@ -745,7 +815,8 @@
    "fecha": "2026-12-07",
    "gap": 3.118,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 72,
@@ -755,7 +826,8 @@
    "fecha": "2026-12-20",
    "gap": 3.279,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 73,
@@ -765,7 +837,8 @@
    "fecha": "2026-12-05",
    "gap": 3.314,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 74,
@@ -775,7 +848,8 @@
    "fecha": "2026-12-07",
    "gap": 3.336,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 75,
@@ -785,7 +859,8 @@
    "fecha": "2026-12-13",
    "gap": 3.39,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 76,
@@ -795,7 +870,8 @@
    "fecha": "2026-12-20",
    "gap": 3.564,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 77,
@@ -805,7 +881,8 @@
    "fecha": "2026-12-03",
    "gap": 3.59,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 78,
@@ -815,7 +892,8 @@
    "fecha": "2026-12-13",
    "gap": 3.652,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 79,
@@ -825,7 +903,8 @@
    "fecha": "2026-12-20",
    "gap": 3.684,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 80,
@@ -835,7 +914,8 @@
    "fecha": "2026-12-13",
    "gap": 3.77,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 81,
@@ -845,7 +925,8 @@
    "fecha": "2026-12-13",
    "gap": 4.072,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 82,
@@ -855,7 +936,8 @@
    "fecha": "2026-12-13",
    "gap": 4.085,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 83,
@@ -865,7 +947,8 @@
    "fecha": "2026-12-19",
    "gap": 4.544,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 84,
@@ -875,7 +958,8 @@
    "fecha": "2026-12-11",
    "gap": 4.708,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 85,
@@ -885,7 +969,8 @@
    "fecha": "2026-12-19",
    "gap": 4.874,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 86,
@@ -895,7 +980,8 @@
    "fecha": "2026-12-11",
    "gap": 4.987,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 87,
@@ -905,7 +991,8 @@
    "fecha": "2026-12-19",
    "gap": 5.005,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 88,
@@ -915,7 +1002,8 @@
    "fecha": "2026-12-19",
    "gap": 5.155,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 89,
@@ -925,7 +1013,8 @@
    "fecha": "2026-12-19",
    "gap": 5.428,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 90,
@@ -935,7 +1024,8 @@
    "fecha": "2026-12-10",
    "gap": 5.442,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 91,
@@ -945,7 +1035,8 @@
    "fecha": "2026-12-19",
    "gap": 5.517,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 92,
@@ -955,7 +1046,8 @@
    "fecha": "2026-12-11",
    "gap": 5.684,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 93,
@@ -965,7 +1057,8 @@
    "fecha": "2026-12-19",
    "gap": 5.807,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 94,
@@ -975,7 +1068,8 @@
    "fecha": "2026-12-03",
    "gap": 5.859,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 95,
@@ -985,7 +1079,8 @@
    "fecha": "2026-12-10",
    "gap": 5.875,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 96,
@@ -995,7 +1090,8 @@
    "fecha": "2026-12-19",
    "gap": 5.973,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 97,
@@ -1005,7 +1101,8 @@
    "fecha": "2026-12-03",
    "gap": 6.162,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 98,
@@ -1015,7 +1112,8 @@
    "fecha": "2026-12-19",
    "gap": 6.329,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 99,
@@ -1025,7 +1123,8 @@
    "fecha": "2026-12-19",
    "gap": 6.331,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 100,
@@ -1035,7 +1134,8 @@
    "fecha": "2026-12-10",
    "gap": 6.428,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 101,
@@ -1045,7 +1145,8 @@
    "fecha": "2026-12-10",
    "gap": 6.703,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 102,
@@ -1055,7 +1156,8 @@
    "fecha": "2026-12-11",
    "gap": 7.294,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 103,
@@ -1065,7 +1167,8 @@
    "fecha": "2026-12-11",
    "gap": 7.962,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 104,
@@ -1075,7 +1178,8 @@
    "fecha": "2026-12-11",
    "gap": 9.569,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 105,
@@ -1085,7 +1189,8 @@
    "fecha": "2026-12-11",
    "gap": 10.181,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   },
   {
    "pos": 106,
@@ -1095,7 +1200,8 @@
    "fecha": "2026-12-11",
    "gap": 10.525,
    "dias": 1,
-   "yo": false
+   "yo": false,
+   "oficial": null
   }
  ],
  "pordia": [
@@ -4481,6 +4587,85 @@
     "sobran": [],
     "coinciden": 10,
     "total": 10
+   },
+   {
+    "ini": "2026-12-01",
+    "fin": "2026-12-20",
+    "filas": [
+     {
+      "pos": 1,
+      "piloto": "AlvaroGP99",
+      "oficial": 48.224,
+      "nuestro": 48.224,
+      "estado": "ok"
+     },
+     {
+      "pos": 2,
+      "piloto": "pau senna",
+      "oficial": 48.404,
+      "nuestro": 48.404,
+      "estado": "ok"
+     },
+     {
+      "pos": 3,
+      "piloto": "Muñoz",
+      "oficial": 48.529,
+      "nuestro": 48.529,
+      "estado": "ok"
+     },
+     {
+      "pos": 4,
+      "piloto": "Tonite",
+      "oficial": 48.659,
+      "nuestro": 49.204,
+      "estado": "distinto"
+     },
+     {
+      "pos": 5,
+      "piloto": "velasco",
+      "oficial": 48.895,
+      "nuestro": 48.895,
+      "estado": "ok"
+     },
+     {
+      "pos": 6,
+      "piloto": "Trujilleitor",
+      "oficial": 48.979,
+      "nuestro": 49.309,
+      "estado": "distinto"
+     },
+     {
+      "pos": 7,
+      "piloto": "El nano",
+      "oficial": 49.039,
+      "nuestro": 49.039,
+      "estado": "ok"
+     },
+     {
+      "pos": 8,
+      "piloto": "Donald Trump",
+      "oficial": 49.088,
+      "nuestro": 49.088,
+      "estado": "ok"
+     },
+     {
+      "pos": 9,
+      "piloto": "luismi790",
+      "oficial": 49.121,
+      "nuestro": 49.121,
+      "estado": "ok"
+     },
+     {
+      "pos": 10,
+      "piloto": "Alvaro",
+      "oficial": 49.396,
+      "nuestro": 49.396,
+      "estado": "ok"
+     }
+    ],
+    "sobran": [],
+    "coinciden": 8,
+    "total": 10
    }
   ]
  },
@@ -5224,14 +5409,14 @@
    },
    {
     "pos": 4,
-    "piloto": "velasco",
-    "tiempo": 48.895,
-    "kart": 18
+    "piloto": "Tonite",
+    "tiempo": 48.659,
+    "kart": null
    },
    {
     "pos": 5,
-    "piloto": "El nano",
-    "tiempo": 49.039,
+    "piloto": "velasco",
+    "tiempo": 48.895,
     "kart": 18
    }
   ],
@@ -5253,5 +5438,19 @@
  },
  "cierre_antes": {
   "2026-12-19": "18:00"
- }
+ },
+ "oficial_extra": [
+  {
+   "piloto": "Tonite",
+   "tiempo": 48.659,
+   "antes": 49.204,
+   "hasta": "2026-12-20"
+  },
+  {
+   "piloto": "Trujilleitor",
+   "tiempo": 48.979,
+   "antes": 49.309,
+   "hasta": "2026-12-20"
+  }
+ ]
 }

@@ -22,11 +22,23 @@ days = sorted({r["captura"] for r in R})
 best = {}
 for r in V:
     if r["piloto"] not in best or r["tiempo"] < best[r["piloto"]]["tiempo"]: best[r["piloto"]] = r
+# el ranking oficial manda: si publica un tiempo mejor que el de nuestras capturas, se usa (día sin captura)
+_op0 = os.path.join(ROOT, "tools", "oficial.csv")
+_OF0 = list(csv.DictReader(open(_op0, encoding="utf-8"))) if os.path.exists(_op0) else []
+_ult = max((o["fin"] for o in _OF0), default=None)
+OFICIAL_EXTRA = []
+for o in _OF0:
+    if o["fin"] != _ult or trabajador(o["piloto"]): continue
+    t = float(o["tiempo"]); b0 = best.get(o["piloto"])
+    if b0 is None or t < b0["tiempo"] - 0.0005:
+        best[o["piloto"]] = {"piloto": o["piloto"], "tiempo": t, "kart": None, "fecha_vuelta": None, "captura": None, "oficial": f'{o["ini"]}|{o["fin"]}'}
+        OFICIAL_EXTRA.append({"piloto": o["piloto"], "tiempo": t, "antes": b0["tiempo"] if b0 else None, "hasta": o["fin"]})
 clas = sorted(best.values(), key=lambda r: r["tiempo"])
 top = clas[0]
 clasif = [{"pos": i + 1, "piloto": r["piloto"], "tiempo": r["tiempo"], "kart": r["kart"], "fecha": r["fecha_vuelta"],
            "gap": round(r["tiempo"] - top["tiempo"], 3), "dias": len({x["captura"] for x in V if x["piloto"] == r["piloto"]}),
-           "yo": r["piloto"] == ME} for i, r in enumerate(clas)]
+           "yo": r["piloto"] == ME, "oficial": r.get("oficial")} for i, r in enumerate(clas)]
+for c in clasif: c["dias"] = max(c["dias"], 1)
 
 pordia = []; rec = None; seen = set()
 for d in days:
@@ -67,7 +79,7 @@ if mibest is not None:
 D.update({
     "actualizado": dt.datetime.now(ZoneInfo("Europe/Madrid")).strftime("%d/%m/%Y %H:%M"),
     "record": {"tiempo": top["tiempo"], "piloto": top["piloto"], "kart": top["kart"], "fecha": top["fecha_vuelta"]},
-    "clasificacion": clasif, "pordia": pordia, "karts": karts,
+    "clasificacion": clasif, "oficial_extra": OFICIAL_EXTRA, "pordia": pordia, "karts": karts,
     "kart_recomendado": min(sc, key=lambda k: k["score"])["kart"] if sc else None,
     "referencia": {"piloto": rb["piloto"], "tiempo": rb["tiempo"], "kart": rb["kart"], "fecha": rb["fecha_vuelta"],
                    "gap_lider": round(top["tiempo"] - rb["tiempo"], 3)} if rb else None,
