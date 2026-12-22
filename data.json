@@ -1,5 +1,5 @@
 {
- "actualizado": "21/12/2026 20:01",
+ "actualizado": "22/12/2026 20:14",
  "fin": "2026-12-27",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
@@ -589,6 +589,17 @@
   },
   {
    "pos": 51,
+   "piloto": "vdv",
+   "tiempo": 50.745,
+   "kart": 18,
+   "fecha": "2026-12-22",
+   "gap": 2.521,
+   "dias": 2,
+   "yo": false,
+   "oficial": null
+  },
+  {
+   "pos": 52,
    "piloto": "Matthew Poole",
    "tiempo": 50.777,
    "kart": 13,
@@ -599,7 +610,18 @@
    "oficial": null
   },
   {
-   "pos": 52,
+   "pos": 53,
+   "piloto": "arno verstappen",
+   "tiempo": 50.839,
+   "kart": 9,
+   "fecha": "2026-12-22",
+   "gap": 2.615,
+   "dias": 2,
+   "yo": false,
+   "oficial": null
+  },
+  {
+   "pos": 54,
    "piloto": "falo",
    "tiempo": 50.91,
    "kart": 5,
@@ -610,7 +632,7 @@
    "oficial": null
   },
   {
-   "pos": 53,
+   "pos": 55,
    "piloto": "Arguedas",
    "tiempo": 50.924,
    "kart": 9,
@@ -621,7 +643,7 @@
    "oficial": null
   },
   {
-   "pos": 54,
+   "pos": 56,
    "piloto": "moya",
    "tiempo": 50.936,
    "kart": 8,
@@ -632,7 +654,18 @@
    "oficial": null
   },
   {
-   "pos": 55,
+   "pos": 57,
+   "piloto": "peteka",
+   "tiempo": 50.967,
+   "kart": 12,
+   "fecha": "2026-12-22",
+   "gap": 2.743,
+   "dias": 1,
+   "yo": false,
+   "oficial": null
+  },
+  {
+   "pos": 58,
    "piloto": "maikel",
    "tiempo": 50.968,
    "kart": 19,
@@ -643,7 +676,7 @@
    "oficial": null
   },
   {
-   "pos": 56,
+   "pos": 59,
    "piloto": "MARIO BROS",
    "tiempo": 50.993,
    "kart": 19,
@@ -654,7 +687,7 @@
    "oficial": null
   },
   {
-   "pos": 57,
+   "pos": 60,
    "piloto": "devil",
    "tiempo": 50.997,
    "kart": 17,
@@ -665,7 +698,7 @@
    "oficial": null
   },
   {
-   "pos": 58,
+   "pos": 61,
    "piloto": "Oriol Gomis",
    "tiempo": 50.999,
    "kart": 7,
@@ -676,7 +709,18 @@
    "oficial": null
   },
   {
-   "pos": 59,
+   "pos": 62,
+   "piloto": "niels",
+   "tiempo": 50.999,
+   "kart": 15,
+   "fecha": "2026-12-22",
+   "gap": 2.775,
+   "dias": 2,
+   "yo": false,
+   "oficial": null
+  },
+  {
+   "pos": 63,
    "piloto": "BERNUS",
    "tiempo": 51.024,
    "kart": 11,
@@ -687,7 +731,18 @@
    "oficial": null
   },
   {
-   "pos": 60,
+   "pos": 64,
+   "piloto": "Iván Bombín",
+   "tiempo": 51.048,
+   "kart": 18,
+   "fecha": "2026-12-22",
+   "gap": 2.824,
+   "dias": 1,
+   "yo": false,
+   "oficial": null
+  },
+  {
+   "pos": 65,
    "piloto": "kouki",
    "tiempo": 51.049,
    "kart": 10,
@@ -698,7 +753,7 @@
    "oficial": null
   },
   {
-   "pos": 61,
+   "pos": 66,
    "piloto": "Orujo",
    "tiempo": 51.085,
    "kart": 5,
@@ -709,7 +764,7 @@
    "oficial": null
   },
   {
-   "pos": 62,
+   "pos": 67,
    "piloto": "Ricard RB",
    "tiempo": 51.117,
    "kart": 9,
@@ -720,7 +775,7 @@
    "oficial": null
   },
   {
-   "pos": 63,
+   "pos": 68,
    "piloto": "Almera GTI",
    "tiempo": 51.18,
    "kart": 9,
@@ -731,7 +786,7 @@
    "oficial": null
   },
   {
-   "pos": 64,
+   "pos": 69,
    "piloto": "encargado de obra",
    "tiempo": 51.218,
    "kart": 17,
@@ -742,7 +797,7 @@
    "oficial": null
   },
   {
-   "pos": 65,
+   "pos": 70,
    "piloto": "AJ",
    "tiempo": 51.239,
    "kart": 9,
@@ -753,7 +808,7 @@
    "oficial": null
   },
   {
-   "pos": 66,
+   "pos": 71,
    "piloto": "Daniel",
    "tiempo": 51.256,
    "kart": 9,
@@ -764,7 +819,7 @@
    "oficial": null
   },
   {
-   "pos": 67,
+   "pos": 72,
    "piloto": "Serch",
    "tiempo": 51.269,
    "kart": 10,
@@ -775,7 +830,7 @@
    "oficial": null
   },
   {
-   "pos": 68,
+   "pos": 73,
    "piloto": "Giordano Poletti",
    "tiempo": 51.275,
    "kart": 1,
@@ -786,7 +841,7 @@
    "oficial": null
   },
   {
-   "pos": 69,
+   "pos": 74,
    "piloto": "auletillo",
    "tiempo": 51.308,
    "kart": 13,
@@ -797,7 +852,7 @@
    "oficial": null
   },
   {
-   "pos": 70,
+   "pos": 75,
    "piloto": "Juan77",
    "tiempo": 51.313,
    "kart": 8,
@@ -808,7 +863,7 @@
    "oficial": null
   },
   {
-   "pos": 71,
+   "pos": 76,
    "piloto": "JoelF",
    "tiempo": 51.319,
    "kart": 16,
@@ -819,7 +874,7 @@
    "oficial": null
   },
   {
-   "pos": 72,
+   "pos": 77,
    "piloto": "Joan Armengol",
    "tiempo": 51.342,
    "kart": 19,
@@ -830,7 +885,7 @@
    "oficial": null
   },
   {
-   "pos": 73,
+   "pos": 78,
    "piloto": "mec",
    "tiempo": 51.503,
    "kart": 12,
@@ -841,7 +896,7 @@
    "oficial": null
   },
   {
-   "pos": 74,
+   "pos": 79,
    "piloto": "Jai",
    "tiempo": 51.538,
    "kart": 18,
@@ -852,7 +907,7 @@
    "oficial": null
   },
   {
-   "pos": 75,
+   "pos": 80,
    "piloto": "Correcaminos",
    "tiempo": 51.56,
    "kart": 10,
@@ -863,7 +918,7 @@
    "oficial": null
   },
   {
-   "pos": 76,
+   "pos": 81,
    "piloto": "Dferre86",
    "tiempo": 51.614,
    "kart": 1,
@@ -874,7 +929,7 @@
    "oficial": null
   },
   {
-   "pos": 77,
+   "pos": 82,
    "piloto": "martinez",
    "tiempo": 51.788,
    "kart": 12,
@@ -885,7 +940,18 @@
    "oficial": null
   },
   {
-   "pos": 78,
+   "pos": 83,
+   "piloto": "Hakan",
+   "tiempo": 51.807,
+   "kart": 19,
+   "fecha": "2026-12-22",
+   "gap": 3.583,
+   "dias": 2,
+   "yo": false,
+   "oficial": null
+  },
+  {
+   "pos": 84,
    "piloto": "BFMFJ",
    "tiempo": 51.814,
    "kart": 16,
@@ -896,7 +962,7 @@
    "oficial": null
   },
   {
-   "pos": 79,
+   "pos": 85,
    "piloto": "Maverick",
    "tiempo": 51.876,
    "kart": 2,
@@ -907,7 +973,7 @@
    "oficial": null
   },
   {
-   "pos": 80,
+   "pos": 86,
    "piloto": "david",
    "tiempo": 51.908,
    "kart": 7,
@@ -918,7 +984,7 @@
    "oficial": null
   },
   {
-   "pos": 81,
+   "pos": 87,
    "piloto": "DEIVIT",
    "tiempo": 51.994,
    "kart": 20,
@@ -929,7 +995,7 @@
    "oficial": null
   },
   {
-   "pos": 82,
+   "pos": 88,
    "piloto": "ivan",
    "tiempo": 52.296,
    "kart": 5,
@@ -940,7 +1006,7 @@
    "oficial": null
   },
   {
-   "pos": 83,
+   "pos": 89,
    "piloto": "aitortilla",
    "tiempo": 52.309,
    "kart": 16,
@@ -951,18 +1017,7 @@
    "oficial": null
   },
   {
-   "pos": 84,
-   "piloto": "vdv",
-   "tiempo": 52.768,
-   "kart": 1,
-   "fecha": "2026-12-19",
-   "gap": 4.544,
-   "dias": 1,
-   "yo": false,
-   "oficial": null
-  },
-  {
-   "pos": 85,
+   "pos": 90,
    "piloto": "el gemelo",
    "tiempo": 52.932,
    "kart": 2,
@@ -973,7 +1028,7 @@
    "oficial": null
   },
   {
-   "pos": 86,
+   "pos": 91,
    "piloto": "vendetta",
    "tiempo": 53.098,
    "kart": 16,
@@ -984,7 +1039,7 @@
    "oficial": null
   },
   {
-   "pos": 87,
+   "pos": 92,
    "piloto": "Brayan Rojas",
    "tiempo": 53.211,
    "kart": 18,
@@ -995,29 +1050,7 @@
    "oficial": null
   },
   {
-   "pos": 88,
-   "piloto": "niels",
-   "tiempo": 53.229,
-   "kart": 7,
-   "fecha": "2026-12-19",
-   "gap": 5.005,
-   "dias": 1,
-   "yo": false,
-   "oficial": null
-  },
-  {
-   "pos": 89,
-   "piloto": "Hakan",
-   "tiempo": 53.379,
-   "kart": 11,
-   "fecha": "2026-12-19",
-   "gap": 5.155,
-   "dias": 1,
-   "yo": false,
-   "oficial": null
-  },
-  {
-   "pos": 90,
+   "pos": 93,
    "piloto": "locotron",
    "tiempo": 53.652,
    "kart": 14,
@@ -1028,7 +1061,7 @@
    "oficial": null
   },
   {
-   "pos": 91,
+   "pos": 94,
    "piloto": "revochi",
    "tiempo": 53.666,
    "kart": 15,
@@ -1039,7 +1072,18 @@
    "oficial": null
   },
   {
-   "pos": 92,
+   "pos": 95,
+   "piloto": "de zwette",
+   "tiempo": 53.719,
+   "kart": 8,
+   "fecha": "2026-12-22",
+   "gap": 5.495,
+   "dias": 1,
+   "yo": false,
+   "oficial": null
+  },
+  {
+   "pos": 96,
    "piloto": "sherif",
    "tiempo": 53.741,
    "kart": 7,
@@ -1050,7 +1094,29 @@
    "oficial": null
   },
   {
-   "pos": 93,
+   "pos": 97,
+   "piloto": "negro",
+   "tiempo": 53.762,
+   "kart": 15,
+   "fecha": "2026-12-22",
+   "gap": 5.538,
+   "dias": 1,
+   "yo": false,
+   "oficial": null
+  },
+  {
+   "pos": 98,
+   "piloto": "stieben",
+   "tiempo": 53.873,
+   "kart": 2,
+   "fecha": "2026-12-22",
+   "gap": 5.649,
+   "dias": 2,
+   "yo": false,
+   "oficial": null
+  },
+  {
+   "pos": 99,
    "piloto": "43204",
    "tiempo": 53.908,
    "kart": 13,
@@ -1061,7 +1127,7 @@
    "oficial": null
   },
   {
-   "pos": 94,
+   "pos": 100,
    "piloto": "k02",
    "tiempo": 54.031,
    "kart": 9,
@@ -1072,7 +1138,7 @@
    "oficial": null
   },
   {
-   "pos": 95,
+   "pos": 101,
    "piloto": "Josh",
    "tiempo": 54.083,
    "kart": 12,
@@ -1083,7 +1149,7 @@
    "oficial": null
   },
   {
-   "pos": 96,
+   "pos": 102,
    "piloto": "nacho",
    "tiempo": 54.099,
    "kart": 5,
@@ -1094,18 +1160,18 @@
    "oficial": null
   },
   {
-   "pos": 97,
-   "piloto": "stieben",
-   "tiempo": 54.197,
-   "kart": 13,
-   "fecha": "2026-12-19",
-   "gap": 5.973,
+   "pos": 103,
+   "piloto": "tragesophie",
+   "tiempo": 54.254,
+   "kart": 17,
+   "fecha": "2026-12-22",
+   "gap": 6.03,
    "dias": 1,
    "yo": false,
    "oficial": null
   },
   {
-   "pos": 98,
+   "pos": 104,
    "piloto": "Pedro Mirando",
    "tiempo": 54.386,
    "kart": 16,
@@ -1116,18 +1182,7 @@
    "oficial": null
   },
   {
-   "pos": 99,
-   "piloto": "arno verstappen",
-   "tiempo": 54.553,
-   "kart": 20,
-   "fecha": "2026-12-19",
-   "gap": 6.329,
-   "dias": 1,
-   "yo": false,
-   "oficial": null
-  },
-  {
-   "pos": 100,
+   "pos": 105,
    "piloto": "Jaume Vidal",
    "tiempo": 54.555,
    "kart": 18,
@@ -1138,7 +1193,7 @@
    "oficial": null
   },
   {
-   "pos": 101,
+   "pos": 106,
    "piloto": "Jincho",
    "tiempo": 54.652,
    "kart": 1,
@@ -1149,7 +1204,7 @@
    "oficial": null
   },
   {
-   "pos": 102,
+   "pos": 107,
    "piloto": "aissi",
    "tiempo": 54.927,
    "kart": 17,
@@ -1160,7 +1215,7 @@
    "oficial": null
   },
   {
-   "pos": 103,
+   "pos": 108,
    "piloto": "Pavlo",
    "tiempo": 54.955,
    "kart": 16,
@@ -1171,7 +1226,7 @@
    "oficial": null
   },
   {
-   "pos": 104,
+   "pos": 109,
    "piloto": "use",
    "tiempo": 55.518,
    "kart": 18,
@@ -1182,7 +1237,7 @@
    "oficial": null
   },
   {
-   "pos": 105,
+   "pos": 110,
    "piloto": "Albert",
    "tiempo": 56.001,
    "kart": 18,
@@ -1193,7 +1248,7 @@
    "oficial": null
   },
   {
-   "pos": 106,
+   "pos": 111,
    "piloto": "elmarcha",
    "tiempo": 56.186,
    "kart": 7,
@@ -1204,7 +1259,7 @@
    "oficial": null
   },
   {
-   "pos": 107,
+   "pos": 112,
    "piloto": "makinillas",
    "tiempo": 57.793,
    "kart": 18,
@@ -1215,7 +1270,7 @@
    "oficial": null
   },
   {
-   "pos": 108,
+   "pos": 113,
    "piloto": "sag",
    "tiempo": 58.405,
    "kart": 5,
@@ -1226,7 +1281,7 @@
    "oficial": null
   },
   {
-   "pos": 109,
+   "pos": 114,
    "piloto": "jota",
    "tiempo": 58.749,
    "kart": 2,
@@ -1237,7 +1292,7 @@
    "oficial": null
   },
   {
-   "pos": 110,
+   "pos": 115,
    "piloto": "Dani",
    "tiempo": 60.139,
    "kart": 4,
@@ -1248,7 +1303,7 @@
    "oficial": null
   },
   {
-   "pos": 111,
+   "pos": 116,
    "piloto": "franky",
    "tiempo": 60.323,
    "kart": 11,
@@ -1259,7 +1314,7 @@
    "oficial": null
   },
   {
-   "pos": 112,
+   "pos": 117,
    "piloto": "Txus",
    "tiempo": 60.4,
    "kart": 7,
@@ -1270,7 +1325,7 @@
    "oficial": null
   },
   {
-   "pos": 113,
+   "pos": 118,
    "piloto": "candela",
    "tiempo": 60.85,
    "kart": 16,
@@ -1281,7 +1336,7 @@
    "oficial": null
   },
   {
-   "pos": 114,
+   "pos": 119,
    "piloto": "isa",
    "tiempo": 61.941,
    "kart": 18,
@@ -2291,26 +2346,103 @@
     }
    ],
    "trabajadores": []
+  },
+  {
+   "fecha": "2026-12-22",
+   "mejor": 50.745,
+   "ganador": "vdv",
+   "kart": 18,
+   "corte": 54.254,
+   "media": 52.201,
+   "lider": "AlvaroGP99",
+   "record": 48.224,
+   "nuevos": 5,
+   "pista": "",
+   "temp": "",
+   "validos": 10,
+   "top": [
+    {
+     "pos": 1,
+     "piloto": "vdv",
+     "kart": 18,
+     "tiempo": 50.745
+    },
+    {
+     "pos": 2,
+     "piloto": "arno verstappen",
+     "kart": 9,
+     "tiempo": 50.839
+    },
+    {
+     "pos": 3,
+     "piloto": "peteka",
+     "kart": 12,
+     "tiempo": 50.967
+    },
+    {
+     "pos": 4,
+     "piloto": "niels",
+     "kart": 15,
+     "tiempo": 50.999
+    },
+    {
+     "pos": 5,
+     "piloto": "Iván Bombín",
+     "kart": 18,
+     "tiempo": 51.048
+    },
+    {
+     "pos": 6,
+     "piloto": "Hakan",
+     "kart": 19,
+     "tiempo": 51.807
+    },
+    {
+     "pos": 7,
+     "piloto": "de zwette",
+     "kart": 8,
+     "tiempo": 53.719
+    },
+    {
+     "pos": 8,
+     "piloto": "negro",
+     "kart": 15,
+     "tiempo": 53.762
+    },
+    {
+     "pos": 9,
+     "piloto": "stieben",
+     "kart": 2,
+     "tiempo": 53.873
+    },
+    {
+     "pos": 10,
+     "piloto": "tragesophie",
+     "kart": 17,
+     "tiempo": 54.254
+    }
+   ],
+   "trabajadores": []
   }
  ],
  "karts": [
   {
    "kart": 18,
-   "veces": 43,
+   "veces": 45,
    "mejor": 48.074,
    "piloto": "Rumanet",
-   "media": 50.432,
-   "desv": 2.788,
-   "score": 53.22
+   "media": 50.453,
+   "desv": 2.726,
+   "score": 53.179
   },
   {
    "kart": 19,
-   "veces": 7,
+   "veces": 8,
    "mejor": 49.381,
    "piloto": "Adultos 19",
-   "media": 50.417,
-   "desv": 0.704,
-   "score": 51.121
+   "media": 50.59,
+   "desv": 0.817,
+   "score": 51.407
   },
   {
    "kart": 7,
@@ -2341,30 +2473,30 @@
   },
   {
    "kart": 2,
-   "veces": 4,
+   "veces": 5,
    "mejor": 50.039,
    "piloto": "Berni",
-   "media": 53.399,
-   "desv": 3.762,
-   "score": 57.161
+   "media": 53.494,
+   "desv": 3.265,
+   "score": 56.758
   },
   {
    "kart": 17,
-   "veces": 4,
+   "veces": 5,
    "mejor": 50.224,
    "piloto": "titusans",
-   "media": 51.841,
-   "desv": 2.101,
-   "score": 53.942
+   "media": 52.324,
+   "desv": 2.115,
+   "score": 54.439
   },
   {
    "kart": 12,
-   "veces": 6,
+   "veces": 7,
    "mejor": 50.23,
    "piloto": "canalda67",
-   "media": 51.356,
-   "desv": 1.503,
-   "score": 52.859
+   "media": 51.3,
+   "desv": 1.38,
+   "score": 52.68
   },
   {
    "kart": 16,
@@ -2395,21 +2527,30 @@
   },
   {
    "kart": 9,
-   "veces": 7,
+   "veces": 8,
    "mejor": 50.697,
    "piloto": "Gonzalez",
-   "media": 51.492,
-   "desv": 1.137,
-   "score": 52.629
+   "media": 51.41,
+   "desv": 1.078,
+   "score": 52.488
   },
   {
    "kart": 8,
-   "veces": 2,
+   "veces": 3,
    "mejor": 50.936,
    "piloto": "moya",
-   "media": 51.124,
-   "desv": 0.267,
-   "score": null
+   "media": 51.989,
+   "desv": 1.51,
+   "score": 53.499
+  },
+  {
+   "kart": 15,
+   "veces": 3,
+   "mejor": 50.999,
+   "piloto": "niels",
+   "media": 52.809,
+   "desv": 1.568,
+   "score": 54.377
   },
   {
    "kart": 1,
@@ -2435,15 +2576,6 @@
    "mejor": 53.652,
    "piloto": "locotron",
    "media": 53.652,
-   "desv": null,
-   "score": null
-  },
-  {
-   "kart": 15,
-   "veces": 1,
-   "mejor": 53.666,
-   "piloto": "revochi",
-   "media": 53.666,
    "desv": null,
    "score": null
   },
@@ -2608,7 +2740,7 @@
   "segundo": "pau senna"
  },
  "prevision": {
-  "dias": 13
+  "dias": 14
  },
  "dia_carrera": "2026-12-27",
  "referencia": {
@@ -2739,6 +2871,12 @@
     "mediana": 60.139,
     "mejor": 49.253,
     "lento": true
+   },
+   {
+    "fecha": "2026-12-22",
+    "mediana": 51.428,
+    "mejor": 50.745,
+    "lento": true
    }
   ],
   "lentos": [
@@ -2746,7 +2884,8 @@
    "2026-12-13",
    "2026-12-19",
    "2026-12-20",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
   "prob": {
    "mi_mejor": 48.224,
@@ -2754,26 +2893,25 @@
    "media_mejor_rival": 49.029,
    "desv": 0.41,
    "p_dia": 0.02472,
-   "dias_quedan": 4,
+   "dias_quedan": 3,
    "quedan": [
-    22,
     23,
     26,
     27
    ],
-   "p_total": 0.0953,
+   "p_total": 0.0723,
    "umbrales": [
     {
      "tiempo": 48.2,
-     "prob": 0.0833
+     "prob": 0.0632
     },
     {
      "tiempo": 48.1,
-     "prob": 0.0459
+     "prob": 0.0346
     },
     {
      "tiempo": 48.0,
-     "prob": 0.0238
+     "prob": 0.0179
     }
    ]
   },
@@ -3046,45 +3184,51 @@
      },
      {
       "pos": 3,
-      "piloto": "Pavlo",
-      "tiempo": 54.955,
-      "kart": 16
+      "piloto": "vdv",
+      "tiempo": 50.745,
+      "kart": 18
      },
      {
       "pos": 4,
-      "piloto": "Albert",
-      "tiempo": 56.001,
-      "kart": 18
+      "piloto": "arno verstappen",
+      "tiempo": 50.839,
+      "kart": 9
      },
      {
       "pos": 5,
-      "piloto": "Dani",
-      "tiempo": 60.139,
-      "kart": 4
+      "piloto": "peteka",
+      "tiempo": 50.967,
+      "kart": 12
      },
      {
       "pos": 6,
-      "piloto": "franky",
-      "tiempo": 60.323,
-      "kart": 11
+      "piloto": "niels",
+      "tiempo": 50.999,
+      "kart": 15
      },
      {
       "pos": 7,
-      "piloto": "Txus",
-      "tiempo": 60.4,
-      "kart": 7
+      "piloto": "Iván Bombín",
+      "tiempo": 51.048,
+      "kart": 18
      },
      {
       "pos": 8,
-      "piloto": "candela",
-      "tiempo": 60.85,
-      "kart": 16
+      "piloto": "Hakan",
+      "tiempo": 51.807,
+      "kart": 19
      },
      {
       "pos": 9,
-      "piloto": "isa",
-      "tiempo": 61.941,
-      "kart": 18
+      "piloto": "de zwette",
+      "tiempo": 53.719,
+      "kart": 8
+     },
+     {
+      "pos": 10,
+      "piloto": "negro",
+      "tiempo": 53.762,
+      "kart": 15
      }
     ]
    }
@@ -3460,6 +3604,24 @@
      }
     ],
     "yo": 48.224
+   },
+   {
+    "fecha": "2026-12-22",
+    "top": [
+     {
+      "piloto": "AlvaroGP99",
+      "tiempo": 48.224
+     },
+     {
+      "piloto": "pau senna",
+      "tiempo": 48.404
+     },
+     {
+      "piloto": "Muñoz",
+      "tiempo": 48.529
+     }
+    ],
+    "yo": 48.224
    }
   ],
   "hist": {
@@ -3587,7 +3749,8 @@
     "2026-12-13",
     "2026-12-19",
     "2026-12-20",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-22"
    ],
    "t": {
     "1": {
@@ -3603,7 +3766,8 @@
      "2026-12-13": 51.614,
      "2026-12-19": 52.768,
      "2026-12-20": 51.275,
-     "2026-12-21": null
+     "2026-12-21": null,
+     "2026-12-22": null
     },
     "2": {
      "2026-12-03": 50.039,
@@ -3618,7 +3782,8 @@
      "2026-12-13": 51.876,
      "2026-12-19": null,
      "2026-12-20": null,
-     "2026-12-21": null
+     "2026-12-21": null,
+     "2026-12-22": 53.873
     },
     "4": {
      "2026-12-03": null,
@@ -3633,7 +3798,8 @@
      "2026-12-13": null,
      "2026-12-19": null,
      "2026-12-20": null,
-     "2026-12-21": 60.139
+     "2026-12-21": 60.139,
+     "2026-12-22": null
     },
     "5": {
      "2026-12-03": 50.416,
@@ -3648,7 +3814,8 @@
      "2026-12-13": 52.296,
      "2026-12-19": null,
      "2026-12-20": 50.91,
-     "2026-12-21": null
+     "2026-12-21": null,
+     "2026-12-22": null
     },
     "7": {
      "2026-12-03": 49.506,
@@ -3663,7 +3830,8 @@
      "2026-12-13": 50.63,
      "2026-12-19": 53.229,
      "2026-12-20": 51.908,
-     "2026-12-21": 60.4
+     "2026-12-21": 60.4,
+     "2026-12-22": null
     },
     "8": {
      "2026-12-03": 50.936,
@@ -3678,7 +3846,8 @@
      "2026-12-13": null,
      "2026-12-19": null,
      "2026-12-20": 51.313,
-     "2026-12-21": null
+     "2026-12-21": null,
+     "2026-12-22": 53.719
     },
     "9": {
      "2026-12-03": null,
@@ -3693,7 +3862,8 @@
      "2026-12-13": 51.18,
      "2026-12-19": 54.031,
      "2026-12-20": 51.117,
-     "2026-12-21": null
+     "2026-12-21": null,
+     "2026-12-22": 50.839
     },
     "10": {
      "2026-12-03": 50.492,
@@ -3708,7 +3878,8 @@
      "2026-12-13": 51.269,
      "2026-12-19": null,
      "2026-12-20": 51.049,
-     "2026-12-21": null
+     "2026-12-21": null,
+     "2026-12-22": null
     },
     "11": {
      "2026-12-03": null,
@@ -3723,7 +3894,8 @@
      "2026-12-13": 51.024,
      "2026-12-19": 53.379,
      "2026-12-20": null,
-     "2026-12-21": 60.323
+     "2026-12-21": 60.323,
+     "2026-12-22": null
     },
     "12": {
      "2026-12-03": 50.245,
@@ -3738,7 +3910,8 @@
      "2026-12-13": null,
      "2026-12-19": null,
      "2026-12-20": 51.503,
-     "2026-12-21": null
+     "2026-12-21": null,
+     "2026-12-22": 50.967
     },
     "13": {
      "2026-12-03": null,
@@ -3753,7 +3926,8 @@
      "2026-12-13": null,
      "2026-12-19": 54.197,
      "2026-12-20": 51.308,
-     "2026-12-21": null
+     "2026-12-21": null,
+     "2026-12-22": null
     },
     "14": {
      "2026-12-03": null,
@@ -3768,7 +3942,8 @@
      "2026-12-13": null,
      "2026-12-19": 53.652,
      "2026-12-20": null,
-     "2026-12-21": null
+     "2026-12-21": null,
+     "2026-12-22": null
     },
     "15": {
      "2026-12-03": null,
@@ -3783,7 +3958,8 @@
      "2026-12-13": null,
      "2026-12-19": null,
      "2026-12-20": null,
-     "2026-12-21": null
+     "2026-12-21": null,
+     "2026-12-22": 50.999
     },
     "16": {
      "2026-12-03": 51.814,
@@ -3798,7 +3974,8 @@
      "2026-12-13": 52.309,
      "2026-12-19": 53.098,
      "2026-12-20": 51.319,
-     "2026-12-21": 54.955
+     "2026-12-21": 54.955,
+     "2026-12-22": null
     },
     "17": {
      "2026-12-03": null,
@@ -3813,7 +3990,8 @@
      "2026-12-13": null,
      "2026-12-19": null,
      "2026-12-20": null,
-     "2026-12-21": null
+     "2026-12-21": null,
+     "2026-12-22": 54.254
     },
     "18": {
      "2026-12-03": null,
@@ -3828,7 +4006,8 @@
      "2026-12-13": null,
      "2026-12-19": 54.555,
      "2026-12-20": null,
-     "2026-12-21": 49.253
+     "2026-12-21": 49.253,
+     "2026-12-22": 50.745
     },
     "19": {
      "2026-12-03": 50.016,
@@ -3843,7 +4022,8 @@
      "2026-12-13": null,
      "2026-12-19": null,
      "2026-12-20": null,
-     "2026-12-21": null
+     "2026-12-21": null,
+     "2026-12-22": 51.807
     },
     "20": {
      "2026-12-03": null,
@@ -3858,22 +4038,23 @@
      "2026-12-13": 51.994,
      "2026-12-19": 54.553,
      "2026-12-20": null,
-     "2026-12-21": null
+     "2026-12-21": null,
+     "2026-12-22": null
     }
    }
   },
   "stats": {
-   "pilotos": 114,
-   "vueltas": 122,
-   "dias": 13,
-   "dias_lentos": 5,
+   "pilotos": 119,
+   "vueltas": 132,
+   "dias": 14,
+   "dias_lentos": 6,
    "repetidor": {
     "piloto": "pau senna",
     "dias": 3
    },
    "kart_mas_usado": {
     "kart": 18,
-    "veces": 43
+    "veces": 45
    },
    "dia_mas_rapido": {
     "fecha": "2026-12-08",
@@ -3884,8 +4065,8 @@
     "mediana": 60.139
    },
    "mayor_mejora": {
-    "piloto": "nico",
-    "mejora": 1.359
+    "piloto": "arno verstappen",
+    "mejora": 3.714
    },
    "media_top10": 50.451,
    "percentil_yo": 98.6,
@@ -4256,6 +4437,11 @@
      "fecha": "2026-12-21",
      "rango": 12.688,
      "lento": true
+    },
+    {
+     "fecha": "2026-12-22",
+     "rango": 3.509,
+     "lento": true
     }
    ],
    "cuota": [
@@ -4396,9 +4582,9 @@
     }
    ],
    "repetidores": {
-    "total": 114,
-    "repiten": 5,
-    "pct": 4.4,
+    "total": 119,
+    "repiten": 10,
+    "pct": 8.4,
     "lista": [
      {
       "piloto": "pau senna",
@@ -4418,6 +4604,26 @@
      },
      {
       "piloto": "Orujo",
+      "dias": 2
+     },
+     {
+      "piloto": "vdv",
+      "dias": 2
+     },
+     {
+      "piloto": "niels",
+      "dias": 2
+     },
+     {
+      "piloto": "Hakan",
+      "dias": 2
+     },
+     {
+      "piloto": "stieben",
+      "dias": 2
+     },
+     {
+      "piloto": "arno verstappen",
       "dias": 2
      }
     ]
@@ -4487,7 +4693,7 @@
       9,
       12
      ],
-     "visitas_esperadas": 0.9,
+     "visitas_esperadas": 0.6,
      "filas": [
       {
        "visitas": 1,
@@ -4679,6 +4885,12 @@
     "fecha": "2026-12-21",
     "riesgo": 0.0953,
     "dias_quedan": 4,
+    "mi_mejor": 48.224
+   },
+   {
+    "fecha": "2026-12-22",
+    "riesgo": 0.0723,
+    "dias_quedan": 3,
     "mi_mejor": 48.224
    }
   ],
@@ -5723,6 +5935,70 @@
      "tiempo": 61.941
     }
    ]
+  },
+  "2026-12-22": {
+   "20:14": [
+    {
+     "pos": 1,
+     "piloto": "vdv",
+     "kart": "18",
+     "tiempo": 50.745
+    },
+    {
+     "pos": 2,
+     "piloto": "arno verstappen",
+     "kart": "9",
+     "tiempo": 50.839
+    },
+    {
+     "pos": 3,
+     "piloto": "peteka",
+     "kart": "12",
+     "tiempo": 50.967
+    },
+    {
+     "pos": 4,
+     "piloto": "niels",
+     "kart": "15",
+     "tiempo": 50.999
+    },
+    {
+     "pos": 5,
+     "piloto": "Iván Bombín",
+     "kart": "18",
+     "tiempo": 51.048
+    },
+    {
+     "pos": 6,
+     "piloto": "Hakan",
+     "kart": "19",
+     "tiempo": 51.807
+    },
+    {
+     "pos": 7,
+     "piloto": "de zwette",
+     "kart": "8",
+     "tiempo": 53.719
+    },
+    {
+     "pos": 8,
+     "piloto": "negro",
+     "kart": "15",
+     "tiempo": 53.762
+    },
+    {
+     "pos": 9,
+     "piloto": "stieben",
+     "kart": "2",
+     "tiempo": 53.873
+    },
+    {
+     "pos": 10,
+     "piloto": "tragesophie",
+     "kart": "17",
+     "tiempo": 54.254
+    }
+   ]
   }
  },
  "resumen": {
@@ -5737,17 +6013,17 @@
   "segundo": "pau senna",
   "margen": 0.18,
   "lider_desde": "2026-12-08",
-  "dias_lider": 8,
-  "dias_datos": 13,
+  "dias_lider": 9,
+  "dias_datos": 14,
   "visitas": 1,
   "tandas": 2,
   "vueltas": 16,
   "gasto": 36,
   "balance": 164,
-  "pilotos": 114,
-  "vueltas_registradas": 122,
+  "pilotos": 119,
+  "vueltas_registradas": 132,
   "kart_mas_ganador": 18,
-  "kart_veces": 8,
+  "kart_veces": 9,
   "podio": [
    {
     "pos": 1,
