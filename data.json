@@ -1,5 +1,5 @@
 {
- "actualizado": "23/12/2026 20:34",
+ "actualizado": "23/12/2026 21:01",
  "fin": "2026-12-30",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
@@ -3076,28 +3076,27 @@
    "media_mejor_rival": 48.961,
    "desv": 0.434,
    "p_dia": 0.04472,
-   "dias_quedan": 6,
+   "dias_quedan": 5,
    "quedan": [
-    23,
     26,
     27,
     28,
     29,
     30
    ],
-   "p_total": 0.24,
+   "p_total": 0.2045,
    "umbrales": [
     {
      "tiempo": 48.2,
-     "prob": 0.216
+     "prob": 0.1835
     },
     {
      "tiempo": 48.1,
-     "prob": 0.1336
+     "prob": 0.1127
     },
     {
      "tiempo": 48.0,
-     "prob": 0.0778
+     "prob": 0.0652
     }
    ]
   },
@@ -4971,7 +4970,7 @@
       9,
       12
      ],
-     "visitas_esperadas": 1.3,
+     "visitas_esperadas": 1.0,
      "filas": [
       {
        "visitas": 1,
@@ -5173,10 +5172,9 @@
    },
    {
     "fecha": "2026-12-23",
-    "riesgo": 0.24,
-    "dias_quedan": 6,
-    "mi_mejor": 48.224,
-    "provisional": true
+    "riesgo": 0.2045,
+    "dias_quedan": 5,
+    "mi_mejor": 48.224
    }
   ],
   "plan": {
