@@ -302,9 +302,11 @@ def riesgo_historico(V, days, ME, lentos, abiertos, fin):
         if len(rb) < 4: continue
         mu, sd = st.mean(rb), st.stdev(rb)
         dd = dt.date.fromisoformat(d)
-        q = [x for x in abiertos if dt.date(2026, 12, x) > dd and dt.date(2026, 12, x) <= fin]
-        p = 1 - (1 - phi((mi - mu) / sd)) ** len(q)
-        out.append({"fecha": d, "riesgo": round(p, 4), "dias_quedan": len(q), "mi_mejor": mi})
+        f = fin(dd) if callable(fin) else fin        # fecha de cierre que estaba vigente ese día
+        q = [x for x in abiertos if dt.date(2026, 12, x) > dd and dt.date(2026, 12, x) <= f]
+        pd_ = phi((mi - mu) / sd)
+        p = 1 - (1 - pd_) ** len(q)
+        out.append({"fecha": d, "riesgo": round(p, 4), "dias_quedan": len(q), "mi_mejor": mi, "p_dia": pd_})
     return out
 
 

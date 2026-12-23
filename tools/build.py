@@ -107,7 +107,7 @@ for c in CAP:
     D["capturas"].setdefault(c["fecha"], {}).setdefault(c["hora"], []).append({"pos": c["pos"], "piloto": c["piloto"], "kart": c["kart"], "tiempo": c["tiempo"]})
 _mi = min((r["tiempo"] for r in V if r["piloto"] == ME), default=None)
 D["analisis"]["seguimiento"] = seguimiento(V, CAP, ME, _mi)
-D["analisis"]["riesgo_hist"] = riesgo_historico(V, days, ME, set(D["analisis"]["lentos"]), ABIERTOS, FIN)
+D["analisis"]["riesgo_hist"] = riesgo_historico(V, days, ME, set(D["analisis"]["lentos"]), ABIERTOS, lambda d: dt.date(2026, 12, 27) if d < dt.date(2026, 12, 23) else FIN)  # el 23/12 alargaron el concurso al 30
 # proyección por tandas de los rivales de los que sabemos cuántas veces van
 from analisis import proyeccion
 _ab_q = len([x for x in ABIERTOS if _hoy.day <= x and x <= FIN.day and _hoy.month == 12])
@@ -129,7 +129,10 @@ D["historico"] = sorted(_H.values(), key=lambda h: h[1])[:10]
 _pd = (D["analisis"].get("prob") or {}).get("p_dia")
 for _f, _m in sorted((D.get("sin_tiempos") or {}).items()):
     if _pd is None or any(x["fecha"] == _f for x in D["analisis"]["riesgo_hist"]): continue
-    _q = [x for x in ABIERTOS if dt.date(2026, 12, x) > dt.date.fromisoformat(_f) and dt.date(2026, 12, x) <= FIN]
+    _fd = dt.date.fromisoformat(_f); _fin = dt.date(2026, 12, 27) if _fd < dt.date(2026, 12, 23) else FIN
+    _prev = [x for x in D["analisis"]["riesgo_hist"] if x["fecha"] < _f and x.get("p_dia") is not None]
+    _pd = _prev[-1]["p_dia"] if _prev else _pd
+    _q = [x for x in ABIERTOS if dt.date(2026, 12, x) > _fd and dt.date(2026, 12, x) <= _fin]
     D["analisis"]["riesgo_hist"].append({"fecha": _f, "riesgo": D["analisis"]["prob"]["p_total"] if len(_q) == D["analisis"]["prob"].get("dias_quedan") else round(1 - (1 - _pd) ** len(_q), 4), "dias_quedan": len(_q),
                                           "mi_mejor": _mi, "sin_tiempos": _m})
 D["analisis"]["riesgo_hist"].sort(key=lambda x: x["fecha"])

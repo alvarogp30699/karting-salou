@@ -1,5 +1,5 @@
 {
- "actualizado": "23/12/2026 21:01",
+ "actualizado": "23/12/2026 21:02",
  "fin": "2026-12-30",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
@@ -5104,77 +5104,87 @@
   "riesgo_hist": [
    {
     "fecha": "2026-12-08",
-    "riesgo": 0.0901,
-    "dias_quedan": 16,
-    "mi_mejor": 48.224
+    "riesgo": 0.0738,
+    "dias_quedan": 13,
+    "mi_mejor": 48.224,
+    "p_dia": 0.0058830269309291805
    },
    {
     "fecha": "2026-12-10",
-    "riesgo": 0.0744,
-    "dias_quedan": 15,
-    "mi_mejor": 48.224
+    "riesgo": 0.0599,
+    "dias_quedan": 12,
+    "mi_mejor": 48.224,
+    "p_dia": 0.005137543322674298
    },
    {
     "fecha": "2026-12-11",
-    "riesgo": 0.0696,
-    "dias_quedan": 14,
-    "mi_mejor": 48.224
+    "riesgo": 0.0551,
+    "dias_quedan": 11,
+    "mi_mejor": 48.224,
+    "p_dia": 0.005137543322674298
    },
    {
     "fecha": "2026-12-12",
-    "riesgo": 0.2777,
-    "dias_quedan": 13,
-    "mi_mejor": 48.224
+    "riesgo": 0.2214,
+    "dias_quedan": 10,
+    "mi_mejor": 48.224,
+    "p_dia": 0.024716697078829675
    },
    {
     "fecha": "2026-12-13",
-    "riesgo": 0.2594,
-    "dias_quedan": 12,
-    "mi_mejor": 48.224
+    "riesgo": 0.2017,
+    "dias_quedan": 9,
+    "mi_mejor": 48.224,
+    "p_dia": 0.024716697078829675
    },
    {
     "fecha": "2026-12-17",
-    "riesgo": 0.3954,
-    "dias_quedan": 11,
+    "riesgo": 0.1814,
+    "dias_quedan": 8,
     "mi_mejor": 48.224,
     "sin_tiempos": "Lluvia todo el día: no rodó nadie"
    },
    {
     "fecha": "2026-12-18",
-    "riesgo": 0.3671,
-    "dias_quedan": 10,
+    "riesgo": 0.1607,
+    "dias_quedan": 7,
     "mi_mejor": 48.224,
     "sin_tiempos": "Lluvia y pista mojada: nadie hizo tiempos en todo el día"
    },
    {
     "fecha": "2026-12-19",
-    "riesgo": 0.2017,
-    "dias_quedan": 9,
-    "mi_mejor": 48.224
+    "riesgo": 0.1394,
+    "dias_quedan": 6,
+    "mi_mejor": 48.224,
+    "p_dia": 0.024716697078829675
    },
    {
     "fecha": "2026-12-20",
-    "riesgo": 0.1814,
-    "dias_quedan": 8,
-    "mi_mejor": 48.224
+    "riesgo": 0.1176,
+    "dias_quedan": 5,
+    "mi_mejor": 48.224,
+    "p_dia": 0.024716697078829675
    },
    {
     "fecha": "2026-12-21",
-    "riesgo": 0.1607,
-    "dias_quedan": 7,
-    "mi_mejor": 48.224
+    "riesgo": 0.0953,
+    "dias_quedan": 4,
+    "mi_mejor": 48.224,
+    "p_dia": 0.024716697078829675
    },
    {
     "fecha": "2026-12-22",
-    "riesgo": 0.1394,
-    "dias_quedan": 6,
-    "mi_mejor": 48.224
+    "riesgo": 0.0723,
+    "dias_quedan": 3,
+    "mi_mejor": 48.224,
+    "p_dia": 0.024716697078829675
    },
    {
     "fecha": "2026-12-23",
     "riesgo": 0.2045,
     "dias_quedan": 5,
-    "mi_mejor": 48.224
+    "mi_mejor": 48.224,
+    "p_dia": 0.044717033406763196
    }
   ],
   "plan": {
