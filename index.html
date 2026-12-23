@@ -420,7 +420,7 @@ function extra(D){
   const RV=(D.rivales||[]).map(x=>x.toLowerCase());
   const isR=n=>RV.includes(String(n).toLowerCase());
   const vistos=[...new Set(D.pordia.flatMap(d=>d.top.filter(t=>isR(t.piloto)).map(t=>t.piloto)))];
-  $("#inicio").insertAdjacentHTML("afterbegin",vistos.length?`<div class="card" style="border-color:var(--red);background:#e1060018"><div class="lab red">⚠️ Rivales en el top 10</div>${vistos.map(n=>{const c=D.clasificacion.find(x=>x.piloto==n);return`<div class="row"><div class="n"><b>${esc(n)}</b><small>puesto ${c.pos} del concurso</small></div><div class="t">${T(c.tiempo)}</div></div>`}).join("")}</div>`:"");
+  $("#inicio").insertAdjacentHTML("afterbegin",vistos.length?`<div class="card" style="border-color:var(--red);background:#e1060018"><div class="lab red">⚠️ Rivales a vigilar</div>${vistos.map(n=>D.clasificacion.find(x=>x.piloto==n)).filter(Boolean).sort((a,b)=>a.pos-b.pos).map(c=>{const nt=((D.info_rivales||{})[c.piloto]||{}).nota;return`<div class="row"><div class="n"><b>${esc(c.piloto)}</b><small>puesto ${c.pos} · a ${T(c.tiempo-D.mis.mejor)} s de ti${nt?" · "+esc(nt):""}</small></div><div class="t">${T(c.tiempo)}</div></div>`}).join("")}</div>`:"");
   $("#inicio").insertAdjacentHTML("beforeend",`<h2>Rivales a vigilar</h2><div class="card">${(D.rivales||[]).map(n=>{const c=D.clasificacion.find(x=>x.piloto.toLowerCase()==n.toLowerCase());const p25=(D.podio_2025||[]).find(p=>p[0]==n);
     return`<div class="row"><div class="n"><b>${esc(n)}</b><small>${p25?"2025: "+T(p25[1])+" · ":""}${c?"este año "+c.pos+"º":"aún no aparece"}</small></div><div class="t">${c?T(c.tiempo):'<span class="tag">—</span>'}</div></div>`}).join("")}</div>`);
   // Clasificación: filas tocables + compartir

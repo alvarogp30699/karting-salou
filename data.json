@@ -1,5 +1,5 @@
 {
- "actualizado": "23/12/2026 23:54",
+ "actualizado": "23/12/2026 23:58",
  "fin": "2026-12-30",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
@@ -25,9 +25,11 @@
  ],
  "cierre": "20:00",
  "rivales": [
-  "Giraldez76",
-  "Alex Cmb",
-  "CALDEEHRT"
+  "pau senna",
+  "JEREMY",
+  "Muñoz",
+  "CALDEEHRT",
+  "Tonite"
  ],
  "jamon": 200,
  "record": {
@@ -5018,7 +5020,8 @@
     "mejor": 48.418,
     "gap": 0.194,
     "mejora_total": 0.0,
-    "ajuste": null
+    "ajuste": null,
+    "proyeccion": null
    },
    {
     "piloto": "Muñoz",
@@ -5048,7 +5051,8 @@
     "mejor": 48.575,
     "gap": 0.351,
     "mejora_total": 0.0,
-    "ajuste": null
+    "ajuste": null,
+    "proyeccion": null
    },
    {
     "piloto": "Tonite",
@@ -6446,7 +6450,13 @@
     3,
     4
    ],
-   "nota": "Dato de Álvaro (14/12): ha ido 3 veces y hace 3–4 tandas cada vez"
+   "nota": "3 visitas de 3–4 tandas; según el karting quiere volver a bajar el tiempo"
+  },
+  "CALDEEHRT": {
+   "nota": "Dijo el 23/12 que posiblemente no pueda correr más; Álvaro cree que 48.575 es su tope (no conseguía mejorar)"
+  },
+  "JEREMY": {
+   "nota": "Dijo el 23/12 que posiblemente no pueda correr más"
   }
  },
  "sin_tiempos": {
