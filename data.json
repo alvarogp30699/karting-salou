@@ -1,6 +1,6 @@
 {
- "actualizado": "23/12/2026 19:57",
- "fin": "2026-12-27",
+ "actualizado": "23/12/2026 20:34",
+ "fin": "2026-12-30",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
  "mi_record": {
@@ -3076,25 +3076,28 @@
    "media_mejor_rival": 48.961,
    "desv": 0.434,
    "p_dia": 0.04472,
-   "dias_quedan": 3,
+   "dias_quedan": 6,
    "quedan": [
     23,
     26,
-    27
+    27,
+    28,
+    29,
+    30
    ],
-   "p_total": 0.1282,
+   "p_total": 0.24,
    "umbrales": [
     {
      "tiempo": 48.2,
-     "prob": 0.1146
+     "prob": 0.216
     },
     {
      "tiempo": 48.1,
-     "prob": 0.0692
+     "prob": 0.1336
     },
     {
      "tiempo": 48.0,
-     "prob": 0.0397
+     "prob": 0.0778
     }
    ]
   },
@@ -4968,7 +4971,7 @@
       9,
       12
      ],
-     "visitas_esperadas": 0.6,
+     "visitas_esperadas": 1.3,
      "filas": [
       {
        "visitas": 1,
@@ -5102,76 +5105,76 @@
   "riesgo_hist": [
    {
     "fecha": "2026-12-08",
-    "riesgo": 0.0738,
-    "dias_quedan": 13,
+    "riesgo": 0.0901,
+    "dias_quedan": 16,
     "mi_mejor": 48.224
    },
    {
     "fecha": "2026-12-10",
-    "riesgo": 0.0599,
-    "dias_quedan": 12,
+    "riesgo": 0.0744,
+    "dias_quedan": 15,
     "mi_mejor": 48.224
    },
    {
     "fecha": "2026-12-11",
-    "riesgo": 0.0551,
-    "dias_quedan": 11,
+    "riesgo": 0.0696,
+    "dias_quedan": 14,
     "mi_mejor": 48.224
    },
    {
     "fecha": "2026-12-12",
-    "riesgo": 0.2214,
-    "dias_quedan": 10,
+    "riesgo": 0.2777,
+    "dias_quedan": 13,
     "mi_mejor": 48.224
    },
    {
     "fecha": "2026-12-13",
-    "riesgo": 0.2017,
-    "dias_quedan": 9,
+    "riesgo": 0.2594,
+    "dias_quedan": 12,
     "mi_mejor": 48.224
    },
    {
     "fecha": "2026-12-17",
-    "riesgo": 0.3065,
-    "dias_quedan": 8,
+    "riesgo": 0.3954,
+    "dias_quedan": 11,
     "mi_mejor": 48.224,
     "sin_tiempos": "Lluvia todo el día: no rodó nadie"
    },
    {
     "fecha": "2026-12-18",
-    "riesgo": 0.274,
-    "dias_quedan": 7,
+    "riesgo": 0.3671,
+    "dias_quedan": 10,
     "mi_mejor": 48.224,
     "sin_tiempos": "Lluvia y pista mojada: nadie hizo tiempos en todo el día"
    },
    {
     "fecha": "2026-12-19",
+    "riesgo": 0.2017,
+    "dias_quedan": 9,
+    "mi_mejor": 48.224
+   },
+   {
+    "fecha": "2026-12-20",
+    "riesgo": 0.1814,
+    "dias_quedan": 8,
+    "mi_mejor": 48.224
+   },
+   {
+    "fecha": "2026-12-21",
+    "riesgo": 0.1607,
+    "dias_quedan": 7,
+    "mi_mejor": 48.224
+   },
+   {
+    "fecha": "2026-12-22",
     "riesgo": 0.1394,
     "dias_quedan": 6,
     "mi_mejor": 48.224
    },
    {
-    "fecha": "2026-12-20",
-    "riesgo": 0.1176,
-    "dias_quedan": 5,
-    "mi_mejor": 48.224
-   },
-   {
-    "fecha": "2026-12-21",
-    "riesgo": 0.0953,
-    "dias_quedan": 4,
-    "mi_mejor": 48.224
-   },
-   {
-    "fecha": "2026-12-22",
-    "riesgo": 0.0723,
-    "dias_quedan": 3,
-    "mi_mejor": 48.224
-   },
-   {
     "fecha": "2026-12-23",
-    "riesgo": 0.1282,
-    "dias_quedan": 3,
+    "riesgo": 0.24,
+    "dias_quedan": 6,
     "mi_mejor": 48.224,
     "provisional": true
    }

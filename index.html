@@ -116,7 +116,7 @@ select{width:100%;padding:11px;border-radius:12px;background:var(--card2);color:
 <script>
 const $=s=>document.querySelector(s);
 // Días que abre el karting hasta el final (kartingsalou.com/contacto)
-const HORARIO={"2026-12-12":"21:00","2026-12-13":"20:00","2026-12-17":"20:00","2026-12-18":"21:00","2026-12-19":"21:00","2026-12-20":"20:00","2026-12-21":"20:00","2026-12-22":"20:00","2026-12-23":"21:00","2026-12-26":"21:00","2026-12-27":"20:00"};
+const HORARIO={"2026-12-12":"21:00","2026-12-13":"20:00","2026-12-17":"20:00","2026-12-18":"21:00","2026-12-19":"21:00","2026-12-20":"20:00","2026-12-21":"20:00","2026-12-22":"20:00","2026-12-23":"21:00","2026-12-26":"21:00","2026-12-27":"20:00","2026-12-28":"20:00","2026-12-29":"20:00","2026-12-30":"20:00"};
 const abiertosQuedan=()=>{const n=new Date(),hoy=n.toISOString().slice(0,10),hm=n.toTimeString().slice(0,5);const ST=(window.__D&&window.__D.sin_tiempos)||{};return Object.entries(HORARIO).filter(([d,c])=>!ST[d]&&(d>hoy||(d==hoy&&hm<c))).map(([d])=>d)};
 const K=k=>k==null?"—":k;
 const T=t=>t==null?"—":t.toFixed(3);
@@ -160,13 +160,13 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{window.__D=D;
   <div class="card hero"><div class="lab">${R.piloto==D.yo?"🏆 Vas 1º del concurso":"Récord a batir"}</div><div class="big ${R.piloto==D.yo?"green":""}">${T(R.tiempo)}</div>
    <div class="sub">${R.piloto==D.yo?`Tú · ${F(R.fecha)} · ventaja sobre ${esc(M.segundo||"el 2º")}: ${T(M.ventaja)} s`:`${esc(R.piloto)} · kart ${K(R.kart)} · ${F(R.fecha)}`}</div></div>
   <div class="grid">
-   <div class="card"><div class="lab">Días de pista</div><div class="num">${abiertosQuedan().length}</div><div class="sub">abiertos hasta el 27/12${(()=>{const q=abiertosQuedan()[0];if(!q)return"";return q==new Date().toISOString().slice(0,10)?" · hoy abierto hasta las "+HORARIO[q]:" · próximo: "+F(q)})()}</div></div>
-   <div class="card"><div class="lab">Cierre del concurso</div><div class="num" id="cd">${dias} días</div><div class="sub" id="cdsub">27/12 a las ${D.cierre||"20:00"}</div></div>
+   <div class="card"><div class="lab">Días de pista</div><div class="num">${abiertosQuedan().length}</div><div class="sub">abiertos hasta el 30/12${(()=>{const q=abiertosQuedan()[0];if(!q)return"";return q==new Date().toISOString().slice(0,10)?" · hoy abierto hasta las "+HORARIO[q]:" · próximo: "+F(q)})()}</div></div>
+   <div class="card"><div class="lab">Cierre del concurso</div><div class="num" id="cd">${dias} días</div><div class="sub" id="cdsub">30/12 a las ${D.cierre||"20:00"}</div></div>
    <div class="card"><div class="lab">${yoLider?"Gastado":"Me faltan"}</div><div class="num ${yoLider?"":"red"}">${yoLider?(M.gasto||0).toFixed(0)+" €":T(M.falta_record)}</div><div class="sub">${yoLider?(M.tandas_pagadas||0)+" tandas · jamón +"+D.jamon+" €":"para ser 1º"}</div></div>
    <div class="card"><div class="lab">Kart a pedir</div><div class="num">${D.kart_recomendado??"—"}</div><div class="sub">${D.kart_recomendado?"rápido y constante":"faltan datos"}</div></div>
   </div>
   <h2>Avisos</h2><div class="card">${av.map(a=>`<div class="aviso"><span>${a[0]}</span><div>${a[1]}</div></div>`).join("")}</div>
-  <h2>Top 5 y premios</h2><div class="card">${D.clasificacion.slice(0,5).map((c,i)=>{const pr=(D.premios||[])[i]||["",""];return`<div class="row ${c.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>${pr[0]} ${pr[1]}</small></div><div class="t">${T(c.tiempo)}<small>${i?"+"+T(c.gap):"líder"}</small></div></div>`}).join("")}<div class="sub" style="margin-top:8px">Premios del Xmas Challenge 2026 · el top 5 a las 20:00 del 27/12.</div></div>
+  <h2>Top 5 y premios</h2><div class="card">${D.clasificacion.slice(0,5).map((c,i)=>{const pr=(D.premios||[])[i]||["",""];return`<div class="row ${c.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>${pr[0]} ${pr[1]}</small></div><div class="t">${T(c.tiempo)}<small>${i?"+"+T(c.gap):"líder"}</small></div></div>`}).join("")}<div class="sub" style="margin-top:8px">Premios del Xmas Challenge 2026 · el top 5 al cierre del 30/12 (lo han alargado).</div></div>
   ${D.referencia?`<h2>Referencia del circuito</h2><div class="card"><div class="row"><div class="n"><b>${esc(D.referencia.piloto)} <span class="tag">trabajador</span></b><small>no participa · kart ${K(D.referencia.kart)} · ${F(D.referencia.fecha)}</small></div><div class="t">${T(D.referencia.tiempo)}</div></div><div class="sub" style="margin-top:6px">El líder del concurso está a ${T(D.referencia.gap_lider)} s.${D.mi_record?` Tu récord 2026 (${T(D.mi_record.tiempo)}) está a ${T(Math.round((D.mi_record.tiempo-D.referencia.tiempo)*1000)/1000)} s.`:""} Los «Adultos N» son trabajadores probando karts y tampoco cuentan.</div></div>`:""}
   <h2>Evolución</h2><div class="card">${line([{c:"#e10600",ys:D.pordia.map(d=>((D.analisis||{}).lentos||[]).includes(d.fecha)?null:d.mejor),xs:D.pordia.map(d=>F(d.fecha))},{c:"#8b8b96",ys:D.pordia.map(d=>((D.analisis||{}).lentos||[]).includes(d.fecha)?null:d.corte)}],{ref:D.objetivo,refLab:"a salvo"})}
    <div class="sub" style="margin-top:8px"><span class="red">●</span> mejor del día &nbsp; <span style="color:#8b8b96">●</span> corte top 10</div></div>`;
@@ -295,7 +295,7 @@ async function shareList(title,rows,file){
   for(let i=0;i<8;i++)for(let j=0;j<4;j++)if((i+j)%2==0){x.fillStyle="#ffffff10";x.fillRect(W-320+i*40,j*40,40,40)}
   x.fillStyle="#8b8b96";x.font="600 30px -apple-system,system-ui,sans-serif";x.fillText("KARTING SALOU · XMAS CHALLENGE 2026",60,90);
   x.fillStyle="#f2f2f4";x.font="700 64px -apple-system,system-ui,sans-serif";x.fillText(title,60,170);
-  x.fillStyle="#8b8b96";x.font="500 28px -apple-system,system-ui,sans-serif";x.fillText("Actualizado "+window.__D.actualizado+" · hasta el 27/12",60,220);
+  x.fillStyle="#8b8b96";x.font="500 28px -apple-system,system-ui,sans-serif";x.fillText("Actualizado "+window.__D.actualizado+" · hasta el 30/12",60,220);
   rows.slice(0,n).forEach((r,i)=>{const y=290+i*92;
     x.fillStyle=i%2?"#17171b":"#1f1f25";x.beginPath();x.roundRect(40,y-56,W-80,80,18);x.fill();
     x.fillStyle=["#f5c542","#c9ccd3","#d08a52"][i]||"#2a2a31";x.beginPath();x.arc(100,y-16,26,0,7);x.fill();
@@ -313,7 +313,7 @@ async function shareImg(D){
   for(let i=0;i<8;i++)for(let j=0;j<4;j++)if((i+j)%2==0){x.fillStyle="#ffffff10";x.fillRect(W-320+i*40,j*40,40,40)}
   x.fillStyle="#8b8b96";x.font="600 30px -apple-system,system-ui,sans-serif";x.fillText("KARTING SALOU · XMAS CHALLENGE 2026",60,90);
   x.fillStyle="#f2f2f4";x.font="700 64px -apple-system,system-ui,sans-serif";x.fillText("Clasificación",60,170);
-  x.fillStyle="#8b8b96";x.font="500 28px -apple-system,system-ui,sans-serif";x.fillText("Actualizado "+D.actualizado+" · hasta el 27/12",60,220);
+  x.fillStyle="#8b8b96";x.font="500 28px -apple-system,system-ui,sans-serif";x.fillText("Actualizado "+D.actualizado+" · hasta el 30/12",60,220);
   D.clasificacion.slice(0,rows).forEach((r,i)=>{const y=290+i*92;
     x.fillStyle=i%2?"#17171b":"#1f1f25";x.beginPath();x.roundRect(40,y-56,W-80,80,18);x.fill();
     x.fillStyle=["#f5c542","#c9ccd3","#d08a52"][i]||"#2a2a31";x.beginPath();x.arc(100,y-16,26,0,7);x.fill();
@@ -328,11 +328,11 @@ async function shareImg(D){
 
 /* ---------- DIRECTO (último día) ---------- */
 function ultimaCaptura(D){const c=D.capturas||{},f=Object.keys(c).sort().pop();if(!f)return null;const h=Object.keys(c[f]).sort().pop();return{f,h}}
-function liveActivo(D){const hoy=new Date().toISOString().slice(0,10);return hoy>=D.dia_carrera||hoy=="2026-12-26"}
+function liveActivo(D){const hoy=new Date().toISOString().slice(0,10);return hoy>="2026-12-26"&&hoy<=D.fin}
 function liveHTML(D){
   const race=D.dia_carrera,hoy=new Date().toISOString().slice(0,10),fin=new Date(D.fin+"T"+(D.cierre||"20:00")+":00");
   const C=D.clasificacion,yo=C.find(c=>c.yo),uc=ultimaCaptura(D),acabado=new Date()>=fin;
-  const enDirecto=hoy>=race||hoy=="2026-12-26";
+  const enDirecto=hoy>="2026-12-26"&&hoy<=D.fin;
   const top=C.slice(0,6).map(c=>{const g=yo?c.tiempo-yo.tiempo:c.gap;return`<div class="row ${c.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>${(D.premios||[])[c.pos-1]?D.premios[c.pos-1].join(" "):"fuera de premios"}</small></div><div class="t">${T(c.tiempo)}<small>${c.yo?"tú":G(g)}</small></div></div>`}).join("");
   const sg=((D.analisis||{}).seguimiento||[])[0];
   return`${enDirecto||acabado?"":"<h2>Modo directo (vista previa)</h2>"}<div class="card hero" id="live" style="border-color:var(--red)">
@@ -351,7 +351,7 @@ function liveTick(D){const fin=new Date(D.fin+"T"+(D.cierre||"20:00")+":00");
     const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sg=Math.floor(ms%6e4/1e3);
     el.textContent=(d?d+"d ":"")+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(sg).padStart(2,"0")};f();setInterval(f,1000);
   const hoy=new Date().toISOString().slice(0,10);
-  if(hoy>="2026-12-26"&&hoy<="2026-12-27")setInterval(()=>fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(N=>{
+  if(hoy>="2026-12-26"&&hoy<=D.fin)setInterval(()=>fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(N=>{
     if(N.actualizado!==D.actualizado)document.querySelectorAll("#liveNew").forEach(e=>e.innerHTML=`<button class="btn" onclick="location.reload()">🔄 Hay datos nuevos (${esc(N.actualizado)}) · recargar</button>`)}).catch(()=>{}),120000)}
 
 /* ---------- PLAN DE TANDAS (con mis vueltas) ---------- */
@@ -645,7 +645,7 @@ function extra(D){
   {const hoy=new Date().toISOString().slice(0,10);
    if(D.resumen&&D.resumen.final)$("#inicio").insertAdjacentHTML("afterbegin",resumenHTML(D));
    else{$("#yo").insertAdjacentHTML("beforeend",resumenHTML(D));
-     if(hoy>="2026-12-26"&&hoy<=D.dia_carrera){$("#inicio").insertAdjacentHTML("afterbegin",liveHTML(D).replace('id="live"','id="live2"').replace('id="liveCd"','id="liveCd2"'))}}
+     if(hoy>="2026-12-26"&&hoy<=D.fin){$("#inicio").insertAdjacentHTML("afterbegin",liveHTML(D).replace('id="live"','id="live2"').replace('id="liveCd"','id="liveCd2"'))}}
    resumenShare(D);liveTick(D);
    const c2=$("#liveCd2");if(c2)setInterval(()=>{const a=$("#liveCd");if(a)c2.textContent=a.textContent},1000)}
   // tiempo

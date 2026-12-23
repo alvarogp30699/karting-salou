@@ -3,7 +3,7 @@ import statistics as st, datetime as dt, math
 
 # Horario de diciembre (kartingsalou.com/contacto): días abiertos
 ABIERTOS = {3,4,5,6,7,8,10,11,12,13,17,18,19,20,21,22,23,26,27,28,29,30}
-FIN = dt.date(2026, 12, 27)
+FIN = dt.date(2026, 12, 30)
 
 def phi(z): return 0.5 * (1 + math.erf(z / math.sqrt(2)))
 
