@@ -14,7 +14,7 @@
 <style>
 :root{--bg:#0d0d0f;--card:#17171b;--card2:#1f1f25;--line:#2a2a31;--txt:#f2f2f4;--mut:#8b8b96;--red:#e10600;--gold:#f5c542;--silver:#c9ccd3;--bronze:#d08a52;--green:#2ecc71}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body{background:var(--bg);color:var(--txt);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main{flex:1 0 auto;padding-bottom:16px}
 header{padding:calc(14px + env(safe-area-inset-top)) 18px 10px;position:sticky;top:0;background:linear-gradient(var(--bg) 80%,transparent);z-index:5}
 header h1{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600}
 header h1 b{color:var(--red)}
@@ -47,7 +47,7 @@ h2{font-size:17px;margin:18px 4px 10px}
 .chip.on{background:var(--red);border-color:var(--red)}
 svg{display:block;width:100%}
 .empty{color:var(--mut);text-align:center;padding:22px 8px;font-size:14px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#111114ee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav{position:sticky;bottom:0;order:99;margin-top:auto;z-index:20;display:flex;background:#111114ee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav button{flex:1;min-width:0;background:none;border:0;color:var(--mut);font:600 10px inherit;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav button svg{width:22px;height:22px}
 nav button.on{color:var(--txt)}nav button.on svg{color:var(--red)}
@@ -70,10 +70,10 @@ select{width:100%;padding:11px;border-radius:12px;background:var(--card2);color:
 /* ---------- Escritorio ---------- */
 @media (min-width:900px){
  body{padding-bottom:30px}
- header{max-width:1180px;margin:0 auto;padding:22px 24px 8px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;position:sticky;top:0;background:var(--bg);z-index:6}
+ header{max-width:1180px;width:100%;margin:0 auto;padding:22px 24px 8px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;position:sticky;top:0;background:var(--bg);z-index:6}
  header h1{font-size:14px}
- main{max-width:1180px;margin:0 auto;padding:0 24px}
- nav{position:sticky;top:62px;bottom:auto;max-width:1180px;margin:0 auto 14px;border:1px solid var(--line);border-radius:16px;padding:4px;background:#141418;backdrop-filter:none;z-index:5}
+ main{max-width:1180px;width:100%;margin:0 auto;padding:0 24px}
+ nav{position:sticky;top:62px;bottom:auto;order:0;margin-top:0;width:100%;max-width:1180px;margin:0 auto 14px;border:1px solid var(--line);border-radius:16px;padding:4px;background:#141418;backdrop-filter:none;z-index:5}
  nav button{flex-direction:row;justify-content:center;gap:8px;font-size:13px;padding:10px 0;border-radius:12px}
  nav button svg{width:18px;height:18px}
  nav button.on{background:var(--card2)}
