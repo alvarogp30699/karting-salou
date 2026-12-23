@@ -1,5 +1,5 @@
 {
- "actualizado": "23/12/2026 21:02",
+ "actualizado": "23/12/2026 23:54",
  "fin": "2026-12-30",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
@@ -2533,7 +2533,7 @@
    "lider": "AlvaroGP99",
    "record": 48.224,
    "nuevos": 9,
-   "pista": "",
+   "pista": "Seca, sol y poco viento: día rápido",
    "temp": "",
    "validos": 9,
    "top": [
@@ -2919,7 +2919,7 @@
  "prevision": {
   "dias": 15
  },
- "dia_carrera": "2026-12-27",
+ "dia_carrera": "2026-12-30",
  "referencia": {
   "piloto": "Rumanet",
   "tiempo": 48.074,
@@ -3142,6 +3142,16 @@
     "nivel": "alto"
    },
    {
+    "piloto": "Tonite",
+    "dias": 1,
+    "ultimo": "2026-12-20",
+    "kart": null,
+    "mejora": 0.545,
+    "mejor": 48.659,
+    "gap": 0.435,
+    "nivel": "medio"
+   },
+   {
     "piloto": "velasco",
     "mejor": 48.895,
     "gap": 0.671,
@@ -3152,22 +3162,22 @@
     "nivel": "medio"
    },
    {
+    "piloto": "Trujilleitor",
+    "mejor": 48.979,
+    "gap": 0.755,
+    "dias": 3,
+    "ultimo": "2026-12-21",
+    "mejora": 0.274,
+    "kart": 18,
+    "nivel": "vigilar"
+   },
+   {
     "piloto": "El nano",
     "mejor": 49.039,
     "gap": 0.815,
     "dias": 2,
     "ultimo": "2026-12-08",
     "mejora": 0.971,
-    "kart": 18,
-    "nivel": "vigilar"
-   },
-   {
-    "piloto": "Trujilleitor",
-    "mejor": 49.253,
-    "gap": 1.029,
-    "dias": 3,
-    "ultimo": "2026-12-21",
-    "mejora": 0.08,
     "kart": 18,
     "nivel": "vigilar"
    }
@@ -4996,6 +5006,111 @@
     }
    },
    {
+    "piloto": "JEREMY",
+    "serie": [
+     {
+      "fecha": "2026-12-23",
+      "hora": "19:57",
+      "tiempo": 48.418
+     }
+    ],
+    "dias": 1,
+    "mejor": 48.418,
+    "gap": 0.194,
+    "mejora_total": 0.0,
+    "ajuste": null
+   },
+   {
+    "piloto": "Muñoz",
+    "serie": [
+     {
+      "fecha": "2026-12-08",
+      "hora": "cierre",
+      "tiempo": 48.529
+     }
+    ],
+    "dias": 1,
+    "mejor": 48.529,
+    "gap": 0.305,
+    "mejora_total": 0.0,
+    "ajuste": null
+   },
+   {
+    "piloto": "CALDEEHRT",
+    "serie": [
+     {
+      "fecha": "2026-12-23",
+      "hora": "19:57",
+      "tiempo": 48.575
+     }
+    ],
+    "dias": 1,
+    "mejor": 48.575,
+    "gap": 0.351,
+    "mejora_total": 0.0,
+    "ajuste": null
+   },
+   {
+    "piloto": "Tonite",
+    "serie": [
+     {
+      "fecha": "2026-12-10",
+      "hora": "cierre",
+      "tiempo": 49.204
+     },
+     {
+      "fecha": "2026-12-20",
+      "hora": "oficial",
+      "tiempo": 48.659
+     }
+    ],
+    "dias": 2,
+    "mejor": 48.659,
+    "gap": 0.435,
+    "mejora_total": 0.545,
+    "ajuste": null
+   },
+   {
+    "piloto": "velasco",
+    "serie": [
+     {
+      "fecha": "2026-12-08",
+      "hora": "cierre",
+      "tiempo": 48.895
+     }
+    ],
+    "dias": 1,
+    "mejor": 48.895,
+    "gap": 0.671,
+    "mejora_total": 0.0,
+    "ajuste": null
+   },
+   {
+    "piloto": "Trujilleitor",
+    "serie": [
+     {
+      "fecha": "2026-12-05",
+      "hora": "cierre",
+      "tiempo": 49.333
+     },
+     {
+      "fecha": "2026-12-10",
+      "hora": "cierre",
+      "tiempo": 49.309
+     },
+     {
+      "fecha": "2026-12-20",
+      "hora": "oficial",
+      "tiempo": 48.979
+     }
+    ],
+    "dias": 3,
+    "mejor": 48.979,
+    "gap": 0.755,
+    "mejora_total": 0.354,
+    "ajuste": null
+   },
+   {
     "piloto": "El nano",
     "serie": [
      {
@@ -5013,91 +5128,6 @@
     "mejor": 49.039,
     "gap": 0.815,
     "mejora_total": 0.971,
-    "ajuste": null
-   },
-   {
-    "piloto": "Trujilleitor",
-    "serie": [
-     {
-      "fecha": "2026-12-05",
-      "hora": "cierre",
-      "tiempo": 49.333
-     },
-     {
-      "fecha": "2026-12-10",
-      "hora": "cierre",
-      "tiempo": 49.309
-     },
-     {
-      "fecha": "2026-12-21",
-      "hora": "20:00",
-      "tiempo": 49.253
-     }
-    ],
-    "dias": 3,
-    "mejor": 49.253,
-    "gap": 1.029,
-    "mejora_total": 0.08,
-    "ajuste": null
-   },
-   {
-    "piloto": "nico",
-    "serie": [
-     {
-      "fecha": "2026-12-05",
-      "hora": "cierre",
-      "tiempo": 50.89
-     },
-     {
-      "fecha": "2026-12-08",
-      "hora": "cierre",
-      "tiempo": 49.531
-     }
-    ],
-    "dias": 2,
-    "mejor": 49.531,
-    "gap": 1.307,
-    "mejora_total": 1.359,
-    "ajuste": null
-   },
-   {
-    "piloto": "Ispro",
-    "serie": [
-     {
-      "fecha": "2026-12-12",
-      "hora": "18:46",
-      "tiempo": 50.421
-     },
-     {
-      "fecha": "2026-12-12",
-      "hora": "22:50",
-      "tiempo": 49.625
-     }
-    ],
-    "dias": 1,
-    "mejor": 49.625,
-    "gap": 1.401,
-    "mejora_total": 0.796,
-    "ajuste": null
-   },
-   {
-    "piloto": "Pequeñin",
-    "serie": [
-     {
-      "fecha": "2026-12-12",
-      "hora": "18:46",
-      "tiempo": 50.402
-     },
-     {
-      "fecha": "2026-12-12",
-      "hora": "22:50",
-      "tiempo": 50.393
-     }
-    ],
-    "dias": 1,
-    "mejor": 50.393,
-    "gap": 2.169,
-    "mejora_total": 0.009,
     "ajuste": null
    }
   ],

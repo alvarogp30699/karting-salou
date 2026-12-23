@@ -262,7 +262,7 @@ def _ajuste(ts):
     return {"limite": round(best - resto, 3), "optimista": round(best - resto_opt, 3), "siguiente": round(best - last * q, 3),
             "ratio": round(q, 2), "ultima_mejora": last}
 
-def seguimiento(V, capturas, ME, mi):
+def seguimiento(V, capturas, ME, mi, extra=(), incluir=()):
     """Progresión de los rivales: mejor tiempo acumulado en cada captura (día y hora) y estimación de su límite."""
     puntos = {}
     # mejores por día (registro) como puntos a las 23:59 si no hay capturas con hora ese día
@@ -274,6 +274,8 @@ def seguimiento(V, capturas, ME, mi):
     for c in capturas:
         if c["piloto"] == ME: continue
         puntos.setdefault(c["piloto"], []).append((c["fecha"], c["hora"], c["tiempo"]))
+    for e in extra:                                   # tiempos del ranking oficial sin captura
+        puntos.setdefault(e["piloto"], []).append((e["hasta"], "oficial", e["tiempo"]))
     out = []
     for p, pts in puntos.items():
         pts.sort()
@@ -281,13 +283,13 @@ def seguimiento(V, capturas, ME, mi):
         for f, h, t in pts:
             if best is None or t < best - 1e-9:
                 best = t; serie.append({"fecha": f, "hora": h, "tiempo": t})
-        if len(serie) < 2: continue
+        if len(serie) < 2 and p not in incluir: continue
         dias = len({s["fecha"] for s in serie})
         aj = _ajuste([s["tiempo"] for s in serie]) if len(serie) >= 4 else None
         out.append({"piloto": p, "serie": serie, "dias": dias, "mejor": best, "gap": round(best - mi, 3) if mi else None,
                     "mejora_total": round(serie[0]["tiempo"] - best, 3), "ajuste": aj})
     out.sort(key=lambda x: x["mejor"])
-    return out[:6]
+    return out[:8]
 
 def riesgo_historico(V, days, ME, lentos, abiertos, fin):
     """Riesgo de perder el jamón recalculado al cierre de cada día con los datos que había entonces."""

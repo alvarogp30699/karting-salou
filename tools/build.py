@@ -106,7 +106,18 @@ D["capturas"] = {}
 for c in CAP:
     D["capturas"].setdefault(c["fecha"], {}).setdefault(c["hora"], []).append({"pos": c["pos"], "piloto": c["piloto"], "kart": c["kart"], "tiempo": c["tiempo"]})
 _mi = min((r["tiempo"] for r in V if r["piloto"] == ME), default=None)
-D["analisis"]["seguimiento"] = seguimiento(V, CAP, ME, _mi)
+# los tiempos del ranking oficial sin captura también cuentan en «rivales en forma»
+for _e in OFICIAL_EXTRA:
+    _rv = D["analisis"].get("rivales") or []
+    _x = next((x for x in _rv if x["piloto"] == _e["piloto"]), None)
+    _g = round(_e["tiempo"] - _mi, 3) if _mi else None
+    if _x is None and _g is not None and _g <= 0.7:
+        _x = {"piloto": _e["piloto"], "dias": 1, "ultimo": _e["hasta"], "kart": None, "mejora": None}; _rv.append(_x)
+    if _x:
+        _x.update(mejor=_e["tiempo"], gap=_g, nivel="alto" if _g <= 0.4 else "medio" if _g <= 0.7 else "vigilar")
+        if _e.get("antes"): _x["mejora"] = round(_e["antes"] - _e["tiempo"], 3)
+    _rv.sort(key=lambda x: x["gap"])
+D["analisis"]["seguimiento"] = seguimiento(V, CAP, ME, _mi, OFICIAL_EXTRA, {c["piloto"] for c in clasif[:8] if not c["yo"]})
 D["analisis"]["riesgo_hist"] = riesgo_historico(V, days, ME, set(D["analisis"]["lentos"]), ABIERTOS, lambda d: dt.date(2026, 12, 27) if d < dt.date(2026, 12, 23) else FIN)  # el 23/12 alargaron el concurso al 30
 # proyección por tandas de los rivales de los que sabemos cuántas veces van
 from analisis import proyeccion
