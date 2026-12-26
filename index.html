@@ -68,7 +68,7 @@ select{width:100%;padding:11px;border-radius:12px;background:var(--card2);color:
 .row.tap{cursor:pointer}
 
 /* ---------- Escritorio ---------- */
-@media (min-width:900px){
+@media (min-width:900px){.chips{flex-wrap:wrap;overflow:visible}
  body{padding-bottom:30px}
  header{max-width:1180px;width:100%;margin:0 auto;padding:22px 24px 8px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;position:sticky;top:0;background:var(--bg);z-index:6}
  header h1{font-size:14px}
@@ -175,7 +175,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{window.__D=D;
   // DÍAS
   const ST=D.sin_tiempos||{},LD=[...D.pordia,...Object.keys(ST).map(f=>({fecha:f,sin:ST[f]}))].sort((a,b)=>a.fecha<b.fecha?-1:1);
   const renderDia=i=>{const d=LD[i];
-    document.querySelectorAll("#dias .chip").forEach((c,j)=>c.classList.toggle("on",j==i));
+    document.querySelectorAll("#dias .chips .chip").forEach((c,j)=>c.classList.toggle("on",j==i));
     if(d.sin){const RH=((D.analisis||{}).riesgo_hist||[]),k=RH.findIndex(x=>x.fecha==d.fecha);
       $("#diaBox").innerHTML=`<div class="card" style="border-color:#3b82f6;background:#3b82f615"><b>🌧️ ${F(d.fecha)} · sin tiempos</b><div class="sub">${esc(d.sin)}. El karting abrió, pero nadie hizo top 10: es un día abierto menos para tus rivales.</div></div>
       ${k>0?`<div class="grid"><div class="card"><div class="lab">Riesgo antes</div><div class="num">${(RH[k-1].riesgo*100).toFixed(1).replace(".",",")}%</div><div class="sub">${RH[k-1].dias_quedan} días abiertos</div></div><div class="card"><div class="lab">Riesgo después</div><div class="num green">${(RH[k].riesgo*100).toFixed(1).replace(".",",")}%</div><div class="sub">${RH[k].dias_quedan} días abiertos</div></div></div>`:""}`;return}
@@ -185,9 +185,11 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{window.__D=D;
      <div class="card"><div class="lab">Corte top 10</div><div class="num">${T(d.corte)}</div><div class="sub">media ${T(d.media)}</div></div></div>
      ${d.pista?`<div class="card"><span class="tag ${d.pista=="Seco"?"ok":""}">${esc(d.pista)}</span> ${d.temp?esc(d.temp)+" °C":""}</div>`:""}
      <div class="card">${d.top.map(r=>`<div class="row ${r.piloto==D.yo?"me":""}">${P(r.pos)}<div class="n"><b>${esc(r.piloto)}</b><small>kart ${K(r.kart)}</small></div><div class="t">${T(r.tiempo)}</div></div>`).join("")}${(d.trabajadores||[]).filter(w=>!/ranking oficial/.test(w.motivo||"")).length?`<div class="sub" style="margin-top:6px;opacity:.75">Fuera del ranking oficial: ${d.trabajadores.filter(w=>!/ranking oficial/.test(w.motivo||"")).map(w=>`${esc(w.piloto)} ${T(w.tiempo)} (k${w.kart})`).join(" · ")}</div>`:""}</div>`};
-  $("#dias").innerHTML=`<h2>Top 10 de cada día</h2><div class="chips">${LD.map((d,i)=>`<button class="chip" data-i="${i}">${F(d.fecha)}${d.sin||((D.analisis||{}).lentos||[]).includes(d.fecha)?" 🌧️":""}</button>`).join("")}</div><div id="diaBox"></div>`;
-  document.querySelectorAll("#dias .chip").forEach(c=>c.onclick=()=>renderDia(+c.dataset.i));
-  renderDia(LD.length-1);{const c=document.querySelector("#dias .chip.on");c&&c.parentElement.scrollTo({left:c.offsetLeft})}
+  $("#dias").innerHTML=`<h2>Top 10 de cada día</h2><div class="chips">${LD.map((d,i)=>`<button class="chip" data-i="${i}" data-f="${d.fecha}">${F(d.fecha)}${d.sin||((D.analisis||{}).lentos||[]).includes(d.fecha)?" 🌧️":""}</button>`).join("")}</div><div id="diaBox"></div>`;
+  document.querySelectorAll("#dias .chips .chip").forEach(c=>c.onclick=()=>renderDia(+c.dataset.i));
+  {const ch=$("#dias .chips");if(ch&&!$("#diaNav")){ch.insertAdjacentHTML("afterend",`<div id="diaNav" style="display:flex;gap:8px;margin:-2px 0 10px"><button class="chip" data-n="-1">◀ Anterior</button><button class="chip" data-n="1">Siguiente ▶</button><button class="chip" data-n="99">Último día</button></div>`);
+    document.querySelectorAll("#diaNav .chip").forEach(b=>b.onclick=()=>{const cs=[...document.querySelectorAll("#dias .chips .chip")],i=cs.findIndex(c=>c.classList.contains("on")),n=+b.dataset.n,j=n==99?cs.length-1:Math.max(0,Math.min(cs.length-1,i+n));cs[j].click();cs[j].scrollIntoView({block:"nearest",inline:"center"})})}}
+  renderDia(LD.length-1);{const c=document.querySelector("#dias .chips .chip.on");c&&c.parentElement.scrollTo({left:c.offsetLeft})}
   // KARTS
   $("#karts").innerHTML=`<h2>Karts por mejor tiempo</h2><div class="card">${D.karts.map((k,i)=>`<div class="row">${P(i+1)}<div class="n"><b>Kart ${k.kart} ${k.kart==D.kart_recomendado?'<span class="tag ok">recomendado</span>':""}</b><small>${esc(k.piloto)} · ${k.veces} ${k.veces>1?"veces":"vez"} en top 10 · media ${T(k.media)}${k.desv!=null?" · ±"+k.desv.toFixed(2):""}</small></div><div class="t">${T(k.mejor)}</div></div>`).join("")}</div>
   <div class="sub" style="padding:0 6px">Incluye las vueltas de los trabajadores: sirven para saber qué kart corre más. El recomendado sale del análisis «¿El kart o el piloto?».</div>`;
@@ -613,10 +615,10 @@ function extra(D){
   getWx().then(w=>{if(!w)return;const W={};w.forEach(x=>W[x.fecha]=x);
     const ico=e=>e=="Mojada"?"🌧️":e=="Húmeda"?"💧":"☀️";
     // chips de Días
-    document.querySelectorAll("#dias .chip").forEach(c=>{const d=D.pordia[+c.dataset.i];if(d&&W[d.fecha]&&!c.dataset.wx){c.dataset.wx=1;c.textContent=F(d.fecha)+" "+ico(W[d.fecha].estado)}});
-    const showWx=()=>{const i=[...document.querySelectorAll("#dias .chip")].findIndex(c=>c.classList.contains("on"));const d=D.pordia[i];const x=d&&W[d.fecha];if(!x||!$("#diaBox")||$("#diaWx"))return;
+    document.querySelectorAll("#dias .chips .chip").forEach(c=>{const d=D.pordia.find(x=>x.fecha==c.dataset.f);if(d&&W[d.fecha]&&!c.dataset.wx){c.dataset.wx=1;c.textContent=F(d.fecha)+" "+ico(W[d.fecha].estado)}});
+    const showWx=()=>{const on=document.querySelector("#dias .chips .chip.on");const d=on&&D.pordia.find(x=>x.fecha==on.dataset.f);const x=d&&W[d.fecha];if(!x||!$("#diaBox")||$("#diaWx"))return;
       $("#diaBox").insertAdjacentHTML("afterbegin",`<div class="card" id="diaWx"><div style="display:flex;align-items:center;gap:12px"><div style="font-size:34px">${ico(x.estado)}</div><div><b>Pista ${x.estado.toLowerCase()}${x.frio?" y fría":""}</b><div class="sub">${x.tAb??"—"} °C de media en horario de apertura · lluvia ${x.lluviaAb} mm (antes de abrir ${x.lluviaPre} mm) · humedad ${x.rh??"—"}% · viento ${Math.round(x.viento)} km/h</div></div></div><div class="sub" style="margin-top:6px">Estimado con el tiempo que hizo en Salou ese día (Open-Meteo).</div></div>`)};
-    showWx();document.querySelectorAll("#dias .chip").forEach(c=>c.addEventListener("click",()=>setTimeout(showWx,0)));
+    showWx();document.querySelectorAll("#dias .chips .chip").forEach(c=>c.addEventListener("click",()=>setTimeout(showWx,0)));
     // análisis en Stats
     const rows=D.pordia.filter(d=>W[d.fecha]).map(d=>({d,x:W[d.fecha],med:(()=>{const t=d.top.map(r=>r.tiempo).sort((a,b)=>a-b);return t[Math.floor(t.length/2)]})()}));
     if(!rows.length)return;
@@ -652,10 +654,10 @@ function extra(D){
      if(pot)pot.insertAdjacentHTML("beforebegin",card);else $("#inicio").insertAdjacentHTML("beforeend",card);
      document.querySelectorAll("#inicio .row.tap[data-p]").forEach(r=>r.onclick=()=>pilotSheet(D,r.dataset.p))}
    // capturas por hora en Días
-   const showCap=()=>{const i=[...document.querySelectorAll("#dias .chip")].findIndex(c=>c.classList.contains("on"));const d=D.pordia[i];if(!d||!CP[d.fecha]||$("#capBox"))return;
+   const showCap=()=>{const on=document.querySelector("#dias .chips .chip.on");const d=on&&D.pordia.find(x=>x.fecha==on.dataset.f);if(!d||!CP[d.fecha]||$("#capBox"))return;
      const hs=Object.keys(CP[d.fecha]).sort();
      $("#diaBox").insertAdjacentHTML("afterbegin",`<div class="card" id="capBox"><div class="lab">Capturas del día (${hs.length})</div>${hs.map(hh=>{const t=CP[d.fecha][hh][0];return`<div class="row"><div class="n"><b>${hh}</b><small>líder del día: ${esc(t.piloto)}</small></div><div class="t">${T(t.tiempo)}</div></div>`}).join("")}<div class="sub" style="margin-top:6px">Cómo fue cambiando el mejor tiempo del día con cada captura.</div></div>`)};
-   showCap();document.querySelectorAll("#dias .chip").forEach(c=>c.addEventListener("click",()=>setTimeout(showCap,0)));
+   showCap();document.querySelectorAll("#dias .chips .chip").forEach(c=>c.addEventListener("click",()=>setTimeout(showCap,0)));
   }
   // Yo: vueltas en directo
   const LK="vueltasHoy";const load=()=>{try{return JSON.parse(localStorage.getItem(LK)||"[]")}catch(e){return[]}};const save=v=>{try{localStorage.setItem(LK,JSON.stringify(v))}catch(e){}};
