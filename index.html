@@ -346,6 +346,7 @@ function liveHTML(D){
     <div class="card" style="background:var(--card2)"><div class="lab">${yo&&yo.pos==1?"Margen sobre el 2º":"Te falta"}</div><div class="num">${yo&&yo.pos==1?T(C[1].tiempo-yo.tiempo):yo?T(yo.gap):"—"}</div><div class="sub">${yo&&yo.pos==1?esc(C[1].piloto):esc(C[0].piloto)}</div></div></div>
    <div class="sub" style="margin-top:10px">📸 Última captura: <b>${uc?F(uc.f)+" a las "+uc.h:"—"}</b> · web actualizada ${esc(D.actualizado)}</div>
    ${sg&&yo&&yo.pos==1?`<div class="sub">⚠️ Si <b>${esc(sg.piloto)}</b> baja de ${T(yo.tiempo)}, te quita el jamón. Lo que se estima que puede llegar a hacer: ${sg.ajuste?T(sg.ajuste.limite)+" (optimista "+T(sg.ajuste.optimista)+")":"—"}.</div>`:""}
+   ${consejoLive(D)}
    <div id="liveNew"></div></div>
   ${enDirecto?`<div class="card"><div class="lab">Top del concurso ahora</div>${top}</div>`:""}`}
 function liveTick(D){const fin=new Date(D.fin+"T"+(D.cierre||"20:00")+":00");
@@ -416,7 +417,7 @@ function simularJS(P,plan,vuelve,N=6000,seed=7){const R=mulberry(seed);let sp=nu
       for(const r of P.rivales){const pv=Math.min(.9,r.p_dia*d.afluencia*P.vuelve_mult[vuelve[r.piloto]]);if(R()<pv){const k=nv[r.piloto]++;best[r.piloto]=Math.min(best[r.piloto],best[r.piloto]-g(r.g_mu*.5**k,r.g_sd*.75**k)+off)}}
       if(R()<P.nuevo.p_dia*d.afluencia)nb=Math.min(nb,P.me_best+g(P.nuevo.mu,P.nuevo.sd)+off);
       for(const [f,k] of (plan.visitas||[]))if(f==d.fecha){me=Math.min(me,lap(P.yo,k,off+g(0,P.yo.dia_sd)));gasto+=k*P.precio}
-      const rc=plan.reaccion;if(rc&&rc[0]==d.fecha){const rm=Math.min(...Object.values(best),nb);if(rm<me){me=Math.min(me,lap(P.yo,rc[1],off+g(0,P.yo.dia_sd)));gasto+=rc[1]*P.precio}}}
+      const RC=plan.reaccion?(Array.isArray(plan.reaccion[0])?plan.reaccion:[plan.reaccion]):[];for(const rc of RC)if(rc[0]==d.fecha){const rm=Math.min(...Object.values(best),nb);if(rm<me){me=Math.min(me,lap(P.yo,rc[1],off+g(0,P.yo.dia_sd)));gasto+=rc[1]*P.precio}}}
     const vals=Object.values(best),bmin=vals.length?Math.min(...vals):99,rm=Math.min(bmin,nb);
     if(me<rm)gana++;else{const w=nb<=bmin?"un piloto nuevo":Object.keys(best).reduce((a,b)=>best[a]<best[b]?a:b);quien[w]=(quien[w]||0)+1}coste+=gasto}
   return{p_gana:gana/N,coste:coste/N,quien}}
@@ -429,6 +430,7 @@ function modeloHTML(D){const M=D.modelo;if(!M)return"";const P=M.params,pc=x=>(x
    <div class="sub" style="margin-top:6px">⭐ mejor relación probabilidad/€ · 🛡️ el más seguro</div>
    <div class="lab" style="margin-top:14px">¿Vuelve cada rival? (toca para cambiar)</div><div id="m2riv"></div>
    <div class="lab" style="margin-top:14px">Todos los planes</div><div id="m2tab"></div>
+   ${M.backtest?`<div class="lab" style="margin-top:14px">Prueba del modelo (con lo que se sabía el 13/12)</div><div class="sub">Preveía un riesgo del ${pc(M.backtest.riesgo_previsto)} hasta el 23/12 y nadie te pasó ✅. Esperaba ${P.calibracion.esperadas.toString().replace(".",",")} visitas de tus rivales habituales y hubo ${P.calibracion.reales}: vienen menos de lo previsto, así que su frecuencia se ha corregido ×${P.calibracion.factor.toString().replace(".",",")}. En cambio salieron ${M.backtest.nuevos_reales.length} pilotos rápidos nuevos (${M.backtest.nuevos_reales.map(esc).join(", ")}) cuando esperaba ${M.backtest.nuevos_esperados.toString().replace(".",",")}.</div>`:""}
    <div class="sub" style="margin-top:8px">Cuenta: lo que mejora cada rival por visita (cada vez la mitad), cada cuánto viene, si dice que vuelve, el tiempo de cada día (lluvia y viento), que el último día va más gente, que aparezca alguien rápido nuevo (en el ${Math.round(P.nuevo.p_dia*100)}% de los días normales salió alguien a menos de 0,4 s de ti, como ${P.nuevo.ejemplos.map(esc).join(", ")}, aunque casi nunca te bate) y tus vueltas reales para tus tandas. Orientativo.</div></div>`}
 function modeloInit(D){const M=D.modelo;if(!M||!$("#mod2"))return;const P=M.params;let st={};try{st=JSON.parse(localStorage.getItem("vuelve")||"{}")}catch(e){}
   const V={};P.rivales.forEach(r=>V[r.piloto]=st[r.piloto]||r.vuelve);const L={si:"✅ sí",quiza:"🤔 quizá",no:"❌ no"},ORD=["si","quiza","no"];
@@ -441,6 +443,15 @@ function modeloInit(D){const M=D.modelo;if(!M||!$("#mod2"))return;const P=M.para
     document.querySelectorAll(".m2r").forEach(e=>e.onclick=()=>{const k=e.dataset.p;V[k]=ORD[(ORD.indexOf(V[k])+1)%3];try{st[k]=V[k];localStorage.setItem("vuelve",JSON.stringify(st))}catch(_){};run()});
     $("#m2tab").innerHTML=M.planes.map(p=>{const s=simularJS(P,p,V,3000,5);return`<div class="row"><div class="n"><b>${esc(p.nombre)}</b><small>≈ ${Math.round(s.coste)} € de media</small></div><div class="t">${pc(s.p_gana)}<small>ganas</small></div></div>`}).join("")};
   $("#m2plan").onchange=run;setTimeout(run,50)}
+
+function consejoLive(D){const M=D.modelo;if(!M)return"";const hoy=new Date().toISOString().slice(0,10);
+  const P={...M.params,dias:M.params.dias.filter(d=>d.fecha>=hoy)};if(!P.dias.length)return"";
+  const C=D.clasificacion,yo=C.find(c=>c.yo),V={};P.rivales.forEach(r=>V[r.piloto]=r.vuelve);let st={};try{st=JSON.parse(localStorage.getItem("vuelve")||"{}")}catch(e){};Object.assign(V,st);
+  const pc=x=>(x*100).toFixed(0)+"%";
+  if(yo&&yo.pos==1){const a=simularJS(P,{visitas:[]},V,3000,21),b=simularJS(P,{visitas:[[P.dias[0].fecha,2]]},V,3000,22);
+    return`<div class="tip" style="margin-top:10px"><span>🧮</span><div><b>Vas ganando.</b> Si no haces nada, ganas el ${pc(a.p_gana)}. ${P.dias[0].fecha==hoy?`Con 2 tandas hoy: ${pc(b.p_gana)}.`:""}</div></div>`}
+  const tgt=C[0];const opts=[2,3,4].map(k=>({k,p:simularJS({...P,me_best:yo?yo.tiempo:99},{visitas:[[P.dias[0].fecha,k]]},V,3000,23+k).p_gana}));
+  return`<div class="tip" style="margin-top:10px;border-color:var(--red)"><span>🚨</span><div><b>Te ha pasado ${esc(tgt.piloto)} (${T(tgt.tiempo)}).</b> Tienes que bajar ${T((yo?yo.tiempo:0)-tgt.tiempo)} s. ${opts.map(o=>`${o.k} tandas: ${pc(o.p)}`).join(" · ")}</div></div>`}
 function extra(D){
   window.__D=D;
   $("#karts").insertAdjacentHTML("afterbegin",`<button class="btn" id="shareK">📤 Compartir karts</button>`);

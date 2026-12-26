@@ -57,10 +57,17 @@ PLANES = [
     {"id": "27", "nombre": "27 · 2 tandas", "visitas": [["2026-12-27", 2]]},
     {"id": "28", "nombre": "28 · 2 tandas", "visitas": [["2026-12-28", 2]]},
     {"id": "30r", "nombre": "30 solo si me pasan · 3 tandas", "visitas": [], "reaccion": ["2026-12-30", 3]},
+    {"id": "29r_30r", "nombre": "29 o 30 si me pasan · 3 tandas", "visitas": [], "reaccion": [["2026-12-29", 3], ["2026-12-30", 3]]},
     {"id": "27_30r", "nombre": "27 · 2 tandas + 30 si me pasan", "visitas": [["2026-12-27", 2]], "reaccion": ["2026-12-30", 3]},
+    {"id": "28_29r_30r", "nombre": "28 · 2 tandas + 29 o 30 si me pasan", "visitas": [["2026-12-28", 2]], "reaccion": [["2026-12-29", 3], ["2026-12-30", 3]]},
     {"id": "27x3_30r", "nombre": "27 · 3 tandas + 30 si me pasan", "visitas": [["2026-12-27", 3]], "reaccion": ["2026-12-30", 3]},
     {"id": "27_28_30r", "nombre": "27 y 28 · 2 tandas + 30 si me pasan", "visitas": [["2026-12-27", 2], ["2026-12-28", 2]], "reaccion": ["2026-12-30", 3]},
 ]
+
+def _reacciones(plan):
+    rc = plan.get("reaccion")
+    if not rc: return []
+    return rc if isinstance(rc[0], list) else [rc]
 
 def _lap_best(rng, yo, tandas, off):
     b = 99.0
@@ -94,11 +101,11 @@ def simular(P, plan, vuelve=None, N=20000, seed=7):
             for f, k in plan.get("visitas", []):
                 if f == d["fecha"]:
                     me = min(me, _lap_best(rng, P["yo"], k, off + rng.gauss(0, P["yo"]["dia_sd"]))); gasto += k * P["precio"]
-            rc = plan.get("reaccion")
-            if rc and rc[0] == d["fecha"]:
-                rival_min = min(min(best.values(), default=99.0), nuevo_best)
-                if rival_min < me:
-                    me = min(me, _lap_best(rng, P["yo"], rc[1], off + rng.gauss(0, P["yo"]["dia_sd"]))); gasto += rc[1] * P["precio"]
+            for rc in _reacciones(plan):
+                if rc[0] == d["fecha"]:
+                    rival_min = min(min(best.values(), default=99.0), nuevo_best)
+                    if rival_min < me:
+                        me = min(me, _lap_best(rng, P["yo"], rc[1], off + rng.gauss(0, P["yo"]["dia_sd"]))); gasto += rc[1] * P["precio"]
         rival_min = min(min(best.values(), default=99.0), nuevo_best)
         if me < rival_min: gana += 1
         else:
@@ -133,3 +140,14 @@ def resultados(P):
     out["recomendado"] = max(out["planes"], key=lambda p: p["valor"])["id"]
     out["valor_premio"] = VALOR_PREMIO
     return out
+
+
+def backtest(P_hist, ocurrido):
+    """Prueba del modelo con los datos que había en una fecha pasada: compara lo que preveía con lo que pasó."""
+    r = simular(P_hist, PLANES[0], N=12000, seed=3)
+    # visitas esperadas de cada rival en esos días
+    esp = {}
+    for x in P_hist["rivales"]:
+        esp[x["piloto"]] = round(sum(min(0.9, x["p_dia"] * d["afluencia"] * P_hist["vuelve_mult"][x["vuelve"]]) * d["seco"] for d in P_hist["dias"]), 2)
+    nuevos = round(sum(P_hist["nuevo"]["p_dia"] * d["afluencia"] * d["seco"] for d in P_hist["dias"]), 2)
+    return {"riesgo_previsto": round(1 - r["p_gana"], 4), "visitas_esperadas": esp, "nuevos_esperados": nuevos, **ocurrido}

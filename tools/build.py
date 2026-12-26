@@ -201,6 +201,29 @@ _P = modelo.params(clasif, V, OFICIAL_EXTRA, set(D["analisis"]["lentos"]), _rest
                    D.get("info_rivales") or {}, D["analisis"].get("plan"), _mi, _hoy.isoformat(),
                    D.get("historico") or [], D["analisis"].get("seguimiento") or [])
 D["modelo"] = {"params": _P, "planes_def": modelo.PLANES, **modelo.resultados(_P)}
+# prueba del modelo: con lo que sabíamos al cierre del 13/12, ¿qué preveía para del 17 al 23? ¿y qué pasó?
+_V13 = [r for r in V if r["captura"] <= "2026-12-13"]
+_b13 = {}
+for r in _V13:
+    if r["piloto"] not in _b13 or r["tiempo"] < _b13[r["piloto"]]["tiempo"]: _b13[r["piloto"]] = r
+_cl13 = [{"piloto": r["piloto"], "tiempo": r["tiempo"], "yo": r["piloto"] == ME} for r in sorted(_b13.values(), key=lambda r: r["tiempo"])]
+_sg13 = seguimiento(_V13, [c for c in CAP if c["fecha"] <= "2026-12-13"], ME, _mi)
+_tp13 = {"2026-12-17": {"lluvia": 100}, "2026-12-18": {"lluvia": 100}, "2026-12-19": {"lluvia": 90}, "2026-12-20": {"lluvia": 50, "rachas": 50}}
+_P13 = modelo.params(_cl13, _V13, [], set(x for x in D["analisis"]["lentos"] if x <= "2026-12-13"),
+                     ["2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"], "2026-12-27",
+                     _tp13, {k: v for k, v in (D.get("info_rivales") or {}).items() if k == "pau senna"}, D["analisis"].get("plan"), _mi, "2026-12-14",
+                     D.get("historico") or [], _sg13)
+_vis = {x["piloto"]: len({r["captura"] for r in V if r["piloto"] == x["piloto"] and "2026-12-17" <= r["captura"] <= "2026-12-23"})
+        + sum(1 for e in OFICIAL_EXTRA if e["piloto"] == x["piloto"]) for x in _P13["rivales"]}
+_nuevos = [r["piloto"] for r in V if "2026-12-17" <= r["captura"] <= "2026-12-23" and 0 < r["tiempo"] - _mi < 0.4 and r["piloto"] not in _b13]
+D["modelo"]["backtest"] = modelo.backtest(_P13, {"desde": "2026-12-13", "hasta": "2026-12-23", "te_pasaron": any(c["tiempo"] < _mi for c in clasif if not c["yo"]),
+                                               "visitas_reales": _vis, "nuevos_reales": sorted(set(_nuevos))})
+# calibración: si en la prueba los rivales vinieron menos (o más) de lo previsto, se corrige su frecuencia de visitas
+_bt = D["modelo"]["backtest"]; _er = sum(_bt["visitas_esperadas"].values()); _rr = sum(_bt["visitas_reales"].values())
+_f = round((_rr + 2) / (_er + 2), 2)
+for _r in _P["rivales"]: _r["p_dia"] = round(_r["p_dia"] * _f, 3)
+_P["calibracion"] = {"factor": _f, "esperadas": round(_er, 1), "reales": _rr}
+D["modelo"] = {"params": _P, "planes_def": modelo.PLANES, **modelo.resultados(_P), "backtest": _bt}
 # objetivo vigente: el tiempo para estar a salvo (sustituye al 48.900 de principios de mes)
 _sv = next((o["tiempo"] for o in ((D["analisis"].get("plan") or {}).get("objetivos") or []) if "salvo" in o["nombre"]), None)
 if _sv: D["objetivo"] = _sv
