@@ -194,6 +194,13 @@ D["resumen"] = {
     "podio": [{"pos": c["pos"], "piloto": c["piloto"], "tiempo": c["tiempo"], "kart": c["kart"]} for c in clasif[:5]],
     "vs_2025": round(_yo["tiempo"] - D["record_2025"], 3) if _yo and D.get("record_2025") else None,
 }
+# modelo v2: riesgo por rival + simulación de los días que quedan
+import modelo
+_rest = [f"2026-12-{x:02d}" for x in ABIERTOS if dt.date(2026, 12, x) >= _hoy and dt.date(2026, 12, x) <= FIN and f"2026-12-{x:02d}" not in (D.get("sin_tiempos") or {})]
+_P = modelo.params(clasif, V, OFICIAL_EXTRA, set(D["analisis"]["lentos"]), _rest, FIN.isoformat(), D.get("tiempo_previsto") or {},
+                   D.get("info_rivales") or {}, D["analisis"].get("plan"), _mi, _hoy.isoformat(),
+                   D.get("historico") or [], D["analisis"].get("seguimiento") or [])
+D["modelo"] = {"params": _P, "planes_def": modelo.PLANES, **modelo.resultados(_P)}
 # objetivo vigente: el tiempo para estar a salvo (sustituye al 48.900 de principios de mes)
 _sv = next((o["tiempo"] for o in ((D["analisis"].get("plan") or {}).get("objetivos") or []) if "salvo" in o["nombre"]), None)
 if _sv: D["objetivo"] = _sv

@@ -1,5 +1,5 @@
 {
- "actualizado": "23/12/2026 23:58",
+ "actualizado": "26/12/2026 03:15",
  "fin": "2026-12-30",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
@@ -6450,13 +6450,19 @@
     3,
     4
    ],
-   "nota": "3 visitas de 3–4 tandas; según el karting quiere volver a bajar el tiempo"
+   "nota": "3 visitas de 3–4 tandas; según el karting quiere volver a bajar el tiempo",
+   "ganas": 1.3,
+   "ajuste_visita": 0.063,
+   "vuelve": "si"
   },
   "CALDEEHRT": {
-   "nota": "Dijo el 23/12 que posiblemente no pueda correr más; Álvaro cree que 48.575 es su tope (no conseguía mejorar)"
+   "nota": "Dijo el 23/12 que posiblemente no pueda correr más; Álvaro cree que 48.575 es su tope (no conseguía mejorar)",
+   "vuelve": "quiza",
+   "tope": true
   },
   "JEREMY": {
-   "nota": "Dijo el 23/12 que posiblemente no pueda correr más"
+   "nota": "Dijo el 23/12 que posiblemente no pueda correr más",
+   "vuelve": "quiza"
   }
  },
  "sin_tiempos": {
@@ -6479,5 +6485,489 @@
    "antes": 49.253,
    "hasta": "2026-12-20"
   }
- ]
+ ],
+ "tiempo_previsto": {
+  "2026-12-26": {
+   "lluvia": 0,
+   "rachas": 23
+  },
+  "2026-12-27": {
+   "lluvia": 10,
+   "rachas": 50
+  },
+  "2026-12-28": {
+   "lluvia": 10,
+   "rachas": 27
+  },
+  "2026-12-29": {
+   "lluvia": 5,
+   "rachas": 21
+  },
+  "2026-12-30": {
+   "lluvia": 10,
+   "rachas": 37
+  },
+  "_fuente": "previsión del 26/12 03:15"
+ },
+ "mis_planes": {
+  "libres": [
+   "2026-12-27",
+   "2026-12-28"
+  ],
+  "tarde": [
+   "2026-12-29",
+   "2026-12-30"
+  ],
+  "nota": "29 y 30 trabaja de 8:00 a 16:30"
+ },
+ "modelo": {
+  "params": {
+   "rivales": [
+    {
+     "piloto": "pau senna",
+     "mejor": 48.404,
+     "gap": 0.18,
+     "visitas": 3,
+     "p_dia": 0.289,
+     "g_mu": 0.063,
+     "g_sd": 0.06,
+     "vuelve": "si",
+     "nota": "3 visitas de 3–4 tandas; según el karting quiere volver a bajar el tiempo"
+    },
+    {
+     "piloto": "JEREMY",
+     "mejor": 48.418,
+     "gap": 0.194,
+     "visitas": 1,
+     "p_dia": 0.333,
+     "g_mu": 0.06,
+     "g_sd": 0.07,
+     "vuelve": "quiza",
+     "nota": "Dijo el 23/12 que posiblemente no pueda correr más"
+    },
+    {
+     "piloto": "Muñoz",
+     "mejor": 48.529,
+     "gap": 0.305,
+     "visitas": 1,
+     "p_dia": 0.133,
+     "g_mu": 0.116,
+     "g_sd": 0.12,
+     "vuelve": "si",
+     "nota": null
+    },
+    {
+     "piloto": "CALDEEHRT",
+     "mejor": 48.575,
+     "gap": 0.351,
+     "visitas": 1,
+     "p_dia": 0.333,
+     "g_mu": 0.02,
+     "g_sd": 0.07,
+     "vuelve": "quiza",
+     "nota": "Dijo el 23/12 que posiblemente no pueda correr más; Álvaro cree que 48.575 es su tope (no conseguía mejorar)"
+    },
+    {
+     "piloto": "Tonite",
+     "mejor": 48.659,
+     "gap": 0.435,
+     "visitas": 2,
+     "p_dia": 0.214,
+     "g_mu": 0.145,
+     "g_sd": 0.12,
+     "vuelve": "si",
+     "nota": null
+    },
+    {
+     "piloto": "velasco",
+     "mejor": 48.895,
+     "gap": 0.671,
+     "visitas": 1,
+     "p_dia": 0.133,
+     "g_mu": 0.197,
+     "g_sd": 0.12,
+     "vuelve": "si",
+     "nota": null
+    },
+    {
+     "piloto": "Trujilleitor",
+     "mejor": 48.979,
+     "gap": 0.755,
+     "visitas": 4,
+     "p_dia": 0.278,
+     "g_mu": 0.215,
+     "g_sd": 0.12,
+     "vuelve": "si",
+     "nota": null
+    },
+    {
+     "piloto": "El nano",
+     "mejor": 49.039,
+     "gap": 0.815,
+     "visitas": 2,
+     "p_dia": 0.167,
+     "g_mu": 0.229,
+     "g_sd": 0.12,
+     "vuelve": "si",
+     "nota": null
+    }
+   ],
+   "dias": [
+    {
+     "fecha": "2026-12-26",
+     "seco": 1.0,
+     "viento": 0.0,
+     "afluencia": 1.2
+    },
+    {
+     "fecha": "2026-12-27",
+     "seco": 0.9,
+     "viento": 0.08,
+     "afluencia": 1.2
+    },
+    {
+     "fecha": "2026-12-28",
+     "seco": 0.9,
+     "viento": 0.0,
+     "afluencia": 1.0
+    },
+    {
+     "fecha": "2026-12-29",
+     "seco": 0.95,
+     "viento": 0.0,
+     "afluencia": 1.0
+    },
+    {
+     "fecha": "2026-12-30",
+     "seco": 0.9,
+     "viento": 0.0,
+     "afluencia": 1.6
+    }
+   ],
+   "yo": {
+    "ritmo": 48.396,
+    "desv": 0.152,
+    "p_limpia": 0.75,
+    "vpt": 8,
+    "dia_sd": 0.08
+   },
+   "me_best": 48.224,
+   "nuevo": {
+    "p_dia": 0.429,
+    "mu": 0.28,
+    "sd": 0.12,
+    "ejemplos": [
+     "Muñoz",
+     "JEREMY",
+     "CALDEEHRT"
+    ]
+   },
+   "vuelve_mult": {
+    "si": 1.0,
+    "quiza": 0.45,
+    "no": 0.08
+   },
+   "precio": 18
+  },
+  "planes_def": [
+   {
+    "id": "nada",
+    "nombre": "No volver a ir",
+    "visitas": []
+   },
+   {
+    "id": "27",
+    "nombre": "27 · 2 tandas",
+    "visitas": [
+     [
+      "2026-12-27",
+      2
+     ]
+    ]
+   },
+   {
+    "id": "28",
+    "nombre": "28 · 2 tandas",
+    "visitas": [
+     [
+      "2026-12-28",
+      2
+     ]
+    ]
+   },
+   {
+    "id": "30r",
+    "nombre": "30 solo si me pasan · 3 tandas",
+    "visitas": [],
+    "reaccion": [
+     "2026-12-30",
+     3
+    ]
+   },
+   {
+    "id": "27_30r",
+    "nombre": "27 · 2 tandas + 30 si me pasan",
+    "visitas": [
+     [
+      "2026-12-27",
+      2
+     ]
+    ],
+    "reaccion": [
+     "2026-12-30",
+     3
+    ]
+   },
+   {
+    "id": "27x3_30r",
+    "nombre": "27 · 3 tandas + 30 si me pasan",
+    "visitas": [
+     [
+      "2026-12-27",
+      3
+     ]
+    ],
+    "reaccion": [
+     "2026-12-30",
+     3
+    ]
+   },
+   {
+    "id": "27_28_30r",
+    "nombre": "27 y 28 · 2 tandas + 30 si me pasan",
+    "visitas": [
+     [
+      "2026-12-27",
+      2
+     ],
+     [
+      "2026-12-28",
+      2
+     ]
+    ],
+    "reaccion": [
+     "2026-12-30",
+     3
+    ]
+   }
+  ],
+  "planes": [
+   {
+    "id": "nada",
+    "nombre": "No volver a ir",
+    "visitas": [],
+    "p_gana": 0.8364,
+    "pierde_por": {
+     "pau senna": 0.0562,
+     "Muñoz": 0.0415,
+     "JEREMY": 0.0232,
+     "Tonite": 0.0225,
+     "un piloto nuevo": 0.0174,
+     "Trujilleitor": 0.0017,
+     "velasco": 0.0008,
+     "El nano": 0.0003
+    },
+    "coste_medio": 0.0,
+    "mi_mediana": 48.224,
+    "valor": 167.3
+   },
+   {
+    "id": "27",
+    "nombre": "27 · 2 tandas",
+    "visitas": [
+     [
+      "2026-12-27",
+      2
+     ]
+    ],
+    "p_gana": 0.8834,
+    "pierde_por": {
+     "pau senna": 0.0375,
+     "Muñoz": 0.0328,
+     "Tonite": 0.0169,
+     "JEREMY": 0.0151,
+     "un piloto nuevo": 0.0128,
+     "Trujilleitor": 0.0008,
+     "velasco": 0.0004,
+     "El nano": 0.0002
+    },
+    "coste_medio": 32.3,
+    "mi_mediana": 48.224,
+    "valor": 144.4
+   },
+   {
+    "id": "28",
+    "nombre": "28 · 2 tandas",
+    "visitas": [
+     [
+      "2026-12-28",
+      2
+     ]
+    ],
+    "p_gana": 0.9188,
+    "pierde_por": {
+     "pau senna": 0.0253,
+     "Muñoz": 0.0243,
+     "Tonite": 0.0123,
+     "JEREMY": 0.0107,
+     "un piloto nuevo": 0.0075,
+     "Trujilleitor": 0.0006,
+     "velasco": 0.0004,
+     "El nano": 0.0002
+    },
+    "coste_medio": 32.4,
+    "mi_mediana": 48.17,
+    "valor": 151.4
+   },
+   {
+    "id": "30r",
+    "nombre": "30 solo si me pasan · 3 tandas",
+    "visitas": [],
+    "reaccion": [
+     "2026-12-30",
+     3
+    ],
+    "p_gana": 0.9296,
+    "pierde_por": {
+     "Muñoz": 0.0215,
+     "pau senna": 0.0215,
+     "Tonite": 0.0113,
+     "JEREMY": 0.0088,
+     "un piloto nuevo": 0.0062,
+     "velasco": 0.0007,
+     "Trujilleitor": 0.0005
+    },
+    "coste_medio": 8.8,
+    "mi_mediana": 48.224,
+    "valor": 177.1
+   },
+   {
+    "id": "27_30r",
+    "nombre": "27 · 2 tandas + 30 si me pasan",
+    "visitas": [
+     [
+      "2026-12-27",
+      2
+     ]
+    ],
+    "reaccion": [
+     "2026-12-30",
+     3
+    ],
+    "p_gana": 0.9544,
+    "pierde_por": {
+     "Muñoz": 0.0165,
+     "pau senna": 0.0107,
+     "Tonite": 0.0079,
+     "JEREMY": 0.0056,
+     "un piloto nuevo": 0.0043,
+     "Trujilleitor": 0.0003,
+     "velasco": 0.0003
+    },
+    "coste_medio": 38.5,
+    "mi_mediana": 48.224,
+    "valor": 152.4
+   },
+   {
+    "id": "27x3_30r",
+    "nombre": "27 · 3 tandas + 30 si me pasan",
+    "visitas": [
+     [
+      "2026-12-27",
+      3
+     ]
+    ],
+    "reaccion": [
+     "2026-12-30",
+     3
+    ],
+    "p_gana": 0.9561,
+    "pierde_por": {
+     "pau senna": 0.0152,
+     "Muñoz": 0.0128,
+     "Tonite": 0.0071,
+     "JEREMY": 0.0047,
+     "un piloto nuevo": 0.0037,
+     "Trujilleitor": 0.0003,
+     "velasco": 0.0002
+    },
+    "coste_medio": 54.3,
+    "mi_mediana": 48.198,
+    "valor": 136.9
+   },
+   {
+    "id": "27_28_30r",
+    "nombre": "27 y 28 · 2 tandas + 30 si me pasan",
+    "visitas": [
+     [
+      "2026-12-27",
+      2
+     ],
+     [
+      "2026-12-28",
+      2
+     ]
+    ],
+    "reaccion": [
+     "2026-12-30",
+     3
+    ],
+    "p_gana": 0.9752,
+    "pierde_por": {
+     "Muñoz": 0.0089,
+     "pau senna": 0.0056,
+     "Tonite": 0.0052,
+     "un piloto nuevo": 0.0024,
+     "JEREMY": 0.0024,
+     "velasco": 0.0002,
+     "Trujilleitor": 0.0001
+    },
+    "coste_medio": 67.4,
+    "mi_mediana": 48.127,
+    "valor": 127.6
+   }
+  ],
+  "riesgo": 0.1636,
+  "por_rival": [
+   {
+    "piloto": "pau senna",
+    "riesgo": 0.0631
+   },
+   {
+    "piloto": "Muñoz",
+    "riesgo": 0.0494
+   },
+   {
+    "piloto": "Tonite",
+    "riesgo": 0.0276
+   },
+   {
+    "piloto": "JEREMY",
+    "riesgo": 0.0258
+   },
+   {
+    "piloto": "un piloto nuevo",
+    "riesgo": 0.017
+   },
+   {
+    "piloto": "Trujilleitor",
+    "riesgo": 0.0019
+   },
+   {
+    "piloto": "velasco",
+    "riesgo": 0.0009
+   },
+   {
+    "piloto": "El nano",
+    "riesgo": 0.0002
+   },
+   {
+    "piloto": "CALDEEHRT",
+    "riesgo": 0.0
+   }
+  ],
+  "mas_seguro": "27_28_30r",
+  "recomendado": "30r",
+  "valor_premio": 200
+ }
 }

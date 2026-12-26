@@ -202,6 +202,7 @@ fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{window.__D=D;
   extra(D);
   reorganizar(D);
   ordenFinal(D);
+  modeloInit(D);
   blocks();
 }).catch(e=>{console.error(e);$("main").innerHTML=`<div class="card empty">No se pudieron cargar los datos.</div>`});
 
@@ -246,7 +247,8 @@ function ordenFinal(D){
      const h=[...$("#clas").querySelectorAll("h2")].find(x=>x.textContent.trim()=="Ranking semanal");
      const html=`<h2>Ranking oficial del karting (${F(o.ini)}–${F(o.fin)})</h2><div class="card">${oficialHTML(o)}</div>`;
      h?h.insertAdjacentHTML("beforebegin",html):$("#clas").insertAdjacentHTML("beforeend",html)})}
-  ordenar("#inicio",["¿Me quitan el jamón?","Amenaza principal","Top 5 y premios","Avisos"]);
+  {const h=[...$("#inicio").querySelectorAll("h2")].find(x=>x.textContent.trim()=="¿Me quitan el jamón?");if(h&&D.modelo){h.insertAdjacentHTML("beforebegin",modeloHTML(D));h.textContent="¿Me quitan el jamón? (cálculo simple)"}}
+  ordenar("#inicio",["Probabilidad de ganar el jamón","Amenaza principal","Top 5 y premios","¿Me quitan el jamón? (cálculo simple)","Avisos"]);
   moveSec("#rivales","Referencia del circuito","#stats");
   ordenar("#rivales",["Seguimiento de rivales","Rivales en forma","Duelo","Potencial de los rivales"],["Fastest lap noviembre (oficial)"]);
   ordenar("#stats",["El concurso en números","Historial del récord","Evolución del podio","Diferencia con el líder","¿Cómo de apretado está el top 10?","¿Quién repite?","¿Cómo de rápido es tu tiempo?","¿Qué tiempo hace falta para cada puesto?","Karts","¿El kart o el piloto?","Karts día a día","Reparto de karts","2025 vs 2026","Récords de siempre del circuito","Referencia del circuito"],["Por día de la semana","Distancia entre puestos"]);
@@ -403,6 +405,42 @@ function projHTML(sg,D){const P_=sg.proyeccion;if(!P_)return"";const mi=D.mis.me
    <div class="sub">Lleva unas ${P_.tandas_hechas[0]}–${P_.tandas_hechas[1]} tandas (≈${P_.tandas_hechas[0]*18}–${P_.tandas_hechas[1]*18} €). A su ritmo de visitas, le quedan unas ${String(P_.visitas_esperadas).replace(".",",")} hasta el ${F(D.fin)}.</div>
    ${P_.filas.map(f=>`<div class="row"><div class="n"><b>+${f.visitas} visita${f.visitas>1?"s":""}</b><small>${f.tandas} tandas más</small></div><div class="t"><span class="${f.realista<mi?"red":""}">${T(f.realista)}</span> · <span class="${f.optimista<mi?"red":"green"}">${T(f.optimista)}</span><small>realista · optimista</small></div></div>`).join("")}
    <div class="sub" style="margin-top:6px">${P_.tandas_para_pasarte?`Solo en el caso optimista te pasaría, tras unas <b>${P_.tandas_para_pasarte} tandas</b> (${P_.visitas_para_pasarte} visitas). En el realista se queda en ${T(P_.filas[2].realista)}: no te alcanza.`:"Ni en el caso optimista te alcanza."} Aviso si en una captura baja de 48.300.</div>`}
+
+/* ---------- MODELO v2: simulación por rival (misma lógica que tools/modelo.py) ---------- */
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function simularJS(P,plan,vuelve,N=6000,seed=7){const R=mulberry(seed);let sp=null;const g=(m,s)=>{let u=0,v=0;while(!u)u=R();v=R();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+  const lap=(yo,k,off)=>{let b=99;for(let i=0;i<k*yo.vpt;i++)if(R()<yo.p_limpia)b=Math.min(b,g(yo.ritmo,yo.desv)+off);return b};
+  let gana=0,coste=0;const quien={};
+  for(let n=0;n<N;n++){const best={},nv={};P.rivales.forEach(r=>{best[r.piloto]=r.mejor;nv[r.piloto]=0});let nb=99,me=P.me_best,gasto=0;
+    for(const d of P.dias){if(R()>=d.seco)continue;const off=d.viento;
+      for(const r of P.rivales){const pv=Math.min(.9,r.p_dia*d.afluencia*P.vuelve_mult[vuelve[r.piloto]]);if(R()<pv){const k=nv[r.piloto]++;best[r.piloto]=Math.min(best[r.piloto],best[r.piloto]-g(r.g_mu*.5**k,r.g_sd*.75**k)+off)}}
+      if(R()<P.nuevo.p_dia*d.afluencia)nb=Math.min(nb,P.me_best+g(P.nuevo.mu,P.nuevo.sd)+off);
+      for(const [f,k] of (plan.visitas||[]))if(f==d.fecha){me=Math.min(me,lap(P.yo,k,off+g(0,P.yo.dia_sd)));gasto+=k*P.precio}
+      const rc=plan.reaccion;if(rc&&rc[0]==d.fecha){const rm=Math.min(...Object.values(best),nb);if(rm<me){me=Math.min(me,lap(P.yo,rc[1],off+g(0,P.yo.dia_sd)));gasto+=rc[1]*P.precio}}}
+    const vals=Object.values(best),bmin=vals.length?Math.min(...vals):99,rm=Math.min(bmin,nb);
+    if(me<rm)gana++;else{const w=nb<=bmin?"un piloto nuevo":Object.keys(best).reduce((a,b)=>best[a]<best[b]?a:b);quien[w]=(quien[w]||0)+1}coste+=gasto}
+  return{p_gana:gana/N,coste:coste/N,quien}}
+function modeloHTML(D){const M=D.modelo;if(!M)return"";const P=M.params,pc=x=>(x*100).toFixed(1).replace(".",",")+"%";
+  return`<h2>Probabilidad de ganar el jamón</h2><div class="card" id="mod2">
+   <div class="lab">Con el plan elegido · simulación de los ${P.dias.length} días que quedan</div><div class="big green" id="m2p">—</div>
+   <div class="sub" id="m2s"></div>
+   <div class="lab" style="margin-top:12px">Tu plan</div>
+   <select id="m2plan" style="width:100%;margin-top:6px;padding:10px;border-radius:12px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font-size:15px">${M.planes.map(p=>`<option value="${p.id}" ${p.id==M.recomendado?"selected":""}>${esc(p.nombre)}${p.id==M.recomendado?" ⭐":""}${p.id==M.mas_seguro?" 🛡️":""}</option>`).join("")}</select>
+   <div class="sub" style="margin-top:6px">⭐ mejor relación probabilidad/€ · 🛡️ el más seguro</div>
+   <div class="lab" style="margin-top:14px">¿Vuelve cada rival? (toca para cambiar)</div><div id="m2riv"></div>
+   <div class="lab" style="margin-top:14px">Todos los planes</div><div id="m2tab"></div>
+   <div class="sub" style="margin-top:8px">Cuenta: lo que mejora cada rival por visita (cada vez la mitad), cada cuánto viene, si dice que vuelve, el tiempo de cada día (lluvia y viento), que el último día va más gente, que aparezca alguien rápido nuevo (en el ${Math.round(P.nuevo.p_dia*100)}% de los días normales salió alguien a menos de 0,4 s de ti, como ${P.nuevo.ejemplos.map(esc).join(", ")}, aunque casi nunca te bate) y tus vueltas reales para tus tandas. Orientativo.</div></div>`}
+function modeloInit(D){const M=D.modelo;if(!M||!$("#mod2"))return;const P=M.params;let st={};try{st=JSON.parse(localStorage.getItem("vuelve")||"{}")}catch(e){}
+  const V={};P.rivales.forEach(r=>V[r.piloto]=st[r.piloto]||r.vuelve);const L={si:"✅ sí",quiza:"🤔 quizá",no:"❌ no"},ORD=["si","quiza","no"];
+  const pc=x=>(x*100).toFixed(1).replace(".",",")+"%";
+  const run=()=>{const plan=M.planes.find(p=>p.id==$("#m2plan").value);const r=simularJS(P,plan,V);const r0=simularJS(P,M.planes[0],V,6000,11);
+    $("#m2p").textContent=pc(r.p_gana);
+    const q=Object.entries(r.quien).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>`${esc(k)} ${pc(v/6000)}`).join(" · ");
+    $("#m2s").innerHTML=`Si no vuelves a ir: ${pc(r0.p_gana)} (riesgo ${pc(1-r0.p_gana)}) · gasto medio del plan ≈ ${Math.round(r.coste)} €${q?`<br>Quién te lo quitaría: ${q}`:""}`;
+    $("#m2riv").innerHTML=P.rivales.map(x=>{const solo=simularJS({...P,rivales:[x],nuevo:{...P.nuevo,p_dia:0}},M.planes[0],V,3000,13);return`<div class="row tap m2r" data-p="${esc(x.piloto)}"><div class="n"><b>${esc(x.piloto)} · ${L[V[x.piloto]]}</b><small>${T(x.mejor)} (+${x.gap.toFixed(3)}) · viene ${Math.round(x.p_dia*100)}% de los días · mejora ~${x.g_mu.toFixed(2)} s/visita${x.nota?" · "+esc(x.nota):""}</small></div><div class="t">${pc(1-solo.p_gana)}<small>te pasa</small></div></div>`}).join("");
+    document.querySelectorAll(".m2r").forEach(e=>e.onclick=()=>{const k=e.dataset.p;V[k]=ORD[(ORD.indexOf(V[k])+1)%3];try{st[k]=V[k];localStorage.setItem("vuelve",JSON.stringify(st))}catch(_){};run()});
+    $("#m2tab").innerHTML=M.planes.map(p=>{const s=simularJS(P,p,V,3000,5);return`<div class="row"><div class="n"><b>${esc(p.nombre)}</b><small>≈ ${Math.round(s.coste)} € de media</small></div><div class="t">${pc(s.p_gana)}<small>ganas</small></div></div>`}).join("")};
+  $("#m2plan").onchange=run;setTimeout(run,50)}
 function extra(D){
   window.__D=D;
   $("#karts").insertAdjacentHTML("afterbegin",`<button class="btn" id="shareK">📤 Compartir karts</button>`);
