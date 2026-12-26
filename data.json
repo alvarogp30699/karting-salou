@@ -1,5 +1,5 @@
 {
- "actualizado": "26/12/2026 20:33",
+ "actualizado": "26/12/2026 20:35",
  "fin": "2026-12-30",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
@@ -29,7 +29,10 @@
   "JEREMY",
   "Muñoz",
   "CALDEEHRT",
-  "Tonite"
+  "Tonite",
+  "JAK Crous",
+  "Plana",
+  "JAK-Angelo"
  ],
  "jamon": 200,
  "record": {
@@ -5331,7 +5334,8 @@
     "mejor": 48.43,
     "gap": 0.206,
     "mejora_total": 1.098,
-    "ajuste": null
+    "ajuste": null,
+    "proyeccion": null
    },
    {
     "piloto": "Plana",
@@ -5346,7 +5350,8 @@
     "mejor": 48.455,
     "gap": 0.231,
     "mejora_total": 0.0,
-    "ajuste": null
+    "ajuste": null,
+    "proyeccion": null
    },
    {
     "piloto": "JAK-Angelo",
@@ -5371,7 +5376,8 @@
     "mejor": 48.471,
     "gap": 0.247,
     "mejora_total": 1.002,
-    "ajuste": null
+    "ajuste": null,
+    "proyeccion": null
    },
    {
     "piloto": "Muñoz",
@@ -7067,6 +7073,15 @@
   "JEREMY": {
    "vuelve": "si",
    "nota": "Volvió el 26/12 pese a decir que quizá no podría"
+  },
+  "JAK Crous": {
+   "nota": "Equipo JAK (26/12): se fueron turnando el kart 18 y bajaron ~1 s en la tarde."
+  },
+  "JAK-Angelo": {
+   "nota": "Equipo JAK (26/12): se fueron turnando el kart 18 y bajaron ~1 s en la tarde."
+  },
+  "Plana": {
+   "nota": "Nuevo el 26/12, 48.455 con el kart 18."
   }
  },
  "sin_tiempos": {
@@ -7158,7 +7173,7 @@
      "g_mu": 0.095,
      "g_sd": 0.12,
      "vuelve": "si",
-     "nota": null
+     "nota": "Equipo JAK (26/12): se fueron turnando el kart 18 y bajaron ~1 s en la tarde."
     },
     {
      "piloto": "Plana",
@@ -7169,7 +7184,7 @@
      "g_mu": 0.1,
      "g_sd": 0.12,
      "vuelve": "si",
-     "nota": null
+     "nota": "Nuevo el 26/12, 48.455 con el kart 18."
     },
     {
      "piloto": "JAK-Angelo",
@@ -7180,7 +7195,7 @@
      "g_mu": 0.104,
      "g_sd": 0.12,
      "vuelve": "si",
-     "nota": null
+     "nota": "Equipo JAK (26/12): se fueron turnando el kart 18 y bajaron ~1 s en la tarde."
     },
     {
      "piloto": "Muñoz",
