@@ -1,5 +1,5 @@
 {
- "actualizado": "26/12/2026 20:18",
+ "actualizado": "26/12/2026 20:33",
  "fin": "2026-12-30",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
@@ -96,6 +96,17 @@
   },
   {
    "pos": 6,
+   "piloto": "JAK-Angelo",
+   "tiempo": 48.471,
+   "kart": 18,
+   "fecha": "2026-12-26",
+   "gap": 0.247,
+   "dias": 1,
+   "yo": false,
+   "oficial": null
+  },
+  {
+   "pos": 7,
    "piloto": "Muñoz",
    "tiempo": 48.529,
    "kart": 18,
@@ -106,7 +117,7 @@
    "oficial": null
   },
   {
-   "pos": 7,
+   "pos": 8,
    "piloto": "CALDEEHRT",
    "tiempo": 48.575,
    "kart": 18,
@@ -117,7 +128,7 @@
    "oficial": null
   },
   {
-   "pos": 8,
+   "pos": 9,
    "piloto": "Tonite",
    "tiempo": 48.659,
    "kart": null,
@@ -128,7 +139,7 @@
    "oficial": "2026-12-01|2026-12-20"
   },
   {
-   "pos": 9,
+   "pos": 10,
    "piloto": "velasco",
    "tiempo": 48.895,
    "kart": 18,
@@ -139,7 +150,7 @@
    "oficial": null
   },
   {
-   "pos": 10,
+   "pos": 11,
    "piloto": "Trujilleitor",
    "tiempo": 48.979,
    "kart": null,
@@ -150,7 +161,7 @@
    "oficial": "2026-12-01|2026-12-20"
   },
   {
-   "pos": 11,
+   "pos": 12,
    "piloto": "El nano",
    "tiempo": 49.039,
    "kart": 18,
@@ -161,7 +172,7 @@
    "oficial": null
   },
   {
-   "pos": 12,
+   "pos": 13,
    "piloto": "Ryan",
    "tiempo": 49.085,
    "kart": 18,
@@ -172,7 +183,7 @@
    "oficial": null
   },
   {
-   "pos": 13,
+   "pos": 14,
    "piloto": "Donald Trump",
    "tiempo": 49.088,
    "kart": 18,
@@ -183,7 +194,7 @@
    "oficial": null
   },
   {
-   "pos": 14,
+   "pos": 15,
    "piloto": "luismi790",
    "tiempo": 49.121,
    "kart": 18,
@@ -194,7 +205,7 @@
    "oficial": null
   },
   {
-   "pos": 15,
+   "pos": 16,
    "piloto": "pantuflamandufla",
    "tiempo": 49.184,
    "kart": 18,
@@ -205,7 +216,7 @@
    "oficial": null
   },
   {
-   "pos": 16,
+   "pos": 17,
    "piloto": "seth95",
    "tiempo": 49.244,
    "kart": 18,
@@ -216,18 +227,18 @@
    "oficial": null
   },
   {
-   "pos": 17,
+   "pos": 18,
    "piloto": "J A K & C H E L A S",
-   "tiempo": 49.377,
-   "kart": 7,
+   "tiempo": 49.35,
+   "kart": 19,
    "fecha": "2026-12-26",
-   "gap": 1.153,
+   "gap": 1.126,
    "dias": 1,
    "yo": false,
    "oficial": null
   },
   {
-   "pos": 18,
+   "pos": 19,
    "piloto": "Alvaro",
    "tiempo": 49.396,
    "kart": 18,
@@ -238,23 +249,12 @@
    "oficial": null
   },
   {
-   "pos": 19,
+   "pos": 20,
    "piloto": "yulius",
    "tiempo": 49.42,
    "kart": 18,
    "fecha": "2026-12-07",
    "gap": 1.196,
-   "dias": 1,
-   "yo": false,
-   "oficial": null
-  },
-  {
-   "pos": 20,
-   "piloto": "JAK-Angelo",
-   "tiempo": 49.455,
-   "kart": 19,
-   "fecha": "2026-12-26",
-   "gap": 1.231,
    "dias": 1,
    "yo": false,
    "oficial": null
@@ -2686,7 +2686,7 @@
    "ganador": "JEREMY",
    "kart": 18,
    "corte": 49.479,
-   "media": 48.966,
+   "media": 48.854,
    "lider": "AlvaroGP99",
    "record": 48.224,
    "nuevos": 7,
@@ -2714,33 +2714,33 @@
     },
     {
      "pos": 4,
+     "piloto": "JAK-Angelo",
+     "kart": 18,
+     "tiempo": 48.471
+    },
+    {
+     "pos": 5,
      "piloto": "pau senna",
      "kart": 18,
      "tiempo": 48.844
     },
     {
-     "pos": 5,
+     "pos": 6,
      "piloto": "Ryan",
      "kart": 18,
      "tiempo": 49.085
     },
     {
-     "pos": 6,
+     "pos": 7,
      "piloto": "seth95",
      "kart": 18,
      "tiempo": 49.244
     },
     {
-     "pos": 7,
-     "piloto": "J A K & C H E L A S",
-     "kart": 7,
-     "tiempo": 49.377
-    },
-    {
      "pos": 8,
-     "piloto": "JAK-Angelo",
+     "piloto": "J A K & C H E L A S",
      "kart": 19,
-     "tiempo": 49.455
+     "tiempo": 49.35
     },
     {
      "pos": 9,
@@ -2762,30 +2762,30 @@
  "karts": [
   {
    "kart": 18,
-   "veces": 55,
+   "veces": 56,
    "mejor": 48.052,
    "piloto": "Rumanet",
-   "media": 50.127,
-   "desv": 2.563,
-   "score": 52.69
+   "media": 50.098,
+   "desv": 2.549,
+   "score": 52.646
   },
   {
    "kart": 7,
-   "veces": 16,
+   "veces": 15,
    "mejor": 48.535,
    "piloto": "Rumanet",
-   "media": 51.684,
-   "desv": 3.04,
-   "score": 54.724
+   "media": 51.838,
+   "desv": 3.082,
+   "score": 54.92
   },
   {
    "kart": 19,
    "veces": 10,
-   "mejor": 49.381,
-   "piloto": "Adultos 19",
-   "media": 50.431,
-   "desv": 0.81,
-   "score": 51.242
+   "mejor": 49.35,
+   "piloto": "J A K & C H E L A S",
+   "media": 50.421,
+   "desv": 0.825,
+   "score": 51.246
   },
   {
    "kart": 16,
@@ -3220,7 +3220,7 @@
    },
    {
     "fecha": "2026-12-26",
-    "mediana": 49.085,
+    "mediana": 48.844,
     "mejor": 48.328,
     "lento": false
    }
@@ -3298,6 +3298,16 @@
     "piloto": "Plana",
     "mejor": 48.455,
     "gap": 0.231,
+    "dias": 1,
+    "ultimo": "2026-12-26",
+    "mejora": null,
+    "kart": 18,
+    "nivel": "alto"
+   },
+   {
+    "piloto": "JAK-Angelo",
+    "mejor": 48.471,
+    "gap": 0.247,
     "dias": 1,
     "ultimo": "2026-12-26",
     "mejora": null,
@@ -3588,45 +3598,45 @@
      },
      {
       "pos": 4,
+      "piloto": "JAK-Angelo",
+      "tiempo": 48.471,
+      "kart": 18
+     },
+     {
+      "pos": 5,
       "piloto": "CALDEEHRT",
       "tiempo": 48.575,
       "kart": 18
      },
      {
-      "pos": 5,
+      "pos": 6,
       "piloto": "pau senna",
       "tiempo": 48.844,
       "kart": 18
      },
      {
-      "pos": 6,
+      "pos": 7,
       "piloto": "Ryan",
       "tiempo": 49.085,
       "kart": 18
      },
      {
-      "pos": 7,
+      "pos": 8,
       "piloto": "pantuflamandufla",
       "tiempo": 49.184,
       "kart": 18
      },
      {
-      "pos": 8,
+      "pos": 9,
       "piloto": "seth95",
       "tiempo": 49.244,
       "kart": 18
      },
      {
-      "pos": 9,
+      "pos": 10,
       "piloto": "Trujilleitor",
       "tiempo": 49.253,
       "kart": 18
-     },
-     {
-      "pos": 10,
-      "piloto": "J A K & C H E L A S",
-      "tiempo": 49.377,
-      "kart": 7
      }
     ]
    }
@@ -3634,8 +3644,8 @@
   "karts": [
    {
     "kart": 18,
-    "n": 45,
-    "vs_dia": -0.773,
+    "n": 46,
+    "vs_dia": -0.727,
     "top3": 25,
     "vs_mismo_piloto": -0.506,
     "n_cruce": 4,
@@ -3652,8 +3662,8 @@
    },
    {
     "kart": 7,
-    "n": 9,
-    "vs_dia": -0.116,
+    "n": 8,
+    "vs_dia": -0.166,
     "top3": 2,
     "vs_mismo_piloto": 0.483,
     "n_cruce": 1,
@@ -3671,7 +3681,7 @@
    {
     "kart": 19,
     "n": 9,
-    "vs_dia": 0.113,
+    "vs_dia": 0.128,
     "top3": 2,
     "vs_mismo_piloto": null,
     "n_cruce": 0,
@@ -3734,7 +3744,7 @@
    {
     "kart": 16,
     "n": 7,
-    "vs_dia": 1.088,
+    "vs_dia": 1.122,
     "top3": 0,
     "vs_mismo_piloto": null,
     "n_cruce": 0,
@@ -4068,7 +4078,7 @@
     {
      "desde": 48.25,
      "hasta": 48.5,
-     "n": 6
+     "n": 7
     },
     {
      "desde": 48.5,
@@ -4088,7 +4098,7 @@
     {
      "desde": 49.25,
      "hasta": 49.5,
-     "n": 7
+     "n": 6
     },
     {
      "desde": 49.5,
@@ -4277,7 +4287,7 @@
      "2026-12-21": 60.4,
      "2026-12-22": null,
      "2026-12-23": 48.535,
-     "2026-12-26": 49.377
+     "2026-12-26": null
     },
     "8": {
      "2026-12-03": 50.936,
@@ -4493,7 +4503,7 @@
      "2026-12-21": null,
      "2026-12-22": 51.807,
      "2026-12-23": 50.134,
-     "2026-12-26": 49.455
+     "2026-12-26": 49.35
     },
     "20": {
      "2026-12-03": null,
@@ -4526,11 +4536,11 @@
    },
    "kart_mas_usado": {
     "kart": 18,
-    "veces": 55
+    "veces": 56
    },
    "dia_mas_rapido": {
     "fecha": "2026-12-26",
-    "mediana": 49.085
+    "mediana": 48.844
    },
    "dia_mas_lento": {
     "fecha": "2026-12-21",
@@ -4540,9 +4550,9 @@
     "piloto": "arno verstappen",
     "mejora": 3.714
    },
-   "media_top10": 50.292,
+   "media_top10": 50.281,
    "percentil_yo": 98.9,
-   "pilotos_bajo_49": 8
+   "pilotos_bajo_49": 9
   },
   "potencial": [
    {
@@ -4572,8 +4582,8 @@
    {
     "piloto": "JAK Crous",
     "diciembre": 48.43,
-    "historico": null,
-    "fecha_hist": null,
+    "historico": 48.43,
+    "fecha_hist": "2026-12-26",
     "verano": false,
     "noviembre": null,
     "potencial": 48.43,
@@ -4584,13 +4594,25 @@
    {
     "piloto": "Plana",
     "diciembre": 48.455,
-    "historico": 48.455,
-    "fecha_hist": "2026-12-26",
+    "historico": null,
+    "fecha_hist": null,
     "verano": false,
     "noviembre": null,
     "potencial": 48.455,
     "gap_dic": 0.231,
     "gap_pot": 0.231,
+    "nivel": "peligro"
+   },
+   {
+    "piloto": "JAK-Angelo",
+    "diciembre": 48.471,
+    "historico": null,
+    "fecha_hist": null,
+    "verano": false,
+    "noviembre": null,
+    "potencial": 48.471,
+    "gap_dic": 0.247,
+    "gap_pot": 0.247,
     "nivel": "peligro"
    },
    {
@@ -4995,17 +5017,10 @@
    "cuota": [
     {
      "kart": 18,
-     "top10": 45,
+     "top10": 46,
      "podio": 25,
      "victorias": 9,
-     "pct": 45.0
-    },
-    {
-     "kart": 7,
-     "top10": 9,
-     "podio": 2,
-     "victorias": 1,
-     "pct": 9.0
+     "pct": 46.0
     },
     {
      "kart": 19,
@@ -5013,6 +5028,13 @@
      "podio": 2,
      "victorias": 0,
      "pct": 9.0
+    },
+    {
+     "kart": 7,
+     "top10": 8,
+     "podio": 2,
+     "victorias": 1,
+     "pct": 8.0
     },
     {
      "kart": 16,
@@ -5327,6 +5349,31 @@
     "ajuste": null
    },
    {
+    "piloto": "JAK-Angelo",
+    "serie": [
+     {
+      "fecha": "2026-12-26",
+      "hora": "19:50",
+      "tiempo": 49.473
+     },
+     {
+      "fecha": "2026-12-26",
+      "hora": "20:18",
+      "tiempo": 49.455
+     },
+     {
+      "fecha": "2026-12-26",
+      "hora": "20:33",
+      "tiempo": 48.471
+     }
+    ],
+    "dias": 1,
+    "mejor": 48.471,
+    "gap": 0.247,
+    "mejora_total": 1.002,
+    "ajuste": null
+   },
+   {
     "piloto": "Muñoz",
     "serie": [
      {
@@ -5375,31 +5422,6 @@
     "mejor": 48.659,
     "gap": 0.435,
     "mejora_total": 0.545,
-    "ajuste": null
-   },
-   {
-    "piloto": "Trujilleitor",
-    "serie": [
-     {
-      "fecha": "2026-12-05",
-      "hora": "cierre",
-      "tiempo": 49.333
-     },
-     {
-      "fecha": "2026-12-10",
-      "hora": "cierre",
-      "tiempo": 49.309
-     },
-     {
-      "fecha": "2026-12-20",
-      "hora": "oficial",
-      "tiempo": 48.979
-     }
-    ],
-    "dias": 3,
-    "mejor": 48.979,
-    "gap": 0.755,
-    "mejora_total": 0.354,
     "ajuste": null
    }
   ],
@@ -6909,6 +6931,62 @@
      "kart": "16",
      "tiempo": 49.479
     }
+   ],
+   "20:33": [
+    {
+     "pos": 2,
+     "piloto": "JEREMY",
+     "kart": "18",
+     "tiempo": 48.328
+    },
+    {
+     "pos": 3,
+     "piloto": "JAK Crous",
+     "kart": "18",
+     "tiempo": 48.43
+    },
+    {
+     "pos": 4,
+     "piloto": "Plana",
+     "kart": "18",
+     "tiempo": 48.455
+    },
+    {
+     "pos": 5,
+     "piloto": "JAK-Angelo",
+     "kart": "18",
+     "tiempo": 48.471
+    },
+    {
+     "pos": 6,
+     "piloto": "pau senna",
+     "kart": "18",
+     "tiempo": 48.844
+    },
+    {
+     "pos": 7,
+     "piloto": "Ryan",
+     "kart": "18",
+     "tiempo": 49.085
+    },
+    {
+     "pos": 8,
+     "piloto": "seth95",
+     "kart": "18",
+     "tiempo": 49.244
+    },
+    {
+     "pos": 9,
+     "piloto": "J A K & C H E L A S",
+     "kart": "19",
+     "tiempo": 49.35
+    },
+    {
+     "pos": 10,
+     "piloto": "Jonko",
+     "kart": "16",
+     "tiempo": 49.479
+    }
    ]
   }
  },
@@ -7094,6 +7172,17 @@
      "nota": null
     },
     {
+     "piloto": "JAK-Angelo",
+     "mejor": 48.471,
+     "gap": 0.247,
+     "visitas": 1,
+     "p_dia": 0.19,
+     "g_mu": 0.104,
+     "g_sd": 0.12,
+     "vuelve": "si",
+     "nota": null
+    },
+    {
      "piloto": "Muñoz",
      "mejor": 48.529,
      "gap": 0.305,
@@ -7122,17 +7211,6 @@
      "visitas": 2,
      "p_dia": 0.114,
      "g_mu": 0.145,
-     "g_sd": 0.12,
-     "vuelve": "si",
-     "nota": null
-    },
-    {
-     "piloto": "velasco",
-     "mejor": 48.895,
-     "gap": 0.671,
-     "visitas": 1,
-     "p_dia": 0.071,
-     "g_mu": 0.197,
      "g_sd": 0.12,
      "vuelve": "si",
      "nota": null
@@ -7179,7 +7257,7 @@
    },
    "me_best": 48.224,
    "nuevo": {
-    "p_dia": 0.625,
+    "p_dia": 0.75,
     "mu": 0.28,
     "sd": 0.12,
     "ejemplos": [
@@ -7187,7 +7265,8 @@
      "JEREMY",
      "CALDEEHRT",
      "JAK Crous",
-     "Plana"
+     "Plana",
+     "JAK-Angelo"
     ]
    },
    "vuelve_mult": {
@@ -7324,20 +7403,20 @@
     "id": "nada",
     "nombre": "No volver a ir",
     "visitas": [],
-    "p_gana": 0.4133,
+    "p_gana": 0.3708,
     "pierde_por": {
-     "JEREMY": 0.321,
-     "JAK Crous": 0.1153,
-     "Plana": 0.0917,
-     "pau senna": 0.021,
-     "un piloto nuevo": 0.0162,
-     "Muñoz": 0.0147,
-     "Tonite": 0.0067,
-     "velasco": 0.0003
+     "JEREMY": 0.3142,
+     "JAK Crous": 0.1068,
+     "Plana": 0.0873,
+     "JAK-Angelo": 0.0725,
+     "pau senna": 0.019,
+     "un piloto nuevo": 0.0131,
+     "Muñoz": 0.01,
+     "Tonite": 0.0062
     },
     "coste_medio": 0.0,
     "mi_mediana": 48.224,
-    "valor": 82.7
+    "valor": 74.2
    },
    {
     "id": "27",
@@ -7348,20 +7427,20 @@
       2
      ]
     ],
-    "p_gana": 0.5441,
+    "p_gana": 0.4992,
     "pierde_por": {
-     "JEREMY": 0.2588,
-     "JAK Crous": 0.0839,
-     "Plana": 0.0715,
-     "pau senna": 0.014,
-     "un piloto nuevo": 0.012,
-     "Muñoz": 0.011,
-     "Tonite": 0.0046,
-     "velasco": 0.0001
+     "JEREMY": 0.2435,
+     "JAK Crous": 0.0897,
+     "Plana": 0.0693,
+     "JAK-Angelo": 0.0583,
+     "un piloto nuevo": 0.0123,
+     "pau senna": 0.0123,
+     "Muñoz": 0.0112,
+     "Tonite": 0.0041
     },
-    "coste_medio": 32.5,
+    "coste_medio": 32.3,
     "mi_mediana": 48.224,
-    "valor": 76.3
+    "valor": 67.5
    },
    {
     "id": "28",
@@ -7372,19 +7451,20 @@
       2
      ]
     ],
-    "p_gana": 0.6532,
+    "p_gana": 0.6208,
     "pierde_por": {
-     "JEREMY": 0.2038,
-     "JAK Crous": 0.0625,
-     "Plana": 0.0519,
-     "pau senna": 0.0097,
-     "Muñoz": 0.0084,
+     "JEREMY": 0.1939,
+     "JAK Crous": 0.0652,
+     "Plana": 0.0512,
+     "JAK-Angelo": 0.0445,
      "un piloto nuevo": 0.0076,
-     "Tonite": 0.0028
+     "pau senna": 0.0072,
+     "Muñoz": 0.0067,
+     "Tonite": 0.0029
     },
-    "coste_medio": 32.5,
-    "mi_mediana": 48.169,
-    "valor": 98.1
+    "coste_medio": 32.3,
+    "mi_mediana": 48.17,
+    "valor": 91.9
    },
    {
     "id": "30r",
@@ -7394,20 +7474,20 @@
      "2026-12-30",
      3
     ],
-    "p_gana": 0.6976,
+    "p_gana": 0.6757,
     "pierde_por": {
-     "JEREMY": 0.1782,
-     "JAK Crous": 0.0557,
-     "Plana": 0.0452,
-     "un piloto nuevo": 0.0071,
-     "pau senna": 0.0066,
-     "Muñoz": 0.0066,
-     "Tonite": 0.0029,
-     "velasco": 0.0002
+     "JEREMY": 0.1688,
+     "JAK Crous": 0.052,
+     "Plana": 0.0423,
+     "JAK-Angelo": 0.0398,
+     "pau senna": 0.0073,
+     "un piloto nuevo": 0.0069,
+     "Muñoz": 0.0051,
+     "Tonite": 0.0022
     },
-    "coste_medio": 28.4,
+    "coste_medio": 31.2,
     "mi_mediana": 48.224,
-    "valor": 111.1
+    "valor": 103.9
    },
    {
     "id": "29r_30r",
@@ -7423,20 +7503,20 @@
       3
      ]
     ],
-    "p_gana": 0.8029,
+    "p_gana": 0.7839,
     "pierde_por": {
-     "JEREMY": 0.1143,
-     "JAK Crous": 0.0413,
-     "Plana": 0.0284,
-     "pau senna": 0.0042,
-     "Muñoz": 0.004,
-     "un piloto nuevo": 0.003,
-     "Tonite": 0.0018,
-     "velasco": 0.0001
+     "JEREMY": 0.1153,
+     "JAK Crous": 0.0351,
+     "Plana": 0.027,
+     "JAK-Angelo": 0.0255,
+     "pau senna": 0.0044,
+     "Muñoz": 0.0037,
+     "un piloto nuevo": 0.0029,
+     "Tonite": 0.0022
     },
-    "coste_medio": 41.7,
-    "mi_mediana": 48.194,
-    "valor": 118.9
+    "coste_medio": 45.3,
+    "mi_mediana": 48.17,
+    "valor": 111.5
    },
    {
     "id": "27_30r",
@@ -7451,19 +7531,20 @@
      "2026-12-30",
      3
     ],
-    "p_gana": 0.7489,
+    "p_gana": 0.7288,
     "pierde_por": {
-     "JEREMY": 0.1496,
-     "JAK Crous": 0.0484,
-     "Plana": 0.0363,
-     "pau senna": 0.006,
-     "Muñoz": 0.0046,
-     "un piloto nuevo": 0.0037,
-     "Tonite": 0.0025
+     "JEREMY": 0.1429,
+     "JAK Crous": 0.0488,
+     "Plana": 0.0361,
+     "JAK-Angelo": 0.0288,
+     "pau senna": 0.0051,
+     "un piloto nuevo": 0.0044,
+     "Muñoz": 0.0033,
+     "Tonite": 0.0018
     },
-    "coste_medio": 54.8,
-    "mi_mediana": 48.165,
-    "valor": 95.0
+    "coste_medio": 57.4,
+    "mi_mediana": 48.157,
+    "valor": 88.4
    },
    {
     "id": "28_29r_30r",
@@ -7484,19 +7565,20 @@
       3
      ]
     ],
-    "p_gana": 0.8481,
+    "p_gana": 0.8388,
     "pierde_por": {
-     "JEREMY": 0.0921,
-     "JAK Crous": 0.0284,
-     "Plana": 0.0245,
-     "un piloto nuevo": 0.0023,
-     "Muñoz": 0.0018,
-     "pau senna": 0.0015,
-     "Tonite": 0.0013
+     "JEREMY": 0.0875,
+     "JAK Crous": 0.0276,
+     "Plana": 0.0213,
+     "JAK-Angelo": 0.0179,
+     "Muñoz": 0.0022,
+     "un piloto nuevo": 0.0022,
+     "pau senna": 0.0016,
+     "Tonite": 0.0009
     },
-    "coste_medio": 58.8,
-    "mi_mediana": 48.109,
-    "valor": 110.8
+    "coste_medio": 60.2,
+    "mi_mediana": 48.102,
+    "valor": 107.6
    },
    {
     "id": "27x3_30r",
@@ -7511,19 +7593,20 @@
      "2026-12-30",
      3
     ],
-    "p_gana": 0.7668,
+    "p_gana": 0.7398,
     "pierde_por": {
-     "JEREMY": 0.1393,
-     "JAK Crous": 0.0429,
-     "Plana": 0.0356,
-     "Muñoz": 0.005,
-     "pau senna": 0.0047,
-     "un piloto nuevo": 0.0041,
-     "Tonite": 0.0017
+     "JEREMY": 0.1394,
+     "JAK Crous": 0.0418,
+     "Plana": 0.0344,
+     "JAK-Angelo": 0.0302,
+     "pau senna": 0.005,
+     "un piloto nuevo": 0.0045,
+     "Muñoz": 0.0035,
+     "Tonite": 0.0014
     },
-    "coste_medio": 69.5,
-    "mi_mediana": 48.149,
-    "valor": 83.9
+    "coste_medio": 71.3,
+    "mi_mediana": 48.147,
+    "valor": 76.7
    },
    {
     "id": "27_28_30r",
@@ -7542,22 +7625,23 @@
      "2026-12-30",
      3
     ],
-    "p_gana": 0.8237,
+    "p_gana": 0.8086,
     "pierde_por": {
-     "JEREMY": 0.1033,
-     "JAK Crous": 0.0363,
-     "Plana": 0.0278,
-     "Muñoz": 0.0032,
-     "pau senna": 0.0023,
-     "un piloto nuevo": 0.0023,
-     "Tonite": 0.001
+     "JEREMY": 0.1053,
+     "JAK Crous": 0.032,
+     "Plana": 0.0238,
+     "JAK-Angelo": 0.0232,
+     "Muñoz": 0.0025,
+     "pau senna": 0.0021,
+     "un piloto nuevo": 0.0014,
+     "Tonite": 0.0012
     },
-    "coste_medio": 79.1,
-    "mi_mediana": 48.105,
-    "valor": 85.6
+    "coste_medio": 80.3,
+    "mi_mediana": 48.102,
+    "valor": 81.4
    }
   ],
-  "riesgo": 0.5867,
+  "riesgo": 0.6292,
   "por_rival": [
    {
     "piloto": "JEREMY",
@@ -7572,12 +7656,16 @@
     "riesgo": 0.1256
    },
    {
+    "piloto": "JAK-Angelo",
+    "riesgo": 0.1129
+   },
+   {
     "piloto": "pau senna",
     "riesgo": 0.0363
    },
    {
     "piloto": "un piloto nuevo",
-    "riesgo": 0.0244
+    "riesgo": 0.0306
    },
    {
     "piloto": "Muñoz",
@@ -7586,10 +7674,6 @@
    {
     "piloto": "Tonite",
     "riesgo": 0.0099
-   },
-   {
-    "piloto": "velasco",
-    "riesgo": 0.0002
    },
    {
     "piloto": "CALDEEHRT",
