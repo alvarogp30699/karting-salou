@@ -1,5 +1,5 @@
 {
- "actualizado": "27/12/2026 20:11",
+ "actualizado": "27/12/2026 20:13",
  "fin": "2026-12-30",
  "yo": "AlvaroGP99",
  "objetivo": 48.125,
@@ -7742,14 +7742,15 @@
     "visitas": []
    },
    {
-    "id": "27",
-    "nombre": "27 · 2 tandas",
+    "id": "30o",
+    "nombre": "30 · 2 tandas de oferta (2×30 €)",
     "visitas": [
      [
-      "2026-12-27",
+      "2026-12-30",
       2
      ]
-    ]
+    ],
+    "precio": 15
    },
    {
     "id": "28",
@@ -7786,20 +7787,6 @@
     ]
    },
    {
-    "id": "27_30r",
-    "nombre": "27 · 2 tandas + 30 si me pasan",
-    "visitas": [
-     [
-      "2026-12-27",
-      2
-     ]
-    ],
-    "reaccion": [
-     "2026-12-30",
-     3
-    ]
-   },
-   {
     "id": "28_29r_30r",
     "nombre": "28 · 2 tandas + 29 o 30 si me pasan",
     "visitas": [
@@ -7820,34 +7807,17 @@
     ]
    },
    {
-    "id": "27x3_30r",
-    "nombre": "27 · 3 tandas + 30 si me pasan",
+    "id": "29r_30o",
+    "nombre": "29 si me pasan + 30 · 2 tandas de oferta",
     "visitas": [
      [
-      "2026-12-27",
-      3
-     ]
-    ],
-    "reaccion": [
-     "2026-12-30",
-     3
-    ]
-   },
-   {
-    "id": "27_28_30r",
-    "nombre": "27 y 28 · 2 tandas + 30 si me pasan",
-    "visitas": [
-     [
-      "2026-12-27",
-      2
-     ],
-     [
-      "2026-12-28",
+      "2026-12-30",
       2
      ]
     ],
+    "precio": 15,
     "reaccion": [
-     "2026-12-30",
+     "2026-12-29",
      3
     ]
    }
@@ -7870,25 +7840,26 @@
     "valor": 198.5
    },
    {
-    "id": "27",
-    "nombre": "27 · 2 tandas",
+    "id": "30o",
+    "nombre": "30 · 2 tandas de oferta (2×30 €)",
     "visitas": [
      [
-      "2026-12-27",
+      "2026-12-30",
       2
      ]
     ],
-    "p_gana": 0.9927,
+    "precio": 15,
+    "p_gana": 0.9941,
     "pierde_por": {
-     "un piloto nuevo": 0.0039,
-     "JEREMY": 0.0026,
-     "JAK Crous": 0.0005,
-     "JAK-Angelo": 0.0003,
-     "Plana": 0.0001
+     "un piloto nuevo": 0.003,
+     "JEREMY": 0.0022,
+     "Plana": 0.0003,
+     "JAK Crous": 0.0003,
+     "JAK-Angelo": 0.0001
     },
-    "coste_medio": 0.0,
+    "coste_medio": 27.0,
     "mi_mediana": 47.903,
-    "valor": 198.5
+    "valor": 171.8
    },
    {
     "id": "28",
@@ -7957,30 +7928,6 @@
     "valor": 198.3
    },
    {
-    "id": "27_30r",
-    "nombre": "27 · 2 tandas + 30 si me pasan",
-    "visitas": [
-     [
-      "2026-12-27",
-      2
-     ]
-    ],
-    "reaccion": [
-     "2026-12-30",
-     3
-    ],
-    "p_gana": 0.9936,
-    "pierde_por": {
-     "un piloto nuevo": 0.0035,
-     "JEREMY": 0.0025,
-     "JAK Crous": 0.0003,
-     "JAK-Angelo": 0.0001
-    },
-    "coste_medio": 0.4,
-    "mi_mediana": 47.903,
-    "valor": 198.3
-   },
-   {
     "id": "28_29r_30r",
     "nombre": "28 · 2 tandas + 29 o 30 si me pasan",
     "visitas": [
@@ -8012,57 +7959,30 @@
     "valor": 165.9
    },
    {
-    "id": "27x3_30r",
-    "nombre": "27 · 3 tandas + 30 si me pasan",
+    "id": "29r_30o",
+    "nombre": "29 si me pasan + 30 · 2 tandas de oferta",
     "visitas": [
      [
-      "2026-12-27",
-      3
+      "2026-12-30",
+      2
      ]
     ],
+    "precio": 15,
     "reaccion": [
-     "2026-12-30",
+     "2026-12-29",
      3
     ],
-    "p_gana": 0.9936,
+    "p_gana": 0.9944,
     "pierde_por": {
-     "un piloto nuevo": 0.0035,
-     "JEREMY": 0.0025,
+     "un piloto nuevo": 0.0026,
+     "JEREMY": 0.0023,
+     "Plana": 0.0003,
      "JAK Crous": 0.0003,
      "JAK-Angelo": 0.0001
     },
-    "coste_medio": 0.4,
+    "coste_medio": 27.2,
     "mi_mediana": 47.903,
-    "valor": 198.3
-   },
-   {
-    "id": "27_28_30r",
-    "nombre": "27 y 28 · 2 tandas + 30 si me pasan",
-    "visitas": [
-     [
-      "2026-12-27",
-      2
-     ],
-     [
-      "2026-12-28",
-      2
-     ]
-    ],
-    "reaccion": [
-     "2026-12-30",
-     3
-    ],
-    "p_gana": 0.9945,
-    "pierde_por": {
-     "JEREMY": 0.0026,
-     "un piloto nuevo": 0.0022,
-     "JAK Crous": 0.0004,
-     "Plana": 0.0002,
-     "JAK-Angelo": 0.0001
-    },
-    "coste_medio": 32.7,
-    "mi_mediana": 47.903,
-    "valor": 166.2
+    "valor": 171.7
    }
   ],
   "riesgo": 0.0073,

@@ -340,14 +340,14 @@ function liveHTML(D){
   const top=C.slice(0,6).map(c=>{const g=yo?c.tiempo-yo.tiempo:c.gap;return`<div class="row ${c.yo?"me":""}">${P(c.pos)}<div class="n"><b>${esc(c.piloto)}</b><small>${(D.premios||[])[c.pos-1]?D.premios[c.pos-1].join(" "):"fuera de premios"}</small></div><div class="t">${T(c.tiempo)}<small>${c.yo?"tú":G(g)}</small></div></div>`}).join("");
   const sg=((D.analisis||{}).seguimiento||[])[0];
   return`${enDirecto||acabado?"":"<h2>Modo directo (vista previa)</h2>"}<div class="card hero" id="live" style="border-color:var(--red)">
-   <div class="lab">${acabado?"🏁 Concurso cerrado":enDirecto?"🔴 Modo directo · último día":"Se activa solo el 26/12 y sale también en Inicio"}</div>
+   <div class="lab">${acabado?"🏁 Concurso cerrado":enDirecto?(hoy==D.fin?"🔴 Modo directo · último día":"🔴 Modo directo · últimos días"):"Se activa solo el 26/12 y sale también en Inicio"}</div>
    <div class="big" id="liveCd">${acabado?"FIN":"—"}</div>
    <div class="sub">hasta el cierre del ${F(D.fin)} a las ${D.cierre||"20:00"}</div>
    <div class="grid" style="margin-top:12px">
     <div class="card" style="background:var(--card2)"><div class="lab">${yo&&yo.pos==1?"Tu tiempo":"A batir"}</div><div class="num ${yo&&yo.pos==1?"green":""}">${T(yo&&yo.pos==1?yo.tiempo:C[0].tiempo)}</div><div class="sub">${yo?"vas "+yo.pos+"º":"—"}</div></div>
     <div class="card" style="background:var(--card2)"><div class="lab">${yo&&yo.pos==1?"Margen sobre el 2º":"Te falta"}</div><div class="num">${yo&&yo.pos==1?T(C[1].tiempo-yo.tiempo):yo?T(yo.gap):"—"}</div><div class="sub">${yo&&yo.pos==1?esc(C[1].piloto):esc(C[0].piloto)}</div></div></div>
    <div class="sub" style="margin-top:10px">📸 Última captura: <b>${uc?F(uc.f)+" a las "+uc.h:"—"}</b> · web actualizada ${esc(D.actualizado)}</div>
-   ${sg&&yo&&yo.pos==1?`<div class="sub">⚠️ Si <b>${esc(sg.piloto)}</b> baja de ${T(yo.tiempo)}, te quita el jamón. Lo que se estima que puede llegar a hacer: ${sg.ajuste?T(sg.ajuste.limite)+" (optimista "+T(sg.ajuste.optimista)+")":"—"}.</div>`:""}
+   ${sg&&yo&&yo.pos==1?`<div class="sub">⚠️ Si <b>${esc(sg.piloto)}</b> baja de ${T(yo.tiempo)}, te quita el jamón.${sg.ajuste?" Lo que se estima que puede llegar a hacer: "+T(sg.ajuste.limite)+" (optimista "+T(sg.ajuste.optimista)+").":""}</div>`:""}
    ${consejoLive(D)}
    <div id="liveNew"></div></div>
   ${enDirecto?`<div class="card"><div class="lab">Top del concurso ahora</div>${top}</div>`:""}`}
@@ -418,7 +418,7 @@ function simularJS(P,plan,vuelve,N=6000,seed=7){const R=mulberry(seed);let sp=nu
     for(const d of P.dias){if(R()>=d.seco)continue;const off=d.viento;
       for(const r of P.rivales){const pv=Math.min(.9,r.p_dia*d.afluencia*P.vuelve_mult[vuelve[r.piloto]]);if(R()<pv){const k=nv[r.piloto]++;best[r.piloto]=Math.min(best[r.piloto],best[r.piloto]-g(r.g_mu*.5**k,r.g_sd*.75**k)+off)}}
       if(R()<P.nuevo.p_dia*d.afluencia)nb=Math.min(nb,P.me_best+g(P.nuevo.mu,P.nuevo.sd)+off);
-      for(const [f,k] of (plan.visitas||[]))if(f==d.fecha){me=Math.min(me,lap(P.yo,k,off+g(0,P.yo.dia_sd)));gasto+=k*P.precio}
+      for(const [f,k] of (plan.visitas||[]))if(f==d.fecha){me=Math.min(me,lap(P.yo,k,off+g(0,P.yo.dia_sd)));gasto+=k*(plan.precio||P.precio)}
       const RC=plan.reaccion?(Array.isArray(plan.reaccion[0])?plan.reaccion:[plan.reaccion]):[];for(const rc of RC)if(rc[0]==d.fecha){const rm=Math.min(...Object.values(best),nb);if(rm<me){me=Math.min(me,lap(P.yo,rc[1],off+g(0,P.yo.dia_sd)));gasto+=rc[1]*P.precio}}}
     const vals=Object.values(best),bmin=vals.length?Math.min(...vals):99,rm=Math.min(bmin,nb);
     if(me<rm)gana++;else{const w=nb<=bmin?"un piloto nuevo":Object.keys(best).reduce((a,b)=>best[a]<best[b]?a:b);quien[w]=(quien[w]||0)+1}coste+=gasto}

@@ -54,15 +54,23 @@ def params(clasif, V, extra, lentos, abiertos_rest, cierre, tiempo, info, plan_m
 
 PLANES = [
     {"id": "nada", "nombre": "No volver a ir", "visitas": []},
-    {"id": "27", "nombre": "27 · 2 tandas", "visitas": [["2026-12-27", 2]]},
+    {"id": "30o", "nombre": "30 · 2 tandas de oferta (2×30 €)", "visitas": [["2026-12-30", 2]], "precio": 15},
     {"id": "28", "nombre": "28 · 2 tandas", "visitas": [["2026-12-28", 2]]},
     {"id": "30r", "nombre": "30 solo si me pasan · 3 tandas", "visitas": [], "reaccion": ["2026-12-30", 3]},
     {"id": "29r_30r", "nombre": "29 o 30 si me pasan · 3 tandas", "visitas": [], "reaccion": [["2026-12-29", 3], ["2026-12-30", 3]]},
-    {"id": "27_30r", "nombre": "27 · 2 tandas + 30 si me pasan", "visitas": [["2026-12-27", 2]], "reaccion": ["2026-12-30", 3]},
     {"id": "28_29r_30r", "nombre": "28 · 2 tandas + 29 o 30 si me pasan", "visitas": [["2026-12-28", 2]], "reaccion": [["2026-12-29", 3], ["2026-12-30", 3]]},
-    {"id": "27x3_30r", "nombre": "27 · 3 tandas + 30 si me pasan", "visitas": [["2026-12-27", 3]], "reaccion": ["2026-12-30", 3]},
-    {"id": "27_28_30r", "nombre": "27 y 28 · 2 tandas + 30 si me pasan", "visitas": [["2026-12-27", 2], ["2026-12-28", 2]], "reaccion": ["2026-12-30", 3]},
+    {"id": "29r_30o", "nombre": "29 si me pasan + 30 · 2 tandas de oferta", "visitas": [["2026-12-30", 2]], "precio": 15, "reaccion": ["2026-12-29", 3]},
 ]
+
+def _fechas(pl):
+    return [f for f, _ in pl.get("visitas", [])] + [rc[0] for rc in _reacciones(pl)]
+
+def planes_vigentes():
+    import datetime as _dt
+    from zoneinfo import ZoneInfo
+    now = _dt.datetime.now(ZoneInfo("Europe/Madrid"))
+    hoy = now.date().isoformat()
+    return [p for p in PLANES if all(f > hoy or (f == hoy and now.hour < 12) for f in _fechas(p))]
 
 def _reacciones(plan):
     rc = plan.get("reaccion")
@@ -100,7 +108,7 @@ def simular(P, plan, vuelve=None, N=20000, seed=7):
                 nuevo_best = min(nuevo_best, me_ref(P) + rng.gauss(P["nuevo"]["mu"], P["nuevo"]["sd"]) + off)
             for f, k in plan.get("visitas", []):
                 if f == d["fecha"]:
-                    me = min(me, _lap_best(rng, P["yo"], k, off + rng.gauss(0, P["yo"]["dia_sd"]))); gasto += k * P["precio"]
+                    me = min(me, _lap_best(rng, P["yo"], k, off + rng.gauss(0, P["yo"]["dia_sd"]))); gasto += k * plan.get("precio", P["precio"])
             for rc in _reacciones(plan):
                 if rc[0] == d["fecha"]:
                     rival_min = min(min(best.values(), default=99.0), nuevo_best)
@@ -120,7 +128,7 @@ def me_ref(P): return P["me_best"]
 
 def resultados(P):
     out = {"planes": []}
-    for pl in PLANES:
+    for pl in planes_vigentes():
         r = simular(P, pl, N=12000)
         out["planes"].append({**pl, **r})
     base = next(p for p in out["planes"] if p["id"] == "nada")
